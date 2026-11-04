@@ -1,0 +1,1 @@
+Bundled models: Poly Haven, CC0-1.0. Original asset URLs and provider checksums in manifest.json. License verified 2026-10-30: https://polyhaven.com/license . Acquisition used the official API and SPACIUM identifying User-Agent. Thumbnails are SPACIUM renders of the CC0 meshes, not provider preview images.

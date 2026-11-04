@@ -1,0 +1,310 @@
+{
+  "scenario": "TRUCK",
+  "space": {
+    "size": {
+      "width": 2400,
+      "height": 1800,
+      "depth": 3000
+    },
+    "maxWeightGrams": 100000
+  },
+  "objects": [
+    {
+      "id": "11a221c0-f044-4a6c-a7f1-88ffadd2d056",
+      "name": "Locked L fixture",
+      "sku": "MIXED-0",
+      "size": {
+        "width": 600,
+        "height": 300,
+        "depth": 600
+      },
+      "weightGrams": 1000,
+      "allowedOrientations": [
+        "XYZ",
+        "ZYX"
+      ],
+      "stackable": false,
+      "fragile": false,
+      "orientation": "XYZ",
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "locked": true,
+      "unplaced": false,
+      "instanceReference": "REF-000",
+      "description": "Individual mixed acceptance notes 0",
+      "geometry": {
+        "type": "EXTRUDED_POLYGON",
+        "vertices": [
+          {
+            "x": 0,
+            "z": 0
+          },
+          {
+            "x": 600,
+            "z": 0
+          },
+          {
+            "x": 600,
+            "z": 200
+          },
+          {
+            "x": 200,
+            "z": 200
+          },
+          {
+            "x": 200,
+            "z": 600
+          },
+          {
+            "x": 0,
+            "z": 600
+          }
+        ],
+        "height": 300,
+        "closed": true
+      },
+      "appearance": {
+        "color": "#328b96",
+        "finish": "MATTE"
+      }
+    },
+    {
+      "id": "5e378e81-5970-470b-ade5-833fa26ebc8e",
+      "name": "Cylinder Alpha",
+      "sku": "MIXED-1",
+      "size": {
+        "width": 440,
+        "height": 500,
+        "depth": 440
+      },
+      "weightGrams": 1100,
+      "allowedOrientations": [
+        "XYZ",
+        "ZYX"
+      ],
+      "stackable": false,
+      "fragile": false,
+      "orientation": "XYZ",
+      "position": {
+        "x": 1000,
+        "y": 0,
+        "z": 500
+      },
+      "locked": false,
+      "unplaced": false,
+      "instanceReference": "REF-001",
+      "description": "Individual mixed acceptance notes 1",
+      "geometry": {
+        "type": "CYLINDER",
+        "radius": 220,
+        "height": 500,
+        "segments": 32
+      },
+      "appearance": {
+        "color": "#407ab3",
+        "finish": "MATTE"
+      }
+    },
+    {
+      "id": "6a8f23d1-267e-40e7-8479-1290d7548d2d",
+      "name": "Cylinder Beta",
+      "sku": "MIXED-2",
+      "size": {
+        "width": 440,
+        "height": 400,
+        "depth": 440
+      },
+      "weightGrams": 1200,
+      "allowedOrientations": [
+        "XYZ",
+        "ZYX"
+      ],
+      "stackable": false,
+      "fragile": false,
+      "orientation": "XYZ",
+      "position": {
+        "x": 1600,
+        "y": 0,
+        "z": 500
+      },
+      "locked": false,
+      "unplaced": false,
+      "instanceReference": "REF-002",
+      "description": "Individual mixed acceptance notes 2",
+      "geometry": {
+        "type": "CYLINDER",
+        "radius": 220,
+        "height": 400,
+        "segments": 24
+      },
+      "appearance": {
+        "color": "#629ad0",
+        "finish": "MATTE"
+      }
+    },
+    {
+      "id": "09d3f6cb-b2d1-4fe2-a181-7a3bb9b4712e",
+      "name": "Triangular beam",
+      "sku": "MIXED-3",
+      "size": {
+        "width": 800,
+        "height": 300,
+        "depth": 500
+      },
+      "weightGrams": 1300,
+      "allowedOrientations": [
+        "XYZ",
+        "ZYX"
+      ],
+      "stackable": false,
+      "fragile": false,
+      "orientation": "XYZ",
+      "position": {
+        "x": 900,
+        "y": 0,
+        "z": 1500
+      },
+      "locked": false,
+      "unplaced": false,
+      "instanceReference": "REF-003",
+      "description": "Individual mixed acceptance notes 3",
+      "geometry": {
+        "type": "PRISM",
+        "vertices": [
+          {
+            "x": 0,
+            "z": 0
+          },
+          {
+            "x": 800,
+            "z": 0
+          },
+          {
+            "x": 0,
+            "z": 500
+          }
+        ],
+        "height": 300,
+        "closed": true
+      },
+      "appearance": {
+        "color": "#d99756",
+        "finish": "MATTE"
+      }
+    },
+    {
+      "id": "0db94b6a-1c10-46e5-8bf9-d2e5dfde241d",
+      "name": "Recess carton",
+      "sku": "MIXED-4",
+      "size": {
+        "width": 150,
+        "height": 200,
+        "depth": 150
+      },
+      "weightGrams": 1400,
+      "allowedOrientations": [
+        "XYZ",
+        "ZYX"
+      ],
+      "stackable": true,
+      "fragile": false,
+      "orientation": "XYZ",
+      "position": {
+        "x": 900,
+        "y": 0,
+        "z": 2400
+      },
+      "locked": false,
+      "unplaced": false,
+      "instanceReference": "REF-004",
+      "description": "Individual mixed acceptance notes 4",
+      "geometry": {
+        "type": "BOX",
+        "width": 150,
+        "height": 200,
+        "depth": 150
+      },
+      "appearance": {
+        "color": "#e6b67a",
+        "finish": "MATTE"
+      }
+    },
+    {
+      "id": "9e073ce4-3dea-437c-bdbf-56be92b290a6",
+      "name": "Packing carton B",
+      "sku": "MIXED-5",
+      "size": {
+        "width": 150,
+        "height": 200,
+        "depth": 150
+      },
+      "weightGrams": 1500,
+      "allowedOrientations": [
+        "XYZ",
+        "ZYX"
+      ],
+      "stackable": true,
+      "fragile": false,
+      "orientation": "XYZ",
+      "position": {
+        "x": 1250,
+        "y": 0,
+        "z": 2400
+      },
+      "locked": false,
+      "unplaced": false,
+      "instanceReference": "REF-005",
+      "description": "Individual mixed acceptance notes 5",
+      "geometry": {
+        "type": "BOX",
+        "width": 150,
+        "height": 200,
+        "depth": 150
+      },
+      "appearance": {
+        "color": "#b986ba",
+        "finish": "MATTE"
+      }
+    },
+    {
+      "id": "c36c49a7-0cda-4b0a-9557-da2464264e6d",
+      "name": "Packing carton C",
+      "sku": "MIXED-6",
+      "size": {
+        "width": 150,
+        "height": 200,
+        "depth": 150
+      },
+      "weightGrams": 1600,
+      "allowedOrientations": [
+        "XYZ",
+        "ZYX"
+      ],
+      "stackable": true,
+      "fragile": true,
+      "orientation": "XYZ",
+      "position": {
+        "x": 1600,
+        "y": 0,
+        "z": 2400
+      },
+      "locked": false,
+      "unplaced": false,
+      "instanceReference": "REF-006",
+      "description": "Individual mixed acceptance notes 6",
+      "geometry": {
+        "type": "BOX",
+        "width": 150,
+        "height": 200,
+        "depth": 150
+      },
+      "appearance": {
+        "color": "#ba9c68",
+        "finish": "MATTE"
+      }
+    }
+  ]
+}

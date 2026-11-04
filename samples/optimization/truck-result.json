@@ -1,0 +1,171 @@
+{
+  "algorithm": "EXTREME_POINT_DECREASING_VOLUME_V1",
+  "placements": [
+    {
+      "id": "a269782c-be6e-4aca-a73e-5e264a127d68",
+      "name": "Heavy crate",
+      "sku": "CRATE-800",
+      "size": {
+        "width": 800,
+        "height": 700,
+        "depth": 600
+      },
+      "weightGrams": 85000,
+      "allowedOrientations": [
+        "XYZ",
+        "ZYX"
+      ],
+      "stackable": true,
+      "fragile": false,
+      "orientation": "XYZ",
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "locked": true,
+      "unplaced": false
+    },
+    {
+      "id": "b4f74bc5-d86f-4d83-9f72-b7dbdd16ef04",
+      "name": "Heavy crate",
+      "sku": "CRATE-800",
+      "size": {
+        "width": 800,
+        "height": 700,
+        "depth": 600
+      },
+      "weightGrams": 85000,
+      "allowedOrientations": [
+        "XYZ",
+        "ZYX"
+      ],
+      "stackable": true,
+      "fragile": false,
+      "orientation": "XYZ",
+      "position": {
+        "x": 800,
+        "y": 0,
+        "z": 0
+      },
+      "locked": false,
+      "unplaced": false
+    },
+    {
+      "id": "eaf9065a-6d65-4961-86fa-5361b437066d",
+      "name": "Fragile equipment",
+      "sku": "FRAGILE-450",
+      "size": {
+        "width": 450,
+        "height": 500,
+        "depth": 450
+      },
+      "weightGrams": 18000,
+      "allowedOrientations": [
+        "XYZ"
+      ],
+      "stackable": false,
+      "fragile": true,
+      "orientation": "XYZ",
+      "position": {
+        "x": 1600,
+        "y": 0,
+        "z": 0
+      },
+      "locked": false,
+      "unplaced": false
+    },
+    {
+      "id": "7551d294-f277-450e-821f-1d123e44ca65",
+      "name": "Standard carton",
+      "sku": "BOX-600",
+      "size": {
+        "width": 600,
+        "height": 400,
+        "depth": 400
+      },
+      "weightGrams": 12000,
+      "allowedOrientations": [
+        "XYZ",
+        "XZY",
+        "YXZ",
+        "YZX",
+        "ZXY",
+        "ZYX"
+      ],
+      "stackable": true,
+      "fragile": false,
+      "orientation": "YZX",
+      "position": {
+        "x": 2050,
+        "y": 0,
+        "z": 0
+      },
+      "locked": false,
+      "unplaced": false
+    },
+    {
+      "id": "b1792f1a-5c47-4739-9814-4f25abef886c",
+      "name": "Standard carton",
+      "sku": "BOX-600",
+      "size": {
+        "width": 600,
+        "height": 400,
+        "depth": 400
+      },
+      "weightGrams": 12000,
+      "allowedOrientations": [
+        "XYZ",
+        "XZY",
+        "YXZ",
+        "YZX",
+        "ZXY",
+        "ZYX"
+      ],
+      "stackable": true,
+      "fragile": false,
+      "orientation": "YZX",
+      "position": {
+        "x": 1600,
+        "y": 0,
+        "z": 450
+      },
+      "locked": false,
+      "unplaced": false
+    }
+  ],
+  "unplaced": [],
+  "metrics": {
+    "placedCount": 5,
+    "unplacedCount": 0,
+    "usedVolumeMm3": 965250000,
+    "availableVolumeMm3": 89964000000,
+    "remainingVolumeMm3": 88998750000,
+    "utilizationPercent": 1.0729291716686675,
+    "loadedWeightGrams": 212000,
+    "remainingWeightGrams": 23788000
+  },
+  "executionTimeMs": 1.7376,
+  "evaluatedCandidates": 6,
+  "searchLimited": false,
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "constraints": [
+      "Positive integer dimensions",
+      "Bounds",
+      "No overlap (face contact allowed)",
+      "Payload capacity",
+      "Allowed orientations",
+      "Locked placements unchanged",
+      "Full footprint supported by one object or floor",
+      "Non-stackable/fragile objects cannot support cargo",
+      "Fragile objects on floor"
+    ],
+    "limitations": [
+      "Heuristic; no global optimality guarantee",
+      "No bridging across multiple supports",
+      "No load-bearing strength, center of gravity, axle loads or physical stability model"
+    ]
+  }
+}

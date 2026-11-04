@@ -1,0 +1,15 @@
+import {describe,it,expect} from 'vitest';
+import {customSpace,spaceErrors,spacePlacementErrors,floorArea,floorVolume,rectangle,type Obstacle} from './model';
+import {validate} from '../geometry';
+import {useEditor} from '../store';
+import type {Box,Project} from '../types';
+const box=(x=0,z=0):Box=>({id:'cargo',name:'Cargo',sku:'C',size:{width:200,height:200,depth:200},weightGrams:100,allowedOrientations:['XYZ'],stackable:true,fragile:false,position:{x,y:0,z},orientation:'XYZ'});
+const room=()=>{const s=customSpace();s.size={width:3000,height:2800,depth:3000};s.definition!.footprint=[{x:0,z:0},{x:3000,z:0},{x:3000,z:1000},{x:1000,z:1000},{x:1000,z:3000},{x:0,z:3000}];return s;};
+describe('versioned custom spaces',()=>{
+ it('derives actual concave floor area and volume',()=>{expect(floorArea(room())).toBe(5e6);expect(floorVolume(room())).toBe(14e9);expect(spaceErrors(room())).toEqual([]);});
+ it('rejects self-intersection, open boundaries and invalid dimensions',()=>{const s=room();s.definition!.footprint=[{x:0,z:0},{x:3000,z:3000},{x:0,z:3000},{x:3000,z:0}];expect(spaceErrors(s).length).toBeGreaterThan(0);s.definition!.closed=false;expect(spaceErrors(s).join()).toContain('Close');});
+ it('rejects the empty envelope recess and accepts boundary contact',()=>{expect(validate(room(),[box(1500,1500)]).join()).toContain('floorplan');expect(validate(room(),[box(800,1000)])).toEqual([]);});
+ it('checks circular columns using real footprint and vertical interval',()=>{const s=room();const o:Obstacle={id:'column',name:'Column',description:'',type:'CIRCULAR_COLUMN',geometry:{type:'CYLINDER',radius:100,height:200,segments:24},orientation:'XYZ',position:{x:400,y:0,z:400},locked:false};s.definition!.obstacles=[o];expect(spacePlacementErrors(s,box(400,400)).join()).toContain('structural');expect(spacePlacementErrors(s,box(600,400))).toEqual([]);const upper={...box(400,400),position:{x:400,y:200,z:400}};expect(spacePlacementErrors(s,upper)).toEqual([]);});
+ it('distinguishes full-height forbidden zones and visual zones',()=>{const s=room();s.definition!.zones=[{id:'z',name:'Passage',description:'',type:'NO_PLACEMENT',footprint:rectangle(1000,200),color:'#dd5555'}];expect(spacePlacementErrors(s,box()).join()).toContain('prohibited');const visual=structuredClone(s);visual.definition!.zones[0].type='VISUAL_ZONE';expect(spacePlacementErrors(visual,box())).toEqual([]);});
+ it('retains structural edits in version-safe undo/redo',()=>{const s=room();const p:Project={id:'p',name:'Room',scenario:'CUSTOM',space:s,objects:[],version:7,createdAt:'',updatedAt:''};useEditor.getState().load(p);useEditor.getState().patch({space:{...s,size:{...s.size,height:3000}}});useEditor.getState().undo();expect(useEditor.getState().project!.space.size.height).toBe(2800);expect(useEditor.getState().project!.version).toBe(7);useEditor.getState().redo();expect(useEditor.getState().project!.space.size.height).toBe(3000);useEditor.getState().clear();expect(useEditor.getState().past).toEqual([]);});
+});

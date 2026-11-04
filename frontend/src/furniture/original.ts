@@ -1,0 +1,2 @@
+import {organizationId} from '../session';
+export async function downloadOriginal(id:string){const scope=organizationId(),r=await fetch('/api/furniture/'+id+'/original',{credentials:'same-origin',headers:scope?{'X-Organization-ID':scope}:{}});if(!r.ok)throw new Error('Original model is unavailable or access was denied');const blob=await r.blob();if(scope!==organizationId())return;const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='original-'+id+'.glb';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}

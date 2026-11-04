@@ -1,0 +1,339 @@
+{
+  "name": "Atlantic route · demonstration",
+  "scenario": "TRUCK",
+  "space": {
+    "size": {
+      "width": 2450,
+      "height": 2700,
+      "depth": 13600
+    },
+    "maxWeightGrams": 24000000
+  },
+  "objects": [
+    {
+      "name": "Carton 1",
+      "sku": "BOX-600",
+      "size": {
+        "width": 600,
+        "height": 400,
+        "depth": 400
+      },
+      "weightGrams": 12000,
+      "allowedOrientations": [
+        "XYZ",
+        "XZY",
+        "YXZ",
+        "YZX",
+        "ZXY",
+        "ZYX"
+      ],
+      "stackable": true,
+      "fragile": false,
+      "id": "20000000-0000-4000-8000-000000000001",
+      "orientation": "XYZ",
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "name": "Carton 2",
+      "sku": "BOX-600",
+      "size": {
+        "width": 600,
+        "height": 400,
+        "depth": 400
+      },
+      "weightGrams": 12000,
+      "allowedOrientations": [
+        "XYZ",
+        "XZY",
+        "YXZ",
+        "YZX",
+        "ZXY",
+        "ZYX"
+      ],
+      "stackable": true,
+      "fragile": false,
+      "id": "20000000-0000-4000-8000-000000000002",
+      "orientation": "XYZ",
+      "position": {
+        "x": 650,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "name": "Carton 3",
+      "sku": "BOX-600",
+      "size": {
+        "width": 600,
+        "height": 400,
+        "depth": 400
+      },
+      "weightGrams": 12000,
+      "allowedOrientations": [
+        "XYZ",
+        "XZY",
+        "YXZ",
+        "YZX",
+        "ZXY",
+        "ZYX"
+      ],
+      "stackable": true,
+      "fragile": false,
+      "id": "20000000-0000-4000-8000-000000000003",
+      "orientation": "XYZ",
+      "position": {
+        "x": 1300,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "name": "Carton 4",
+      "sku": "BOX-600",
+      "size": {
+        "width": 600,
+        "height": 400,
+        "depth": 400
+      },
+      "weightGrams": 12000,
+      "allowedOrientations": [
+        "XYZ",
+        "XZY",
+        "YXZ",
+        "YZX",
+        "ZXY",
+        "ZYX"
+      ],
+      "stackable": true,
+      "fragile": false,
+      "id": "20000000-0000-4000-8000-000000000004",
+      "orientation": "XYZ",
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 450
+      }
+    },
+    {
+      "name": "Carton 5",
+      "sku": "BOX-600",
+      "size": {
+        "width": 600,
+        "height": 400,
+        "depth": 400
+      },
+      "weightGrams": 12000,
+      "allowedOrientations": [
+        "XYZ",
+        "XZY",
+        "YXZ",
+        "YZX",
+        "ZXY",
+        "ZYX"
+      ],
+      "stackable": true,
+      "fragile": false,
+      "id": "20000000-0000-4000-8000-000000000005",
+      "orientation": "XYZ",
+      "position": {
+        "x": 650,
+        "y": 0,
+        "z": 450
+      }
+    },
+    {
+      "name": "Carton 6",
+      "sku": "BOX-600",
+      "size": {
+        "width": 600,
+        "height": 400,
+        "depth": 400
+      },
+      "weightGrams": 12000,
+      "allowedOrientations": [
+        "XYZ",
+        "XZY",
+        "YXZ",
+        "YZX",
+        "ZXY",
+        "ZYX"
+      ],
+      "stackable": true,
+      "fragile": false,
+      "id": "20000000-0000-4000-8000-000000000006",
+      "orientation": "XYZ",
+      "position": {
+        "x": 1300,
+        "y": 0,
+        "z": 450
+      }
+    },
+    {
+      "name": "Carton 7",
+      "sku": "BOX-600",
+      "size": {
+        "width": 600,
+        "height": 400,
+        "depth": 400
+      },
+      "weightGrams": 12000,
+      "allowedOrientations": [
+        "XYZ",
+        "XZY",
+        "YXZ",
+        "YZX",
+        "ZXY",
+        "ZYX"
+      ],
+      "stackable": true,
+      "fragile": false,
+      "id": "20000000-0000-4000-8000-000000000007",
+      "orientation": "XYZ",
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 900
+      }
+    },
+    {
+      "name": "Carton 8",
+      "sku": "BOX-600",
+      "size": {
+        "width": 600,
+        "height": 400,
+        "depth": 400
+      },
+      "weightGrams": 12000,
+      "allowedOrientations": [
+        "XYZ",
+        "XZY",
+        "YXZ",
+        "YZX",
+        "ZXY",
+        "ZYX"
+      ],
+      "stackable": true,
+      "fragile": false,
+      "id": "20000000-0000-4000-8000-000000000008",
+      "orientation": "XYZ",
+      "position": {
+        "x": 650,
+        "y": 0,
+        "z": 900
+      }
+    },
+    {
+      "name": "Carton 9",
+      "sku": "BOX-600",
+      "size": {
+        "width": 600,
+        "height": 400,
+        "depth": 400
+      },
+      "weightGrams": 12000,
+      "allowedOrientations": [
+        "XYZ",
+        "XZY",
+        "YXZ",
+        "YZX",
+        "ZXY",
+        "ZYX"
+      ],
+      "stackable": true,
+      "fragile": false,
+      "id": "20000000-0000-4000-8000-000000000009",
+      "orientation": "XYZ",
+      "position": {
+        "x": 1300,
+        "y": 0,
+        "z": 900
+      }
+    },
+    {
+      "name": "Carton 10",
+      "sku": "BOX-600",
+      "size": {
+        "width": 600,
+        "height": 400,
+        "depth": 400
+      },
+      "weightGrams": 12000,
+      "allowedOrientations": [
+        "XYZ",
+        "XZY",
+        "YXZ",
+        "YZX",
+        "ZXY",
+        "ZYX"
+      ],
+      "stackable": true,
+      "fragile": false,
+      "id": "20000000-0000-4000-8000-000000000010",
+      "orientation": "XYZ",
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 1350
+      }
+    },
+    {
+      "name": "Carton 11",
+      "sku": "BOX-600",
+      "size": {
+        "width": 600,
+        "height": 400,
+        "depth": 400
+      },
+      "weightGrams": 12000,
+      "allowedOrientations": [
+        "XYZ",
+        "XZY",
+        "YXZ",
+        "YZX",
+        "ZXY",
+        "ZYX"
+      ],
+      "stackable": true,
+      "fragile": false,
+      "id": "20000000-0000-4000-8000-000000000011",
+      "orientation": "XYZ",
+      "position": {
+        "x": 650,
+        "y": 0,
+        "z": 1350
+      }
+    },
+    {
+      "name": "Carton 12",
+      "sku": "BOX-600",
+      "size": {
+        "width": 600,
+        "height": 400,
+        "depth": 400
+      },
+      "weightGrams": 12000,
+      "allowedOrientations": [
+        "XYZ",
+        "XZY",
+        "YXZ",
+        "YZX",
+        "ZXY",
+        "ZYX"
+      ],
+      "stackable": true,
+      "fragile": false,
+      "id": "20000000-0000-4000-8000-000000000012",
+      "orientation": "XYZ",
+      "position": {
+        "x": 1300,
+        "y": 0,
+        "z": 1350
+      }
+    }
+  ],
+  "version": 0
+}

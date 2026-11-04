@@ -1,0 +1,47 @@
+{
+  "capturedAt": "2026-10-28T16:51:59.756Z",
+  "measurements": [
+    {
+      "scenario": "TRUCK",
+      "inputCount": 5,
+      "placedCount": 5,
+      "unplacedCount": 0,
+      "usedVolumeMm3": 965250000,
+      "availableVolumeMm3": 89964000000,
+      "remainingVolumeMm3": 88998750000,
+      "utilizationPercent": 1.0729291716686675,
+      "loadedWeightGrams": 212000,
+      "remainingWeightGrams": 23788000,
+      "executionTimeMs": 1.7376,
+      "evaluatedCandidates": 6
+    },
+    {
+      "scenario": "PALLET",
+      "inputCount": 5,
+      "placedCount": 4,
+      "unplacedCount": 1,
+      "usedVolumeMm3": 864000000,
+      "availableVolumeMm3": 1728000000,
+      "remainingVolumeMm3": 864000000,
+      "utilizationPercent": 50,
+      "loadedWeightGrams": 194000,
+      "remainingWeightGrams": 806000,
+      "executionTimeMs": 1.6865,
+      "evaluatedCandidates": 20
+    },
+    {
+      "scenario": "CONTAINER",
+      "inputCount": 5,
+      "placedCount": 5,
+      "unplacedCount": 0,
+      "usedVolumeMm3": 965250000,
+      "availableVolumeMm3": 33081185000,
+      "remainingVolumeMm3": 32115935000,
+      "utilizationPercent": 2.917821716483252,
+      "loadedWeightGrams": 212000,
+      "remainingWeightGrams": 27788000,
+      "executionTimeMs": 4.5348,
+      "evaluatedCandidates": 16
+    }
+  ]
+}

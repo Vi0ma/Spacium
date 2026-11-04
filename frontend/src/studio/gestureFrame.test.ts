@@ -1,0 +1,4 @@
+import {it,expect} from 'vitest';
+import {gestureFrame} from './gestureFrame';
+it('publishes only the latest pointer sample per frame and flushes a pending release',()=>{let callback:FrameRequestCallback=()=>{},scheduled=0;const values:number[]=[];const q=gestureFrame<number>(v=>values.push(v),fn=>{scheduled++;callback=fn;return scheduled;},()=>{});for(let i=0;i<100;i++)q.push(i);expect(scheduled).toBe(1);expect(values).toEqual([]);callback(0);expect(values).toEqual([99]);q.push(123);q.flush();expect(values).toEqual([99,123]);});
+it('drops pending work on cancellation so an old gesture cannot reappear after a scope reset',()=>{let callback:FrameRequestCallback=()=>{};const values:number[]=[];const q=gestureFrame<number>(v=>values.push(v),fn=>{callback=fn;return 1;},()=>{});q.push(10);q.cancel();callback(0);expect(values).toEqual([]);});

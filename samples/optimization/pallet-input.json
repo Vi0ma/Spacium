@@ -1,0 +1,145 @@
+{
+  "scenario": "PALLET",
+  "space": {
+    "size": {
+      "width": 1200,
+      "height": 1800,
+      "depth": 800
+    },
+    "maxWeightGrams": 1000000
+  },
+  "objects": [
+    {
+      "id": "d47715d7-3b86-4542-adf2-03f6aed96320",
+      "name": "Heavy crate",
+      "sku": "CRATE-800",
+      "size": {
+        "width": 800,
+        "height": 700,
+        "depth": 600
+      },
+      "weightGrams": 85000,
+      "allowedOrientations": [
+        "XYZ",
+        "ZYX"
+      ],
+      "stackable": true,
+      "fragile": false,
+      "orientation": "XYZ",
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "locked": true,
+      "unplaced": false
+    },
+    {
+      "id": "277ccd4f-f997-4591-9f2e-25b75396a3dc",
+      "name": "Standard carton",
+      "sku": "BOX-600",
+      "size": {
+        "width": 600,
+        "height": 400,
+        "depth": 400
+      },
+      "weightGrams": 12000,
+      "allowedOrientations": [
+        "XYZ",
+        "XZY",
+        "YXZ",
+        "YZX",
+        "ZXY",
+        "ZYX"
+      ],
+      "stackable": true,
+      "fragile": false,
+      "orientation": "XYZ",
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "locked": false,
+      "unplaced": false
+    },
+    {
+      "id": "e312e00c-e0ed-4d7e-a393-5f949e2c0e44",
+      "name": "Standard carton",
+      "sku": "BOX-600",
+      "size": {
+        "width": 600,
+        "height": 400,
+        "depth": 400
+      },
+      "weightGrams": 12000,
+      "allowedOrientations": [
+        "XYZ",
+        "XZY",
+        "YXZ",
+        "YZX",
+        "ZXY",
+        "ZYX"
+      ],
+      "stackable": true,
+      "fragile": false,
+      "orientation": "XYZ",
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "locked": false,
+      "unplaced": false
+    },
+    {
+      "id": "319eb86e-8279-497a-8e68-68b22722bc6d",
+      "name": "Heavy crate",
+      "sku": "CRATE-800",
+      "size": {
+        "width": 800,
+        "height": 700,
+        "depth": 600
+      },
+      "weightGrams": 85000,
+      "allowedOrientations": [
+        "XYZ",
+        "ZYX"
+      ],
+      "stackable": true,
+      "fragile": false,
+      "orientation": "XYZ",
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "locked": false,
+      "unplaced": false
+    },
+    {
+      "id": "4f5c7088-c3ee-4388-9ed2-36cd4d06c8dd",
+      "name": "Fragile equipment",
+      "sku": "FRAGILE-450",
+      "size": {
+        "width": 450,
+        "height": 500,
+        "depth": 450
+      },
+      "weightGrams": 18000,
+      "allowedOrientations": [
+        "XYZ"
+      ],
+      "stackable": false,
+      "fragile": true,
+      "orientation": "XYZ",
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "locked": false,
+      "unplaced": false
+    }
+  ]
+}

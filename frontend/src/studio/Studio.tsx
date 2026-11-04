@@ -1,0 +1,124 @@
+import './fullscreen.css';
+import {useStudioImmersion} from './useStudioImmersion';
+import {FullscreenButton,ImmersiveActions} from './ImmersiveActions';
+import {FurnitureCatalog} from '../furniture/FurnitureLibrary';
+import {furnitureApi} from '../furniture/api';
+import {furnitureInstance} from '../furniture/model';
+import {placeFurniture} from '../furniture/placement';
+import {SceneBudget} from '../furniture/SceneBudget';
+import {ModelStatus} from '../furniture/FurnitureVisual';
+import {useSpaceUI} from '../spaces/ui';
+import {StudioSpace} from '../spaces/StudioSpace';
+import { scopedKey, useSession, useCanEdit } from '../session';
+import { useEffect, useState, useRef } from 'react';
+import { Link, useBlocker, useParams, useSearchParams } from 'react-router-dom';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { Save, Plus, CheckCircle2, Sparkles } from 'lucide-react';
+import { api,useLibrary } from '../api';
+import { Empty,ErrorState,Loading } from '../components';
+import { useEditor } from '../store';
+import {usePlacementModel} from './placementModel';
+import type { Item, Project, Box } from '../types';
+import { Viewport } from './Viewport';
+import { SceneExplorer } from './SceneExplorer';
+import { ObjectProperties } from './ObjectProperties';
+import { OptimizationPanel } from './OptimizationPanel';
+import { useOptimizationPreview } from './useOptimizationPreview';
+import {useCatalogDrag,itemTemplate} from './catalogDrag';
+import {MeasurementPanel} from './MeasurementOverlay';
+import {TopView} from './TopView';
+import {EditorShortcuts} from './EditorShortcuts';
+import {EditorToolbar} from './EditorToolbar';
+import {useTools} from './editorTools';
+import {StudioShapes} from '../shapes/StudioShapes';
+import {isBox,shapeBounds,type ShapeTemplate} from '../shapes/geometry';
+
+export function Studio(){
+  const {id}=useParams(),[params,setParams]=useSearchParams(),incoming=useRef(''),client=useQueryClient();useSession(s=>s.session?.activeOrganizationId);const canEdit=useCanEdit();
+  const query=useQuery({queryKey:scopedKey('project',id),queryFn:()=>api.project(id!),enabled:!!id&&!!useSession.getState().session?.activeOrganizationId,refetchOnWindowFocus:false});
+  const immersion=useStudioImmersion();
+  const library=useLibrary(),{project:draft,selected,dirty,load,patch,select,drag,notice}=useEditor();
+  const catalog=useCatalogDrag(),view=useTools(s=>s.view),mode=useTools(s=>s.mode);
+  const optimization=useOptimizationPreview();
+  const [labels,setLabels]=useState(false),[grid,setGrid]=useState(true),[axes,setAxes]=useState(false),[reset,setReset]=useState(0),[tab,setTab]=useState<'objects'|'library'|'shapes'|'furniture'>('objects'),[saved,setSaved]=useState(false);
+  const mutation=useMutation({
+    mutationFn:({submitted}:{submitted:Project;source:Project})=>api.save(submitted.id,submitted),
+    onSuccess:(p,{source})=>{
+      const current=useEditor.getState().project;
+      if(current===source){load(p);setSaved(true);}else if(current?.id===p.id){useEditor.getState().rebaseVersion(p.version);setSaved(false);}
+      optimization.clear();client.setQueryData(scopedKey('project',p.id),p);client.invalidateQueries({queryKey:scopedKey('projects')});
+    },
+  });
+  const blocker=useBlocker(dirty||!!optimization.preview||optimization.pending||mutation.isPending);
+  useEffect(()=>{
+    const state=useEditor.getState();
+    if(query.data&&(!state.project||state.project.id!==id||!state.dirty))load(query.data);
+  },[query.data,id,load]);
+  useEffect(()=>{
+    const before=(e:BeforeUnloadEvent)=>{if(dirty||optimization.preview||optimization.pending){e.preventDefault();e.returnValue='';}};
+    window.addEventListener('beforeunload',before);return()=>window.removeEventListener('beforeunload',before);
+  },[dirty,optimization.preview,optimization.pending]);
+  useEffect(()=>()=>{useEditor.getState().endDrag(true);useCatalogDrag.getState().clear();useEditor.getState().clear();},[]);
+  useEffect(()=>{useSpaceUI.getState().reset();optimization.clear();setLabels(false);useTools.getState().reset();useCatalogDrag.getState().clear();},[id]);
+  useEffect(()=>{const assetId=params.get('furniture');if(!assetId||!canEdit||draft?.id!==id||incoming.current===id+assetId)return;incoming.current=id+assetId;const scope=useSession.getState().session?.activeOrganizationId;setParams({}, {replace:true});void furnitureApi.get(assetId).then(a=>{if(useEditor.getState().project?.id===id&&scope===useSession.getState().session?.activeOrganizationId)addFurniture(furnitureInstance(a));}).catch(e=>useEditor.setState({notice:(e as Error).message}));},[draft?.id,id,params,canEdit]);
+  const sourceProject=optimization.preview?.proposed||draft;
+  const model=usePlacementModel(sourceProject,drag);
+  if(!id)return <Empty><h2>Choose a project for the studio</h2><p>Open an existing space or create a new project.</p><Link className="button primary" to="/projects">Browse projects</Link></Empty>;
+  if(query.isPending||(!draft&&!query.isError))return <Loading/>;
+  if(query.isError)return <ErrorState error={query.error} retry={()=>query.refetch()}/>;
+  if(!draft||draft.id!==id)return <Loading/>;
+
+  const project=model.project!;
+  const readOnly=!canEdit||optimization.pending||!!optimization.preview||mutation.isPending;
+  const errors=model.errors,selectedBox=project.objects.find(b=>b.id===selected),visible=model.visible;
+  const mixed=project.objects.some(b=>!isBox(b));
+  function addFurniture(box:Box){const current=useEditor.getState().project;if(current&&current.objects.filter(b=>b.furniture).length>=100){useEditor.setState({notice:'A project supports at most 100 furniture instances.'});return;}if(!canEdit||!current||current.objects.length>=500||optimization.pending||optimization.preview||mutation.isPending)return;const placed=placeFurniture(current.space,box,current.objects);patch({objects:[...current.objects,placed]});select(placed.id);setTab('objects');setSaved(false);if(placed.unplaced)useEditor.setState({notice:'Furniture added unplaced; no valid position was found by the bounded Add helper. Drag from the catalog for precise placement or use Optimize Space.'});}
+  function addShape(template:ShapeTemplate){
+    const current=useEditor.getState().project;if(readOnly||!current||current.objects.length>=500)return;
+    const object={...structuredClone(template),id:crypto.randomUUID(),size:shapeBounds(template.geometry),instanceReference:'',orientation:template.allowedOrientations.includes('XYZ')?'XYZ' as const:template.allowedOrientations[0],position:{x:0,y:0,z:0},locked:false,unplaced:false};
+    patch({objects:[...current.objects,object]});select(object.id);setTab('objects');setSaved(false);
+  }
+  function add(item:Item){
+    if(readOnly)return;
+    const current=useEditor.getState().project;if(!current)return;
+    const count=Math.min(item.quantity,Math.max(0,500-current.objects.length));
+    const boxes=Array.from({length:count},(_,i)=>({id:crypto.randomUUID(),name:item.name+(count>1?' '+(i+1):''),sku:item.sku,size:{...item.size},weightGrams:item.weightGrams,allowedOrientations:[...item.allowedOrientations],stackable:item.stackable,fragile:item.fragile,orientation:item.allowedOrientations.includes('XYZ')?'XYZ' as const:item.allowedOrientations[0],position:{x:0,y:0,z:0},locked:false,unplaced:false,instanceReference:'',description:'',geometry:{type:'BOX' as const,...item.size},appearance:{color:'#dba968',finish:'MATTE' as const}}));
+    patch({objects:[...current.objects,...boxes]});select(boxes[0]?.id||null);setTab('objects');setSaved(false);
+  }
+  const saveProject=()=>mutation.mutate({submitted:draft,source:draft});
+  const saveDisabled=readOnly||!!drag||!!errors.length||!project.name.trim();
+  const clean=immersion.active&&immersion.clean;
+  function resetCamera(){useEditor.setState({focusRequest:null});setReset(n=>n+1);}
+  function cancel(){optimization.clear();select(null);resetCamera();}
+  return <div ref={immersion.ref} tabIndex={-1} aria-label="Studio workspace" className={'studio'+(immersion.active?' studio-fullscreen':'')} data-fullscreen-mode={immersion.mode}><EditorShortcuts disabled={readOnly}/>
+    <div className="studio-header"><div><div className="eyebrow">3D STUDIO / {project.scenario}</div>
+      <input aria-label="Project name" className="project-title-input" value={project.name} disabled={readOnly||!!drag} maxLength={120} onChange={e=>patch({name:e.target.value})}/>
+      <small>{drag||catalog.ghost?'Placement preview - not saved':optimization.preview?'Optimization preview — not saved':dirty?'Unsaved changes':saved?'Saved to database':'All changes saved'} · {visible.length} placed / {project.objects.length} inventory objects</small>
+    </div><div className="studio-actions">
+      <button className="optimize-button" disabled={readOnly||!!drag} onClick={()=>optimization.optimize(draft)}><Sparkles size={17}/>{optimization.pending?'Optimizing…':'Optimize Space'}</button>
+      <button className="primary" disabled={readOnly||!!drag||!!errors.length||!project.name.trim()} onClick={()=>mutation.mutate({submitted:draft,source:draft})}><Save size={17}/>{mutation.isPending?'Saving…':'Save project'}</button>
+    </div></div>
+    {blocker.state==='blocked'&&<div className="notice" role="alert"><strong>You have unsaved changes.</strong><p>Leave this project and discard your edits or preview?</p><button disabled={mutation.isPending} onClick={()=>blocker.proceed()}>Discard & leave</button><button className="primary" onClick={()=>blocker.reset()}>Keep editing</button></div>}
+    {mutation.isError&&<ErrorState error={mutation.error}/>}
+    {notice&&<div className="notice" role="alert">{notice}</div>}
+    {mixed&&<div className="notice" role="status">Mixed-shape optimization uses actual polygon footprints and conservative 64-sided cylinder footprints. Custom shapes stay upright on the floor and cannot support cargo.</div>}
+    {optimization.error&&<ErrorState error={optimization.error}/>}
+    {optimization.pending&&<div className="notice" role="status">Calculating supported placements using the current editor inventory. The saved project is unchanged.</div>}
+    {optimization.preview&&<OptimizationPanel preview={optimization.preview} saving={mutation.isPending} onCancel={cancel} onAccept={()=>{const p=optimization.preview;if(p)mutation.mutate({submitted:p.proposed,source:p.source});}}/>}
+
+    {project.space.definition&&<StudioSpace space={project.space} readOnly={readOnly||!!drag}/>}
+    <ModelStatus/><SceneBudget boxes={draft.objects}/>
+    {project.objects.some(b=>b.furniture)&&<p className="furniture-planning-note">Real 3D furniture - 2D footprints and optimization use calibrated collision proxies. Spatial packing does not imply ergonomic or aesthetic room design.</p>}
+    <MeasurementPanel/>
+    <div className="studio-workspace">
+      <aside className="studio-left"><div className="tabs"><button className={tab==='objects'?'active':''} onClick={()=>setTab('objects')}>Objects ({project.objects.length})</button><button className={tab==='library'?'active':''} onClick={()=>setTab('library')}>Library</button><button className={tab==='furniture'?'active':''} onClick={()=>setTab('furniture')}>Furniture</button><button className={tab==='shapes'?'active':''} onClick={()=>setTab('shapes')}>Shapes</button></div>
+        {tab==='objects'?<><SceneExplorer boxes={project.objects}/><button className="add-object" disabled={readOnly} onClick={()=>setTab('library')}><Plus size={16}/> Add from library</button></>:
+          tab==='furniture'?<FurnitureCatalog onAdd={addFurniture} readOnly={readOnly||project.objects.length>=500}/>:tab==='shapes'?<StudioShapes readOnly={readOnly||project.objects.length>=500} add={addShape}/>:<div className="studio-library">{library.isPending?<Loading/>:library.isError?<ErrorState error={library.error} retry={()=>library.refetch()}/>:library.data.map(({id,item})=><div className="library-mini" key={id} data-library-id={id} draggable={!readOnly&&project.objects.length<500} title="Drag one object into the viewport" onDragStart={e=>{if(readOnly||project.objects.length>=500){e.preventDefault();return;}useCatalogDrag.getState().start(itemTemplate(item));e.dataTransfer.setData('application/x-spacium-template','local');e.dataTransfer.effectAllowed='copy';}} onDragEnd={()=>useCatalogDrag.getState().clear()}><strong>{item.name}</strong><small>{item.size.width} × {item.size.height} × {item.size.depth} mm</small><button disabled={readOnly||project.objects.length+item.quantity>500} onClick={()=>add(item)}><Plus size={14}/> Add {item.quantity}</button></div>)}<p className="muted">New objects start at the origin. Move overlapping objects or use Optimize Space.</p><Link to="/library">Create a new object type ↗</Link></div>}
+      </aside>
+      <section className="viewport-panel"><div className="viewport-toolbar" aria-label="Studio toolbar"><EditorToolbar readOnly={readOnly} selected={selectedBox} labels={labels} setLabels={setLabels} grid={grid} setGrid={setGrid} axes={axes} setAxes={setAxes} reset={resetCamera}/><FullscreenButton active={immersion.active} disabled={!!drag||immersion.mode==='pending'} enter={immersion.enter} exit={immersion.exit}/><ImmersiveActions active={immersion.active} fallback={immersion.mode==='fallback'} clean={immersion.clean} setClean={immersion.setClean} save={saveProject} saveDisabled={saveDisabled}/></div><div className="viewport"><div className={'editor-views '+view}><div className="view-pane perspective-pane" hidden={view==='top'}><Viewport space={project.space} boxes={visible} invalidIds={model.invalidIds} grid={grid&&!clean} axes={axes&&!clean} move={!readOnly} labels={labels&&!clean} reset={reset} clean={clean} renderActive={view!=='top'}/></div><div className="view-pane top-pane" hidden={view==='perspective'}><TopView space={project.space} boxes={visible} invalidIds={model.invalidIds} readOnly={readOnly} labels={labels&&!clean} grid={grid&&!clean} reset={reset} clean={clean}/></div></div>{catalog.ghost&&<div className={'placement-feedback '+(catalog.errors.length?'invalid':'valid')} role="status">{catalog.errors[0]||'Valid floor placement - release to create an independent instance'}</div>}<div className="viewport-caption">{mode==='direct'?'Drag mesh to move; empty space to orbit; Esc cancels':mode==='measure'?'Click scene points to measure; Esc exits':mode==='xyz'?'Drag XYZ handles; drag empty space to orbit':'Click to select; double-click to inspect; drag empty space to orbit'}</div></div><div className="viewport-status"><span>{project.space.size.width} × {project.space.size.height} × {project.space.size.depth} mm</span><span>Y ↑ · Floor Y = 0</span></div></section>
+      <ObjectProperties project={project} readOnly={readOnly||!!drag}/>
+    </div>
+    <section className={'validation '+(errors.length?'invalid':'valid')} role="status"><strong>{errors.length?`${errors.length} validation issue${errors.length===1?'':'s'} — saving disabled`:<><CheckCircle2 size={16}/> Geometry checks passed</>}</strong>{errors.length>0&&<ul>{errors.slice(0,20).map((e,i)=><li key={i}>{e}</li>)}{errors.length>20&&<li>…and {errors.length-20} more</li>}</ul>}<small>Checks: bounds, overlap, weight, orientation and full single-object support. Fragile objects stay on the floor; fragile and non-stackable objects cannot support cargo. Physical stability and load distribution are not modeled.</small></section>
+  </div>;
+}
+

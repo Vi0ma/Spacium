@@ -1,0 +1,11 @@
+import {it,expect} from 'vitest';
+import {snapPosition} from './snapping';
+import {defaultSnap} from './editorTools';
+import type {Box,Space} from '../types';
+const space:Space={size:{width:1000,height:1000,depth:1000},maxWeightGrams:10000};
+const b:Box={id:'a',name:'A',sku:'A',size:{width:200,height:100,depth:200},weightGrams:100,allowedOrientations:['XYZ'],orientation:'XYZ',position:{x:0,y:0,z:0},stackable:true,fragile:false};
+it('snaps each preset in mm and leaves vertical levels unchanged during horizontal editing',()=>{for(const step of [10,50,100]){const r=snapPosition(space,b,{x:126,y:123,z:278},[],{...defaultSnap,step},['x','z']);expect(r.position).toEqual({x:Math.round(126/step)*step,y:123,z:Math.round(278/step)*step});}});
+it('supports grid off and floor snapping without changing source geometry',()=>{expect(snapPosition(space,b,{x:126.4,y:13,z:278.2},[],{...defaultSnap,grid:false}).position).toEqual({x:126,y:0,z:278});expect(b.position).toEqual({x:0,y:0,z:0});});
+it('aligns box faces with guides and never introduces interior penetration',()=>{const other={...b,id:'obstacle',position:{x:400,y:0,z:0}};const r=snapPosition(space,b,{x:207,y:0,z:0},[other],{...defaultSnap,grid:false,align:true});expect(r.position.x).toBe(200);expect(r.guides).toContainEqual({axis:'x',value:400});});
+it('rejects collision-producing alignment and supports full box top faces only',()=>{const support={...b,id:'support'};expect(snapPosition(space,b,{x:0,y:111,z:0},[support],{...defaultSnap,align:true}).position.y).toBe(100);const custom={...support,geometry:{type:'CYLINDER' as const,radius:100,height:100,segments:16},stackable:false};expect(snapPosition(space,b,{x:0,y:111,z:0},[custom],{...defaultSnap,align:true}).position.y).toBe(110);});
+it('preserves custom concave recess access while conservatively aligning envelopes',()=>{const l={...b,id:'l',size:{width:600,height:100,depth:600},geometry:{type:'EXTRUDED_POLYGON' as const,height:100,closed:true,vertices:[{x:0,z:0},{x:600,z:0},{x:600,z:200},{x:200,z:200},{x:200,z:600},{x:0,z:600}]},stackable:false};const r=snapPosition(space,b,{x:200,y:0,z:200},[l],{...defaultSnap,align:true});expect(r.position).toEqual({x:200,y:0,z:200});});

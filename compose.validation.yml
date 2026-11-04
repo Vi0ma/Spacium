@@ -1,0 +1,58 @@
+services:
+  maven:
+    image: maven:3.9.12-eclipse-temurin-21
+    profiles: [tools]
+    working_dir: /workspace/backend
+    volumes:
+      - ./backend:/workspace/backend
+      - maven_cache:/root/.m2
+    environment:
+      TEST_DB_URL: jdbc:postgresql://postgres:5432/spacium_test
+      TEST_DB_USER: spacium_runtime
+      TEST_DB_PASSWORD: ${RUNTIME_DB_PASSWORD}
+      TEST_DB_DRIVER: org.postgresql.Driver
+      MIGRATION_DB_USER: spacium_migrator
+      MIGRATION_DB_PASSWORD: ${MIGRATION_DB_PASSWORD}
+      TEST_ADMIN_URL: jdbc:postgresql://postgres:5432/spacium_test
+      TEST_ADMIN_USER: ${POSTGRES_USER:-spacium}
+      TEST_ADMIN_PASSWORD: ${POSTGRES_PASSWORD}
+    command: [mvn, --batch-mode, --no-transfer-progress, clean, verify]
+  maven-postgres:
+    extends: maven
+    environment:
+      TEST_DB_URL: jdbc:postgresql://postgres:5432/spacium_test
+      TEST_DB_USER: spacium_runtime
+      TEST_DB_PASSWORD: ${RUNTIME_DB_PASSWORD}
+      TEST_DB_DRIVER: org.postgresql.Driver
+  browser-install:
+    image: node:22.23.3-alpine
+    profiles: [tools]
+    working_dir: /tools
+    volumes:
+      - ./.local/browser:/tools
+    command: [npm, install, --save-exact, --no-audit, --no-fund, '@playwright/test@1.58.2']
+  db-provision:
+    image: postgres:17-alpine
+    profiles: [tools]
+    volumes:
+      - ./scripts/db:/operator:ro
+    environment:
+      PGHOST: postgres
+      PGDATABASE: ${POSTGRES_DB:-spacium}
+      PGUSER: ${POSTGRES_USER:-spacium}
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      MIGRATION_DB_PASSWORD: ${MIGRATION_DB_PASSWORD}
+      RUNTIME_DB_PASSWORD: ${RUNTIME_DB_PASSWORD}
+    command: [psql, -f, /operator/provision-roles.sql]
+  db-provision-test:
+    extends: db-provision
+    environment:
+      PGDATABASE: spacium_test
+  demo-test-access:
+    extends: db-provision
+    command: [psql, -v, "test_email=${E2E_EMAIL:-acceptance-owner@spacium.test}", -f, /operator/grant-demo-test-access.sql]
+  demo-test-revoke:
+    extends: db-provision
+    command: [psql, -v, "test_email=${E2E_EMAIL:-acceptance-owner@spacium.test}", -f, /operator/revoke-demo-test-access.sql]
+volumes:
+  maven_cache:

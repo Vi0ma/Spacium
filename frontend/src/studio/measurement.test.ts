@@ -1,0 +1,7 @@
+import {it,expect,afterEach} from 'vitest';
+import {useMeasurement,measuredDistance,displayDistance} from './measurement';
+import {useEditor} from '../store';
+afterEach(()=>useMeasurement.getState().clear());
+it('calculates real 3D distances and excludes Y only for horizontal measurements',()=>{const points=[{x:0,y:0,z:0},{x:300,y:400,z:0}];expect(measuredDistance(points,'3d')).toBe(500);expect(measuredDistance(points,'2d')).toBe(300);expect(displayDistance(1000,'mm')).toBe('1000.00 mm');expect(displayDistance(1000,'cm')).toBe('100.00 cm');expect(displayDistance(1000,'m')).toBe('1.00 m');});
+it('keeps independent point picking transient and never mixes 2D and 3D endpoints',()=>{const m=useMeasurement.getState(),before=useEditor.getState().project;m.mark({x:0,y:10,z:0},'3d');m.mark({x:300,y:410,z:0},'3d');expect(measuredDistance(useMeasurement.getState().points,'3d')).toBe(500);m.mark({x:10,y:20,z:30},'2d');expect(useMeasurement.getState().points).toEqual([{x:10,y:0,z:30}]);expect(useEditor.getState().project).toBe(before);m.mark({x:NaN,y:0,z:0},'2d');expect(useMeasurement.getState().points).toHaveLength(1);});
+it('clears measurement coordinates and units with the editing scope',()=>{useMeasurement.getState().mark({x:1,y:2,z:3},'3d');useMeasurement.getState().setUnit('m');useEditor.getState().clear();expect(useMeasurement.getState().points).toHaveLength(0);expect(useMeasurement.getState().unit).toBe('mm');});

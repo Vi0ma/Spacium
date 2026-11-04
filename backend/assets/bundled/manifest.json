@@ -1,0 +1,627 @@
+[
+  {
+    "id": "89f95f32-a139-524b-87bb-a81092128ec8",
+    "providerAssetId": "GothicBed_01",
+    "name": "Gothic Bed 01",
+    "category": "Beds",
+    "provider": "Poly Haven",
+    "collection": "Realistic",
+    "sourceUrl": "https://polyhaven.com/a/GothicBed_01",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://polyhaven.com/license",
+    "modelFile": "89f95f32-a139-524b-87bb-a81092128ec8/model.glb",
+    "thumbnailFile": "89f95f32-a139-524b-87bb-a81092128ec8/thumbnail.png",
+    "bytes": 1154248,
+    "sha256": "870218f33d39926291b1986c65c47ded30289ddf2dce5d2df895567b2fe93853",
+    "sourceDimensionsMm": [
+      1493.751883506775,
+      2039.9999022483826,
+      1533.8402975614968
+    ],
+    "sourceGltfUrl": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/GothicBed_01/GothicBed_01_1k.gltf",
+    "sourceMd5": "0635fcafb5d406ed9b10655a91f1eabb",
+    "textureResolution": "1K",
+    "downloadedAt": "2026-10-30",
+    "conversion": "Lossless glTF JSON/BIN/image embedding into GLB; no mesh/material/UV/transform changes",
+    "files": {
+      "include": {
+        "textures/GothicBed_01_diff_1k.jpg": {
+          "size": 116672,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/GothicBed_01/GothicBed_01_diff_1k.jpg",
+          "md5": "d716199b889debf74c6fb2a8435f3625"
+        },
+        "textures/GothicBed_01_nor_gl_1k.jpg": {
+          "size": 196568,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/GothicBed_01/GothicBed_01_nor_gl_1k.jpg",
+          "md5": "053bdd651a8cfe4e271c59976bd7c646"
+        },
+        "GothicBed_01.bin": {
+          "size": 658648,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/GothicBed_01/GothicBed_01.bin",
+          "md5": "6311b36b274a2062e20083631acddd18"
+        },
+        "textures/GothicBed_01_arm_1k.jpg": {
+          "size": 180642,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/GothicBed_01/GothicBed_01_arm_1k.jpg",
+          "md5": "a4e48dc5745de68a3ae2d68ba7a48f97"
+        }
+      },
+      "size": 2683,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/GothicBed_01/GothicBed_01_1k.gltf",
+      "md5": "0635fcafb5d406ed9b10655a91f1eabb"
+    },
+    "verifiedNormalizedDimensionsMm": {
+      "width": 1494,
+      "height": 1534,
+      "depth": 2040
+    },
+    "triangles": 18745,
+    "meshParts": 1,
+    "textures": 3,
+    "thumbnailSha256": "a34bf958e7d7be6296dfc65801e7fba783177d4f3843f6bb7df1c458a7e4f494"
+  },
+  {
+    "id": "4407dd39-a982-5557-abe2-e8e462b46476",
+    "providerAssetId": "potted_plant_01",
+    "name": "Potted Plant 01",
+    "category": "Plants",
+    "provider": "Poly Haven",
+    "collection": "Realistic",
+    "sourceUrl": "https://polyhaven.com/a/potted_plant_01",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://polyhaven.com/license",
+    "modelFile": "4407dd39-a982-5557-abe2-e8e462b46476/model.glb",
+    "thumbnailFile": "4407dd39-a982-5557-abe2-e8e462b46476/thumbnail.png",
+    "bytes": 6322096,
+    "sha256": "796a9e374206f354c94e69e50d24731b609fecd1e8abce8af6af882fec32db10",
+    "sourceDimensionsMm": [
+      588.9185070991516,
+      636.6117596626282,
+      1350.7787585258484
+    ],
+    "sourceGltfUrl": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/potted_plant_01/potted_plant_01_1k.gltf",
+    "sourceMd5": "199e9e3d68f5447142db4066d60ae3f0",
+    "textureResolution": "1K",
+    "downloadedAt": "2026-10-30",
+    "conversion": "Lossless glTF JSON/BIN/image embedding into GLB; no mesh/material/UV/transform changes",
+    "files": {
+      "include": {
+        "textures/potted_plant_01_pot_rough_1k.jpg": {
+          "size": 173192,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/potted_plant_01/potted_plant_01_pot_rough_1k.jpg",
+          "md5": "8f2e400f94843a9239229bfe99d16688"
+        },
+        "textures/potted_plant_01_leaves_nor_gl_1k.jpg": {
+          "size": 177105,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/potted_plant_01/potted_plant_01_leaves_nor_gl_1k.jpg",
+          "md5": "0a7ea996bb2a4e9e19a5299a5b654406"
+        },
+        "textures/potted_plant_01_pot_diff_1k.jpg": {
+          "size": 204900,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/potted_plant_01/potted_plant_01_pot_diff_1k.jpg",
+          "md5": "67114dcd68232a6da88c627e144e65c4"
+        },
+        "potted_plant_01.bin": {
+          "size": 5345188,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/potted_plant_01/potted_plant_01.bin",
+          "md5": "18377bd8d99b20a8d5fc5cf03cbf94b2"
+        },
+        "textures/potted_plant_01_leaves_rough_1k.jpg": {
+          "size": 91706,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/potted_plant_01/potted_plant_01_leaves_rough_1k.jpg",
+          "md5": "6251bfd59ced0360c16d9c286adbb131"
+        },
+        "textures/potted_plant_01_pot_nor_gl_1k.jpg": {
+          "size": 200349,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/potted_plant_01/potted_plant_01_pot_nor_gl_1k.jpg",
+          "md5": "7388c8cba421175fd70969df077988a1"
+        },
+        "textures/potted_plant_01_leaves_diff_1k.jpg": {
+          "size": 124730,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/potted_plant_01/potted_plant_01_leaves_diff_1k.jpg",
+          "md5": "8cbaaa24c18c61be4201c473773dbffc"
+        }
+      },
+      "size": 7969,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/potted_plant_01/potted_plant_01_1k.gltf",
+      "md5": "199e9e3d68f5447142db4066d60ae3f0"
+    },
+    "verifiedNormalizedDimensionsMm": {
+      "width": 588,
+      "height": 1351,
+      "depth": 634
+    },
+    "triangles": 176226,
+    "meshParts": 4,
+    "textures": 6,
+    "thumbnailSha256": "9a2d4a0d8580cf605012d83cb207c78b40b3db84c26933e68b56ae2caf4878ea"
+  },
+  {
+    "id": "7c73a160-0908-5efa-9967-59f4966f4d1d",
+    "providerAssetId": "Sofa_01",
+    "name": "Sofa 01",
+    "category": "Sofas",
+    "provider": "Poly Haven",
+    "collection": "Realistic",
+    "sourceUrl": "https://polyhaven.com/a/Sofa_01",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://polyhaven.com/license",
+    "modelFile": "7c73a160-0908-5efa-9967-59f4966f4d1d/model.glb",
+    "thumbnailFile": "7c73a160-0908-5efa-9967-59f4966f4d1d/thumbnail.png",
+    "bytes": 516996,
+    "sha256": "be520a1a5ca65b87947e623f11112b0b8b9647d6eb87db11cff3c2c8df82b84b",
+    "sourceDimensionsMm": [
+      1571.4675784111023,
+      658.0145359039307,
+      796.515051391907
+    ],
+    "sourceGltfUrl": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/Sofa_01/Sofa_01_1k.gltf",
+    "sourceMd5": "b5f8106d38a9e8dcb52b883663bbeed1",
+    "textureResolution": "1K",
+    "downloadedAt": "2026-10-30",
+    "conversion": "Lossless glTF JSON/BIN/image embedding into GLB; no mesh/material/UV/transform changes",
+    "files": {
+      "include": {
+        "textures/Sofa_01_diff_1k.jpg": {
+          "size": 134925,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/Sofa_01/Sofa_01_diff_1k.jpg",
+          "md5": "a4d07c6c0fd696cb6fa4bd5bad1debc3"
+        },
+        "textures/Sofa_01_nor_gl_1k.jpg": {
+          "size": 154517,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/Sofa_01/Sofa_01_nor_gl_1k.jpg",
+          "md5": "7e4aca2b86e09375d25182c7bd4580db"
+        },
+        "Sofa_01.bin": {
+          "size": 111264,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/Sofa_01/Sofa_01.bin",
+          "md5": "77b6d42bd17eed825d5d65c769c71f0c"
+        },
+        "textures/Sofa_01_arm_1k.jpg": {
+          "size": 114593,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/Sofa_01/Sofa_01_arm_1k.jpg",
+          "md5": "c7b757edd1f5fb506341be0063b9a3eb"
+        }
+      },
+      "size": 2636,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/Sofa_01/Sofa_01_1k.gltf",
+      "md5": "b5f8106d38a9e8dcb52b883663bbeed1"
+    },
+    "verifiedNormalizedDimensionsMm": {
+      "width": 1572,
+      "height": 797,
+      "depth": 659
+    },
+    "triangles": 4101,
+    "meshParts": 1,
+    "textures": 3,
+    "thumbnailSha256": "d890f45b0de33c8bd63a6c3a905d5271a7271941ca7a24dd581aee084b73c8ca"
+  },
+  {
+    "id": "20115448-1873-580c-8713-85239e139e05",
+    "providerAssetId": "ArmChair_01",
+    "name": "Arm Chair 01",
+    "category": "Chairs",
+    "provider": "Poly Haven",
+    "collection": "Realistic",
+    "sourceUrl": "https://polyhaven.com/a/ArmChair_01",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://polyhaven.com/license",
+    "modelFile": "20115448-1873-580c-8713-85239e139e05/model.glb",
+    "thumbnailFile": "20115448-1873-580c-8713-85239e139e05/thumbnail.png",
+    "bytes": 768184,
+    "sha256": "f9bd3c1f4073b9cab1600df1599326491bf7b5fdbce46b3c7d5e9c3b0389f7f3",
+    "sourceDimensionsMm": [
+      848.4309017658234,
+      765.7602727413177,
+      1065.087635157397
+    ],
+    "sourceGltfUrl": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/ArmChair_01/ArmChair_01_1k.gltf",
+    "sourceMd5": "39d1e4b0ffdde688c98335c9621e3aae",
+    "textureResolution": "1K",
+    "downloadedAt": "2026-10-30",
+    "conversion": "Lossless glTF JSON/BIN/image embedding into GLB; no mesh/material/UV/transform changes",
+    "files": {
+      "include": {
+        "textures/Armchair_01_diff_1k.jpg": {
+          "size": 184246,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/ArmChair_01/Armchair_01_diff_1k.jpg",
+          "md5": "9166f2c24f2114a5fa5513950ed9b9ae"
+        },
+        "ArmChair_01.bin": {
+          "size": 154012,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/ArmChair_01/ArmChair_01.bin",
+          "md5": "fbd842795fdec75d94f1335c28acfc0e"
+        },
+        "textures/Armchair_01_nor_gl_1k.jpg": {
+          "size": 289916,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/ArmChair_01/Armchair_01_nor_gl_1k.jpg",
+          "md5": "8541821edd6dcb319b7f9841d849fbbe"
+        },
+        "textures/Armchair_01_arm_1k.jpg": {
+          "size": 138327,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/ArmChair_01/Armchair_01_arm_1k.jpg",
+          "md5": "2ea528244dd6fc0deb2af1a555c0a312"
+        }
+      },
+      "size": 2643,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/ArmChair_01/ArmChair_01_1k.gltf",
+      "md5": "39d1e4b0ffdde688c98335c9621e3aae"
+    },
+    "verifiedNormalizedDimensionsMm": {
+      "width": 849,
+      "height": 1066,
+      "depth": 766
+    },
+    "triangles": 5626,
+    "meshParts": 1,
+    "textures": 3,
+    "thumbnailSha256": "1298b80a589f6b5cf7baf8fe1f807799a7631c5fb8ffa74400d9e751e640f7b1"
+  },
+  {
+    "id": "d9e6ed9e-854d-590c-9f9c-5386991f21b2",
+    "providerAssetId": "SchoolDesk_01",
+    "name": "School Desk 01",
+    "category": "Desks",
+    "provider": "Poly Haven",
+    "collection": "Realistic",
+    "sourceUrl": "https://polyhaven.com/a/SchoolDesk_01",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://polyhaven.com/license",
+    "modelFile": "d9e6ed9e-854d-590c-9f9c-5386991f21b2/model.glb",
+    "thumbnailFile": "d9e6ed9e-854d-590c-9f9c-5386991f21b2/thumbnail.png",
+    "bytes": 420656,
+    "sha256": "64b46bfd22ed1295ec1ebd9d48e839e03a53a00d53a0cae74a301330ef675067",
+    "sourceDimensionsMm": [
+      711.7760181427002,
+      545.9675788879395,
+      882.6298794883769
+    ],
+    "sourceGltfUrl": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/SchoolDesk_01/SchoolDesk_01_1k.gltf",
+    "sourceMd5": "f327b010a117ab6af3dec7538cdf23ee",
+    "textureResolution": "1K",
+    "downloadedAt": "2026-10-30",
+    "conversion": "Lossless glTF JSON/BIN/image embedding into GLB; no mesh/material/UV/transform changes",
+    "files": {
+      "include": {
+        "textures/SchoolDesk_01_diff_1k.jpg": {
+          "size": 71566,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/SchoolDesk_01/SchoolDesk_01_diff_1k.jpg",
+          "md5": "f6be3e2428c88c86c1a328798b592e5e"
+        },
+        "textures/SchoolDesk_01_nor_gl_1k.jpg": {
+          "size": 85765,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/SchoolDesk_01/SchoolDesk_01_nor_gl_1k.jpg",
+          "md5": "b79a0c557ecea2c7d79433ac70547a43"
+        },
+        "textures/SchoolDesk_01_arm_1k.jpg": {
+          "size": 134042,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/SchoolDesk_01/SchoolDesk_01_arm_1k.jpg",
+          "md5": "34b3a4444d2a2b0266e3bf3a6dfc9b2c"
+        },
+        "SchoolDesk_01.bin": {
+          "size": 127564,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/SchoolDesk_01/SchoolDesk_01.bin",
+          "md5": "af08b1337236d6b951ea9805032abd32"
+        }
+      },
+      "size": 2686,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/SchoolDesk_01/SchoolDesk_01_1k.gltf",
+      "md5": "f327b010a117ab6af3dec7538cdf23ee"
+    },
+    "verifiedNormalizedDimensionsMm": {
+      "width": 712,
+      "height": 883,
+      "depth": 546
+    },
+    "triangles": 4162,
+    "meshParts": 1,
+    "textures": 3,
+    "thumbnailSha256": "ac81cd94d462f5e04b2d287a981f6f5b1da04f4db4b22657930abca08dcc2629"
+  },
+  {
+    "id": "8e662011-89ee-5839-baad-a8c2619f5505",
+    "providerAssetId": "wooden_table_02",
+    "name": "Wooden Table 02",
+    "category": "Tables",
+    "provider": "Poly Haven",
+    "collection": "Realistic",
+    "sourceUrl": "https://polyhaven.com/a/wooden_table_02",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://polyhaven.com/license",
+    "modelFile": "8e662011-89ee-5839-baad-a8c2619f5505/model.glb",
+    "thumbnailFile": "8e662011-89ee-5839-baad-a8c2619f5505/thumbnail.png",
+    "bytes": 484344,
+    "sha256": "b34bcb468265352371b0b031bf66872732ac34835b92d6fdea059719edd79cd0",
+    "sourceDimensionsMm": [
+      1134.41663980484,
+      706.0248255729675,
+      799.5428870490286
+    ],
+    "sourceGltfUrl": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/wooden_table_02/wooden_table_02_1k.gltf",
+    "sourceMd5": "957c5d94784eed976cb4c6f0256a85e7",
+    "textureResolution": "1K",
+    "downloadedAt": "2026-10-30",
+    "conversion": "Lossless glTF JSON/BIN/image embedding into GLB; no mesh/material/UV/transform changes",
+    "files": {
+      "include": {
+        "textures/wooden_table_02_diff_1k.jpg": {
+          "size": 178379,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_table_02/wooden_table_02_diff_1k.jpg",
+          "md5": "07075a87918208594260c86c727e4396"
+        },
+        "textures/wooden_table_02_nor_gl_1k.jpg": {
+          "size": 122129,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_table_02/wooden_table_02_nor_gl_1k.jpg",
+          "md5": "63ac7819b624149e77ae9459472ded6d"
+        },
+        "wooden_table_02.bin": {
+          "size": 7576,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/wooden_table_02/wooden_table_02.bin",
+          "md5": "a17c24e5366a0f7ad5522b88a4a9ea85"
+        },
+        "textures/wooden_table_02_arm_1k.jpg": {
+          "size": 174545,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_table_02/wooden_table_02_arm_1k.jpg",
+          "md5": "8ee06c71a226e7f53b2ba53da79a55be"
+        }
+      },
+      "size": 2687,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/wooden_table_02/wooden_table_02_1k.gltf",
+      "md5": "957c5d94784eed976cb4c6f0256a85e7"
+    },
+    "verifiedNormalizedDimensionsMm": {
+      "width": 1135,
+      "height": 800,
+      "depth": 707
+    },
+    "triangles": 196,
+    "meshParts": 1,
+    "textures": 3,
+    "thumbnailSha256": "bd2da63c67797e64f43ac08bafc6e71d48756968d360877eeda3bdce6cf6aa0e"
+  },
+  {
+    "id": "0f63b997-73cb-521f-860e-9ddb8aeda3f2",
+    "providerAssetId": "GothicCabinet_01",
+    "name": "Gothic Cabinet 01",
+    "category": "Storage",
+    "provider": "Poly Haven",
+    "collection": "Realistic",
+    "sourceUrl": "https://polyhaven.com/a/GothicCabinet_01",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://polyhaven.com/license",
+    "modelFile": "0f63b997-73cb-521f-860e-9ddb8aeda3f2/model.glb",
+    "thumbnailFile": "0f63b997-73cb-521f-860e-9ddb8aeda3f2/thumbnail.png",
+    "bytes": 1011844,
+    "sha256": "3b3131b060ec259c6e26a12a07f7bc31876dfaec0ffcbcff74beca962e3d049b",
+    "sourceDimensionsMm": [
+      1719.1437482833862,
+      1128.6656260490417,
+      2360.900953424988
+    ],
+    "sourceGltfUrl": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/GothicCabinet_01/GothicCabinet_01_1k.gltf",
+    "sourceMd5": "d6ec468ab981336f76f35f10d566e460",
+    "textureResolution": "1K",
+    "downloadedAt": "2026-10-30",
+    "conversion": "Lossless glTF JSON/BIN/image embedding into GLB; no mesh/material/UV/transform changes",
+    "files": {
+      "include": {
+        "GothicCabinet_01.bin": {
+          "size": 486532,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/GothicCabinet_01/GothicCabinet_01.bin",
+          "md5": "4c2f20b4b5fbf8c33b86b04dcf805c5f"
+        },
+        "textures/GothicCabinet_01_nor_gl_1k.jpg": {
+          "size": 169970,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/GothicCabinet_01/GothicCabinet_01_nor_gl_1k.jpg",
+          "md5": "a2912d1111ac0a4877af75280e539763"
+        },
+        "textures/GothicCabinet_01_diff_1k.jpg": {
+          "size": 136344,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/GothicCabinet_01/GothicCabinet_01_diff_1k.jpg",
+          "md5": "67ce3b2ce0a43cd209114084d49de35c"
+        },
+        "textures/GothicCabinet_01_arm_1k.jpg": {
+          "size": 213632,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/GothicCabinet_01/GothicCabinet_01_arm_1k.jpg",
+          "md5": "8f88a6ca9bde9970644ba65086a33f39"
+        }
+      },
+      "size": 8968,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/GothicCabinet_01/GothicCabinet_01_1k.gltf",
+      "md5": "d6ec468ab981336f76f35f10d566e460"
+    },
+    "verifiedNormalizedDimensionsMm": {
+      "width": 1720,
+      "height": 2361,
+      "depth": 1117
+    },
+    "triangles": 12170,
+    "meshParts": 5,
+    "textures": 3,
+    "thumbnailSha256": "499e12225625967f212d72d8a804b2919e21918308ec4e737f9e7cce337149e6"
+  },
+  {
+    "id": "8143bd2f-9548-5d7a-8f50-1bcf36f601d1",
+    "providerAssetId": "Shelf_01",
+    "name": "Shelf 01",
+    "category": "Shelves",
+    "provider": "Poly Haven",
+    "collection": "Realistic",
+    "sourceUrl": "https://polyhaven.com/a/Shelf_01",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://polyhaven.com/license",
+    "modelFile": "8143bd2f-9548-5d7a-8f50-1bcf36f601d1/model.glb",
+    "thumbnailFile": "8143bd2f-9548-5d7a-8f50-1bcf36f601d1/thumbnail.png",
+    "bytes": 604500,
+    "sha256": "90f91187dda2dcfee5d1d5a3de0246741e3a7d1d436e1efe46d34d206ea8ddb5",
+    "sourceDimensionsMm": [
+      1003.443717956543,
+      256.9795063869833,
+      2080.310344696045
+    ],
+    "sourceGltfUrl": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/Shelf_01/Shelf_01_1k.gltf",
+    "sourceMd5": "9e852782eeae96108206c888d2b68df1",
+    "textureResolution": "1K",
+    "downloadedAt": "2026-10-30",
+    "conversion": "Lossless glTF JSON/BIN/image embedding into GLB; no mesh/material/UV/transform changes",
+    "files": {
+      "include": {
+        "textures/Shelf_01_diff_1k.jpg": {
+          "size": 153220,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/Shelf_01/Shelf_01_diff_1k.jpg",
+          "md5": "965ce260ce114308026fe98260cd482a"
+        },
+        "Shelf_01.bin": {
+          "size": 12676,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/Shelf_01/Shelf_01.bin",
+          "md5": "bf2ff8bef60025c079565fd1926b8476"
+        },
+        "textures/Shelf_01_nor_gl_1k.jpg": {
+          "size": 231393,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/Shelf_01/Shelf_01_nor_gl_1k.jpg",
+          "md5": "3ccf77ba277b06f29e3e68233a83bae7"
+        },
+        "textures/Shelf_01_arm_1k.jpg": {
+          "size": 205542,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/Shelf_01/Shelf_01_arm_1k.jpg",
+          "md5": "b0044e2cc568cd2a7f906ca56f473542"
+        }
+      },
+      "size": 2617,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/Shelf_01/Shelf_01_1k.gltf",
+      "md5": "9e852782eeae96108206c888d2b68df1"
+    },
+    "verifiedNormalizedDimensionsMm": {
+      "width": 1004,
+      "height": 2081,
+      "depth": 257
+    },
+    "triangles": 182,
+    "meshParts": 1,
+    "textures": 3,
+    "thumbnailSha256": "2325cbc00ffa06a4b2d8f2e5a2d2afa13136b41ca04354fc55ce699a024c98c2"
+  },
+  {
+    "id": "2ddeb64e-ebe6-519f-b8f4-69605c5d5875",
+    "providerAssetId": "ClassicNightstand_01",
+    "name": "Classic Nightstand 01",
+    "category": "Nightstands",
+    "provider": "Poly Haven",
+    "collection": "Realistic",
+    "sourceUrl": "https://polyhaven.com/a/ClassicNightstand_01",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://polyhaven.com/license",
+    "modelFile": "2ddeb64e-ebe6-519f-b8f4-69605c5d5875/model.glb",
+    "thumbnailFile": "2ddeb64e-ebe6-519f-b8f4-69605c5d5875/thumbnail.png",
+    "bytes": 443948,
+    "sha256": "9b9887f56b3b633e7e9711281674ee9a46a1ff28b9e8ed0a1e83411cab56cfaa",
+    "sourceDimensionsMm": [
+      567.7522718906403,
+      424.192875623703,
+      699.9649838462041
+    ],
+    "sourceGltfUrl": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/ClassicNightstand_01/ClassicNightstand_01_1k.gltf",
+    "sourceMd5": "8c2c91db450dd05773d052450e5b5816",
+    "textureResolution": "1K",
+    "downloadedAt": "2026-10-30",
+    "conversion": "Lossless glTF JSON/BIN/image embedding into GLB; no mesh/material/UV/transform changes",
+    "files": {
+      "include": {
+        "textures/ClassicNightstand_01_arm_1k.jpg": {
+          "size": 111670,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/ClassicNightstand_01/ClassicNightstand_01_arm_1k.jpg",
+          "md5": "c935951f5c188a202957753dd42b2e70"
+        },
+        "ClassicNightstand_01.bin": {
+          "size": 68684,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/ClassicNightstand_01/ClassicNightstand_01.bin",
+          "md5": "a97360812af4796a6abf592b4f893b51"
+        },
+        "textures/ClassicNightstand_01_nor_gl_1k.jpg": {
+          "size": 154306,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/ClassicNightstand_01/ClassicNightstand_01_nor_gl_1k.jpg",
+          "md5": "2238bf1c92152c6650cc3e45263e8b3d"
+        },
+        "textures/ClassicNightstand_01_diff_1k.jpg": {
+          "size": 107526,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/ClassicNightstand_01/ClassicNightstand_01_diff_1k.jpg",
+          "md5": "5c4482658007e18e9c73666e44b955b7"
+        }
+      },
+      "size": 2754,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/ClassicNightstand_01/ClassicNightstand_01_1k.gltf",
+      "md5": "8c2c91db450dd05773d052450e5b5816"
+    },
+    "verifiedNormalizedDimensionsMm": {
+      "width": 568,
+      "height": 700,
+      "depth": 425
+    },
+    "triangles": 2002,
+    "meshParts": 1,
+    "textures": 3,
+    "thumbnailSha256": "4500ee9ad9db20de11a19aae0602e4a79c62ec8d441438ef5646d11109a7288b"
+  },
+  {
+    "id": "27087def-a5d8-5a1b-839c-cdae53f6a296",
+    "providerAssetId": "ceramic_vase_01",
+    "name": "Ceramic Vase 01",
+    "category": "Decor",
+    "provider": "Poly Haven",
+    "collection": "Realistic",
+    "sourceUrl": "https://polyhaven.com/a/ceramic_vase_01",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://polyhaven.com/license",
+    "modelFile": "27087def-a5d8-5a1b-839c-cdae53f6a296/model.glb",
+    "thumbnailFile": "27087def-a5d8-5a1b-839c-cdae53f6a296/thumbnail.png",
+    "bytes": 417476,
+    "sha256": "87084135ff033291b7f2958d00e5a4f963706d393eed1b2039a8712ed7de2f71",
+    "sourceDimensionsMm": [
+      204.87193763256073,
+      206.37669414281845,
+      401.379804010503
+    ],
+    "sourceGltfUrl": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/ceramic_vase_01/ceramic_vase_01_1k.gltf",
+    "sourceMd5": "8f11b5472424578c2c505dee271a0868",
+    "textureResolution": "1K",
+    "downloadedAt": "2026-10-30",
+    "conversion": "Lossless glTF JSON/BIN/image embedding into GLB; no mesh/material/UV/transform changes",
+    "files": {
+      "include": {
+        "textures/ceramic_vase_01_nor_gl_1k.jpg": {
+          "size": 36504,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/ceramic_vase_01/ceramic_vase_01_nor_gl_1k.jpg",
+          "md5": "46081f52a4e9bb58d706477318627a22"
+        },
+        "textures/ceramic_vase_01_diff_1k.jpg": {
+          "size": 32351,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/ceramic_vase_01/ceramic_vase_01_diff_1k.jpg",
+          "md5": "52337c4fedc46490476d46a8950e1d6b"
+        },
+        "textures/ceramic_vase_01_arm_1k.jpg": {
+          "size": 74240,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/ceramic_vase_01/ceramic_vase_01_arm_1k.jpg",
+          "md5": "14e56f6d0f810525ddcf9305fa09f495"
+        },
+        "ceramic_vase_01.bin": {
+          "size": 272656,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/ceramic_vase_01/ceramic_vase_01.bin",
+          "md5": "73f8a0f911f2d377e3b925b0ae9c7d4c"
+        }
+      },
+      "size": 2706,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/ceramic_vase_01/ceramic_vase_01_1k.gltf",
+      "md5": "8f11b5472424578c2c505dee271a0868"
+    },
+    "verifiedNormalizedDimensionsMm": {
+      "width": 204,
+      "height": 401,
+      "depth": 204
+    },
+    "triangles": 10296,
+    "meshParts": 1,
+    "textures": 3,
+    "thumbnailSha256": "42d980a8b2be1f472a7be1f9691047682a3c4d279986bceb538bfee75172bcb1"
+  }
+]

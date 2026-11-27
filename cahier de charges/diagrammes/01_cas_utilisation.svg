@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="1000" height="870" preserveAspectRatio="xMinYMin meet" viewBox="0 0 1000 870" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="1000" height="870"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-870)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="1000" height="870" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="255" y="75" width="710" height="755" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="554.6640625" y="795.0" style="font-family: ArialBold; font-size: 24px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,1590) scale(1,-1)">SPACIUM</text>
+			<circle cx="112" cy="740" r="12" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 2; fill: none; fill-rule: evenodd;"/>
+			<polyline points="112 728, 112 683" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7; fill: None; fill-rule: evenodd;"/>
+			<polyline points="90 710, 134 710" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7; fill: None; fill-rule: evenodd;"/>
+			<polyline points="90 656, 112 683, 134 656" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7; fill: None; fill-rule: evenodd;"/>
+			<text x="80.826416015625" y="628.0" style="font-family: Arial; font-size: 17px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,1256) scale(1,-1)">Membre</text>
+			<circle cx="112" cy="465" r="12" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 2; fill: none; fill-rule: evenodd;"/>
+			<polyline points="112 453, 112 408" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7; fill: None; fill-rule: evenodd;"/>
+			<polyline points="90 435, 134 435" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7; fill: None; fill-rule: evenodd;"/>
+			<polyline points="90 381, 112 408, 134 381" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7; fill: None; fill-rule: evenodd;"/>
+			<text x="85.068115234375" y="353.0" style="font-family: Arial; font-size: 17px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,706) scale(1,-1)">Éditeur</text>
+			<circle cx="112" cy="205" r="12" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 2; fill: none; fill-rule: evenodd;"/>
+			<polyline points="112 193, 112 148" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7; fill: None; fill-rule: evenodd;"/>
+			<polyline points="90 175, 134 175" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7; fill: None; fill-rule: evenodd;"/>
+			<polyline points="90 121, 112 148, 134 121" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7; fill: None; fill-rule: evenodd;"/>
+			<text x="57.20239257812499" y="93.0" style="font-family: Arial; font-size: 17px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,186) scale(1,-1)">Administrateur</text>
+			<polyline points="112 475, 112 597" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7; fill: None; fill-rule: evenodd;"/>
+			<polygon points="112 615, 104 597, 120 597" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<polyline points="112 215, 112 322" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7; fill: None; fill-rule: evenodd;"/>
+			<polygon points="112 340, 104 322, 120 322" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<ellipse cx="580.0" cy="724.0" rx="175.0" ry="31.0" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(93%,96%,96%); fill-rule: evenodd;"/>
+			<text x="527.4677734375" y="719.0" style="font-family: Arial; font-size: 18px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,1438) scale(1,-1)">S’authentifier</text>
+			<ellipse cx="580.0" cy="644.0" rx="175.0" ry="31.0" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(93%,96%,96%); fill-rule: evenodd;"/>
+			<text x="503.95703125" y="649.0" style="font-family: Arial; font-size: 18px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,1298) scale(1,-1)">Consulter un projet</text>
+			<text x="496.9609375" y="626.5" style="font-family: Arial; font-size: 18px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,1253) scale(1,-1)">et visualiser l’espace</text>
+			<ellipse cx="580.0" cy="554.0" rx="175.0" ry="31.0" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(93%,96%,96%); fill-rule: evenodd;"/>
+			<text x="503.46923828125" y="559.0" style="font-family: Arial; font-size: 18px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,1118) scale(1,-1)">Gérer les projets et</text>
+			<text x="504.4580078125" y="536.5" style="font-family: Arial; font-size: 18px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,1073) scale(1,-1)">configurer l’espace</text>
+			<ellipse cx="580.0" cy="474.0" rx="175.0" ry="31.0" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(93%,96%,96%); fill-rule: evenodd;"/>
+			<text x="475.95068359375" y="479.0" style="font-family: Arial; font-size: 18px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,958) scale(1,-1)">Ajouter objets et mobilier ;</text>
+			<text x="488.45751953125" y="456.5" style="font-family: Arial; font-size: 18px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,913) scale(1,-1)">importer un modèle 3D</text>
+			<ellipse cx="580.0" cy="394.0" rx="175.0" ry="31.0" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(93%,96%,96%); fill-rule: evenodd;"/>
+			<text x="500.9599609375" y="399.0" style="font-family: Arial; font-size: 18px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,798) scale(1,-1)">Déplacer et orienter</text>
+			<text x="541.978515625" y="376.5" style="font-family: Arial; font-size: 18px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,753) scale(1,-1)">les objets</text>
+			<ellipse cx="580.0" cy="314.0" rx="175.0" ry="31.0" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(93%,96%,96%); fill-rule: evenodd;"/>
+			<text x="484.44091796875" y="309.0" style="font-family: Arial; font-size: 18px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,618) scale(1,-1)">Lancer une optimisation</text>
+			<ellipse cx="580.0" cy="234.0" rx="175.0" ry="31.0" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(93%,96%,96%); fill-rule: evenodd;"/>
+			<text x="493.9462890625" y="229.0" style="font-family: Arial; font-size: 18px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,458) scale(1,-1)">Sauvegarder le projet</text>
+			<ellipse cx="580.0" cy="134.0" rx="175.0" ry="31.0" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(93%,96%,96%); fill-rule: evenodd;"/>
+			<text x="502.9814453125" y="139.0" style="font-family: Arial; font-size: 18px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,278) scale(1,-1)">Gérer les membres</text>
+			<text x="514.45556640625" y="116.5" style="font-family: Arial; font-size: 18px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,233) scale(1,-1)">de l’organisation</text>
+			<polyline points="135 710, 280 710, 280 724, 405 724" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7; fill: None; fill-rule: evenodd;"/>
+			<polyline points="135 710, 280 710, 280 644, 405 644" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7; fill: None; fill-rule: evenodd;"/>
+			<polyline points="135 435, 310 435, 310 554, 405 554" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7; fill: None; fill-rule: evenodd;"/>
+			<polyline points="135 435, 310 435, 310 474, 405 474" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7; fill: None; fill-rule: evenodd;"/>
+			<polyline points="135 435, 310 435, 310 394, 405 394" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7; fill: None; fill-rule: evenodd;"/>
+			<polyline points="135 435, 310 435, 310 314, 405 314" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7; fill: None; fill-rule: evenodd;"/>
+			<polyline points="135 435, 310 435, 310 234, 405 234" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7; fill: None; fill-rule: evenodd;"/>
+			<polyline points="135 175, 350 175, 350 134, 405 134" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7; fill: None; fill-rule: evenodd;"/>
+			<ellipse cx="877.5" cy="297.5" rx="72.5" ry="37.5" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(93%,96%,96%); fill-rule: evenodd;"/>
+			<text x="835.4794921875" y="302.5" style="font-family: Arial; font-size: 18px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,605) scale(1,-1)">Valider les</text>
+			<text x="833.4755859375" y="280.0" style="font-family: Arial; font-size: 18px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,560) scale(1,-1)">contraintes</text>
+			<polyline points="755 314, 805 314" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7; fill: None; fill-rule: evenodd; stroke-dasharray: 6, 4;"/>
+			<path d="M 805,314 L 795.095082,309.215379 Z" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7;"/>
+			<path d="M 805,314 L 795.095082,318.784621 Z" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7;"/>
+			<text x="835.72314453125" y="355.0" style="font-family: Arial; font-size: 15px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,710) scale(1,-1)">« include »</text>
+			<polyline points="755 234, 875 234, 875 260" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7; fill: None; fill-rule: evenodd; stroke-dasharray: 6, 4;"/>
+			<path d="M 875,260 L 879.784621,250.095082 Z" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7;"/>
+			<path d="M 875,260 L 870.215379,250.095082 Z" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7;"/>
+			<text x="843.72314453125" y="204.0" style="font-family: Arial; font-size: 15px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,408) scale(1,-1)">« include »</text>
+			<text x="224.302001953125" y="35.0" style="font-family: Arial; font-size: 17px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,70) scale(1,-1)">Membre : consultation • Éditeur : modification • Administrateur : membres</text>
+		</g>
+	</g>
+</svg>

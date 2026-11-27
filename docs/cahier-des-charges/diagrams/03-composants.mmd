@@ -1,0 +1,12 @@
+flowchart TB
+  UI["Pages et Studio React"] --> Q["TanStack Query : données sauvées"]
+  UI --> Z["Zustand : brouillon et historique"]
+  Z --> V["R3F / Three.js et SVG Top"]
+  UI --> W["Workers : packaging et variantes"]
+  Q --> H["HTTP / session / CSRF / tenant"]
+  H --> P["Services Spring transactionnels"]
+  P --> G["Geometry / Footprints / SpaceGeometry"]
+  P --> O["ExtremePointPacker et SolutionValidator"]
+  P --> J["JPA et JDBC"]
+  J --> D[("PostgreSQL et FORCE RLS")]
+  P --> A["FurnitureAssets et fichiers privés"]

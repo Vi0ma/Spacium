@@ -1,0 +1,15 @@
+SPACIUM  /  PFA · DDSI 
+EMSI · Cahier des charges préliminaire     |     7 
+Cas d’utilisation de SPACIUM 
+Les rôles sont définis dans chaque organisation. Un membre peut consulter ; l’éditeur peut modifier et 
+optimiser ; l’administrateur dispose aussi de la gestion des membres. Le propriétaire possède des droits 
+supplémentaires sur les propriétaires. 
+ 
+Figure 3 — Cas d’utilisation principaux. Les triangles indiquent l’héritage des droits entre acteurs. 
+Les contrôles de contraintes sont inclus dans le calcul d’une proposition et dans la sauvegarde. Ils 
+produisent aussi un retour immédiat pendant les manipulations. L’ajout d’un membre concerne un compte 
+déjà inscrit ; aucune invitation par courriel n’est représentée. 
+La consultation couvre la réouverture d’un projet sauvegardé. L’import concerne les modèles statiques GLB 
+ou glTF acceptés par le système, avec calibration de leur représentation de collision. 
+ 
+ 

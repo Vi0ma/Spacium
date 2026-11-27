@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="1000" height="1320" preserveAspectRatio="xMinYMin meet" viewBox="0 0 1000 1320" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="1000" height="1320"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-1320)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="1000" height="1320" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<circle cx="500" cy="1295" r="10" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1; fill: rgb(7%,18%,29%); fill-rule: evenodd;"/>
+			<polyline points="500 1285, 500 1260" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7; fill: None; fill-rule: evenodd;"/>
+			<path d="M 500,1260 L 495.215379,1269.904918 Z" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7;"/>
+			<path d="M 500,1260 L 504.784621,1269.904918 Z" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7;"/>
+			<rect x="195" y="1210" width="610" height="50" rx="12" ry="12" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(93%,96%,96%); fill-rule: evenodd;"/>
+			<text x="320.97509765625" y="1229.0" style="font-family: Arial; font-size: 19px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,2458) scale(1,-1)">Se connecter et sélectionner l’organisation</text>
+			<polyline points="500 1210, 500 1180" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7; fill: None; fill-rule: evenodd;"/>
+			<path d="M 500,1180 L 495.215379,1189.904918 Z" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7;"/>
+			<path d="M 500,1180 L 504.784621,1189.904918 Z" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7;"/>
+			<rect x="195" y="1130" width="610" height="50" rx="12" ry="12" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(93%,96%,96%); fill-rule: evenodd;"/>
+			<text x="304.09033203125" y="1149.0" style="font-family: Arial; font-size: 19px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,2298) scale(1,-1)">Créer un projet ; choisir un scénario disponible</text>
+			<polyline points="500 1130, 500 1110" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7; fill: None; fill-rule: evenodd;"/>
+			<path d="M 500,1110 L 495.215379,1119.904918 Z" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7;"/>
+			<path d="M 500,1110 L 504.784621,1119.904918 Z" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7;"/>
+			<rect x="195" y="1060" width="610" height="50" rx="12" ry="12" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(93%,96%,96%); fill-rule: evenodd;"/>
+			<text x="342.113525390625" y="1079.0" style="font-family: Arial; font-size: 19px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,2158) scale(1,-1)">Configurer les dimensions et l’espace</text>
+			<polyline points="500 1060, 500 1050" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7; fill: None; fill-rule: evenodd;"/>
+			<path d="M 500,1050 L 495.215379,1059.904918 Z" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7;"/>
+			<path d="M 500,1050 L 504.784621,1059.904918 Z" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7;"/>
+			<polygon points="500 1050, 510 1040, 500 1030, 490 1040" style="stroke: rgb(0%,54%,58%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<polyline points="500 1030, 500 1020" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7; fill: None; fill-rule: evenodd;"/>
+			<path d="M 500,1020 L 495.215379,1029.904918 Z" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7;"/>
+			<path d="M 500,1020 L 504.784621,1029.904918 Z" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7;"/>
+			<rect x="195" y="970" width="610" height="50" rx="12" ry="12" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(93%,96%,96%); fill-rule: evenodd;"/>
+			<text x="319.402587890625" y="989.0" style="font-family: Arial; font-size: 19px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,1978) scale(1,-1)">Ajouter les objets et ajuster leur disposition</text>
+			<polyline points="500 970, 500 920" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7; fill: None; fill-rule: evenodd;"/>
+			<path d="M 500,920 L 495.215379,929.904918 Z" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7;"/>
+			<path d="M 500,920 L 504.784621,929.904918 Z" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7;"/>
+			<polygon points="500 862, 575 890, 500 918, 425 890" style="stroke: rgb(0%,54%,58%); stroke-linecap: butt; stroke-width: 2; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="456.54541015625" y="885.0" style="font-family: Arial; font-size: 17px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,1770) scale(1,-1)">Optimiser ?</text>
+			<text x="593.933837890625" y="910.0" style="font-family: Arial; font-size: 17px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,1820) scale(1,-1)">[oui]</text>
+			<polyline points="575 890, 825 890, 825 820" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7; fill: None; fill-rule: evenodd;"/>
+			<path d="M 825,820 L 820.215379,829.904918 Z" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7;"/>
+			<path d="M 825,820 L 829.784621,829.904918 Z" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7;"/>
+			<rect x="670" y="740" width="310" height="80" rx="12" ry="12" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(93%,96%,96%); fill-rule: evenodd;"/>
+			<text x="744.212646484375" y="783.35" style="font-family: Arial; font-size: 17px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,1566) scale(1,-1)">Vérifier les définitions</text>
+			<text x="738.543212890625" y="762.1" style="font-family: Arial; font-size: 17px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,1524) scale(1,-1)">et les objets verrouillés</text>
+			<polyline points="825 740, 825 695" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7; fill: None; fill-rule: evenodd;"/>
+			<path d="M 825,695 L 820.215379,704.904918 Z" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7;"/>
+			<path d="M 825,695 L 829.784621,704.904918 Z" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7;"/>
+			<polygon points="825 637, 900 665, 825 693, 750 665" style="stroke: rgb(0%,54%,58%); stroke-linecap: butt; stroke-width: 2; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="778.22509765625" y="660.0" style="font-family: Arial; font-size: 17px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,1320) scale(1,-1)">Entrée OK ?</text>
+			<polyline points="900 665, 990 665, 990 1040, 510 1040" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7; fill: None; fill-rule: evenodd;"/>
+			<path d="M 510,1040 L 519.904918,1044.784621 Z" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7;"/>
+			<path d="M 510,1040 L 519.904918,1035.215379 Z" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7;"/>
+			<text x="924.094970703125" y="700.0" style="font-family: Arial; font-size: 17px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,1400) scale(1,-1)">[non]</text>
+			<polyline points="825 637, 825 600" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7; fill: None; fill-rule: evenodd;"/>
+			<path d="M 825,600 L 820.215379,609.904918 Z" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7;"/>
+			<path d="M 825,600 L 829.784621,609.904918 Z" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7;"/>
+			<text x="853.933837890625" y="615.0" style="font-family: Arial; font-size: 17px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,1230) scale(1,-1)">[oui]</text>
+			<rect x="670" y="515" width="310" height="85" rx="12" ry="12" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(93%,96%,96%); fill-rule: evenodd;"/>
+			<text x="756.970947265625" y="570.2" style="font-family: Arial; font-size: 17px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,1140) scale(1,-1)">Calculer et valider</text>
+			<text x="731.9150390625" y="548.95" style="font-family: Arial; font-size: 17px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,1097) scale(1,-1)">une proposition ; afficher</text>
+			<text x="745.615478515625" y="527.7" style="font-family: Arial; font-size: 17px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,1055) scale(1,-1)">les objets non placés</text>
+			<polyline points="825 515, 825 475" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7; fill: None; fill-rule: evenodd;"/>
+			<path d="M 825,475 L 820.215379,484.904918 Z" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7;"/>
+			<path d="M 825,475 L 829.784621,484.904918 Z" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7;"/>
+			<rect x="670" y="420" width="310" height="55" rx="12" ry="12" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(93%,96%,96%); fill-rule: evenodd;"/>
+			<text x="730.95263671875" y="441.5" style="font-family: Arial; font-size: 18px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,883) scale(1,-1)">Examiner la proposition</text>
+			<polyline points="825 420, 825 380" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7; fill: None; fill-rule: evenodd;"/>
+			<path d="M 825,380 L 820.215379,389.904918 Z" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7;"/>
+			<path d="M 825,380 L 829.784621,389.904918 Z" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7;"/>
+			<polygon points="825 324, 900 352, 825 380, 750 352" style="stroke: rgb(0%,54%,58%); stroke-linecap: butt; stroke-width: 2; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="784.36767578125" y="347.0" style="font-family: Arial; font-size: 17px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,694) scale(1,-1)">Accepter ?</text>
+			<polyline points="750 352, 560 352, 560 295, 510 295" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7; fill: None; fill-rule: evenodd;"/>
+			<path d="M 510,295 L 519.904918,299.784621 Z" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7;"/>
+			<path d="M 510,295 L 519.904918,290.215379 Z" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7;"/>
+			<text x="628.933837890625" y="370.0" style="font-family: Arial; font-size: 17px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,740) scale(1,-1)">[oui]</text>
+			<polyline points="900 352, 990 352, 990 310, 355 310, 355 295, 490 295" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7; fill: None; fill-rule: evenodd;"/>
+			<path d="M 490,295 L 480.095082,290.215379 Z" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7;"/>
+			<path d="M 490,295 L 480.095082,299.784621 Z" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7;"/>
+			<text x="913.094970703125" y="325.0" style="font-family: Arial; font-size: 17px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,650) scale(1,-1)">[non]</text>
+			<text x="331.094970703125" y="906.0" style="font-family: Arial; font-size: 17px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,1812) scale(1,-1)">[non]</text>
+			<polyline points="425 890, 300 890, 300 820" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7; fill: None; fill-rule: evenodd;"/>
+			<path d="M 300,820 L 295.215379,829.904918 Z" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7;"/>
+			<path d="M 300,820 L 304.784621,829.904918 Z" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7;"/>
+			<rect x="100" y="745" width="400" height="75" rx="12" ry="12" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(93%,96%,96%); fill-rule: evenodd;"/>
+			<text x="185.443359375" y="786.4" style="font-family: Arial; font-size: 18px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,1572) scale(1,-1)">Vérifier le placement courant</text>
+			<text x="215.466796875" y="763.9" style="font-family: Arial; font-size: 18px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,1527) scale(1,-1)">et afficher les erreurs</text>
+			<polyline points="300 745, 300 695" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7; fill: None; fill-rule: evenodd;"/>
+			<path d="M 300,695 L 295.215379,704.904918 Z" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7;"/>
+			<path d="M 300,695 L 304.784621,704.904918 Z" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7;"/>
+			<polygon points="300 637, 375 665, 300 693, 225 665" style="stroke: rgb(0%,54%,58%); stroke-linecap: butt; stroke-width: 2; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="269.282958984375" y="660.0" style="font-family: Arial; font-size: 17px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,1320) scale(1,-1)">Valide ?</text>
+			<polyline points="225 665, 45 665, 45 1040, 490 1040" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7; fill: None; fill-rule: evenodd;"/>
+			<path d="M 490,1040 L 480.095082,1035.215379 Z" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7;"/>
+			<path d="M 490,1040 L 480.095082,1044.784621 Z" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7;"/>
+			<text x="75.1982421875" y="685.0" style="font-family: Arial; font-size: 17px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,1370) scale(1,-1)">[non : corriger]</text>
+			<polyline points="300 637, 300 295, 490 295" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7; fill: None; fill-rule: evenodd;"/>
+			<path d="M 490,295 L 480.095082,290.215379 Z" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7;"/>
+			<path d="M 490,295 L 480.095082,299.784621 Z" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7;"/>
+			<text x="333.933837890625" y="600.0" style="font-family: Arial; font-size: 17px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,1200) scale(1,-1)">[oui]</text>
+			<polygon points="500 305, 510 295, 500 285, 490 295" style="stroke: rgb(0%,54%,58%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<polyline points="500 285, 500 270" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7; fill: None; fill-rule: evenodd;"/>
+			<path d="M 500,270 L 495.215379,279.904918 Z" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7;"/>
+			<path d="M 500,270 L 504.784621,279.904918 Z" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7;"/>
+			<rect x="150" y="190" width="650" height="80" rx="12" ry="12" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(93%,96%,96%); fill-rule: evenodd;"/>
+			<text x="287.880859375" y="233.9000000000001" style="font-family: Arial; font-size: 18px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,467) scale(1,-1)">Valider et sauvegarder la configuration retenue</text>
+			<text x="284.39599609375" y="211.4000000000001" style="font-family: Arial; font-size: 18px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,422) scale(1,-1)">Acceptation : proposition ; refus : brouillon initial</text>
+			<polyline points="500 190, 500 150" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7; fill: None; fill-rule: evenodd;"/>
+			<path d="M 500,150 L 495.215379,159.904918 Z" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7;"/>
+			<path d="M 500,150 L 504.784621,159.904918 Z" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7;"/>
+			<polygon points="500 94, 575 122, 500 150, 425 122" style="stroke: rgb(0%,54%,58%); stroke-linecap: butt; stroke-width: 2; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="454.17138671875" y="117.0" style="font-family: Arial; font-size: 17px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,234) scale(1,-1)">Enregistré ?</text>
+			<polyline points="425 122, 45 122, 45 1040, 490 1040" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7; fill: None; fill-rule: evenodd;"/>
+			<path d="M 490,1040 L 480.095082,1035.215379 Z" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7;"/>
+			<path d="M 490,1040 L 480.095082,1044.784621 Z" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7;"/>
+			<text x="132.515625" y="140.0" style="font-family: Arial; font-size: 16px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,280) scale(1,-1)">[non : corriger / actualiser]</text>
+			<polyline points="500 94, 500 55" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7; fill: None; fill-rule: evenodd;"/>
+			<path d="M 500,55 L 495.215379,64.904918 Z" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7;"/>
+			<path d="M 500,55 L 504.784621,64.904918 Z" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7;"/>
+			<text x="543.933837890625" y="70.0" style="font-family: Arial; font-size: 17px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,140) scale(1,-1)">[oui]</text>
+			<circle cx="500" cy="40" r="15" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 2; fill: none; fill-rule: evenodd;"/>
+			<circle cx="500" cy="40" r="9" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1; fill: rgb(7%,18%,29%); fill-rule: evenodd;"/>
+		</g>
+	</g>
+</svg>

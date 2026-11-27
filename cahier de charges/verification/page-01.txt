@@ -1,0 +1,18 @@
+ÉCOLE MAROCAINE DES SCIENCES DE L’INGÉNIEUR 
+EMSI · Génie Informatique · 5e année 
+ 
+CAHIER DES CHARGES 
+SPACIUM 
+Plateforme de planification et d’optimisation d’espaces en 3D 
+Projet de Fin d’Année (PFA) · Version préliminaire 
+ 
+Établissement : EMSI 
+Filière : Génie Informatique 
+Spécialisation : Développement Digital et Systèmes d’Information (DDSI) 
+Réalisé par : Membre du binôme 1 : [Nom et prénom] 
+Membre du binôme 2 : [Nom et prénom] 
+Encadrante pédagogique : [Nom et prénom] 
+Année universitaire : [À compléter] 
+Document de cadrage destiné à la séance d’encadrement pédagogique. 
+ 
+ 

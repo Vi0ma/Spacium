@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="1100" height="770" preserveAspectRatio="xMinYMin meet" viewBox="0 0 1100 770" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="1100" height="770"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-770)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="1100" height="770" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="234.607421875" y="740.0" style="font-family: ArialBold; font-size: 24px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,1480) scale(1,-1)">Cycle relatif de consolidation et de finalisation proposé</text>
+			<text x="424.103271484375" y="684.0" style="font-family: Arial; font-size: 17px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,1368) scale(1,-1)">S1</text>
+			<polyline points="410 665, 410 157" style="stroke: rgb(80%,84%,87%); stroke-linecap: butt; stroke-width: 1.7; fill: None; fill-rule: evenodd;"/>
+			<text x="473.103271484375" y="684.0" style="font-family: Arial; font-size: 17px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,1368) scale(1,-1)">S2</text>
+			<polyline points="459 665, 459 157" style="stroke: rgb(80%,84%,87%); stroke-linecap: butt; stroke-width: 1.7; fill: None; fill-rule: evenodd;"/>
+			<text x="522.103271484375" y="684.0" style="font-family: Arial; font-size: 17px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,1368) scale(1,-1)">S3</text>
+			<polyline points="508 665, 508 157" style="stroke: rgb(80%,84%,87%); stroke-linecap: butt; stroke-width: 1.7; fill: None; fill-rule: evenodd;"/>
+			<text x="571.103271484375" y="684.0" style="font-family: Arial; font-size: 17px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,1368) scale(1,-1)">S4</text>
+			<polyline points="557 665, 557 157" style="stroke: rgb(80%,84%,87%); stroke-linecap: butt; stroke-width: 1.7; fill: None; fill-rule: evenodd;"/>
+			<text x="620.103271484375" y="684.0" style="font-family: Arial; font-size: 17px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,1368) scale(1,-1)">S5</text>
+			<polyline points="606 665, 606 157" style="stroke: rgb(80%,84%,87%); stroke-linecap: butt; stroke-width: 1.7; fill: None; fill-rule: evenodd;"/>
+			<text x="669.103271484375" y="684.0" style="font-family: Arial; font-size: 17px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,1368) scale(1,-1)">S6</text>
+			<polyline points="655 665, 655 157" style="stroke: rgb(80%,84%,87%); stroke-linecap: butt; stroke-width: 1.7; fill: None; fill-rule: evenodd;"/>
+			<text x="718.103271484375" y="684.0" style="font-family: Arial; font-size: 17px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,1368) scale(1,-1)">S7</text>
+			<polyline points="704 665, 704 157" style="stroke: rgb(80%,84%,87%); stroke-linecap: butt; stroke-width: 1.7; fill: None; fill-rule: evenodd;"/>
+			<text x="767.103271484375" y="684.0" style="font-family: Arial; font-size: 17px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,1368) scale(1,-1)">S8</text>
+			<polyline points="753 665, 753 157" style="stroke: rgb(80%,84%,87%); stroke-linecap: butt; stroke-width: 1.7; fill: None; fill-rule: evenodd;"/>
+			<text x="816.103271484375" y="684.0" style="font-family: Arial; font-size: 17px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,1368) scale(1,-1)">S9</text>
+			<polyline points="802 665, 802 157" style="stroke: rgb(80%,84%,87%); stroke-linecap: butt; stroke-width: 1.7; fill: None; fill-rule: evenodd;"/>
+			<text x="860.3759765625" y="684.0" style="font-family: Arial; font-size: 17px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,1368) scale(1,-1)">S10</text>
+			<polyline points="851 665, 851 157" style="stroke: rgb(80%,84%,87%); stroke-linecap: butt; stroke-width: 1.7; fill: None; fill-rule: evenodd;"/>
+			<text x="909.3759765625" y="684.0" style="font-family: Arial; font-size: 17px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,1368) scale(1,-1)">S11</text>
+			<polyline points="900 665, 900 157" style="stroke: rgb(80%,84%,87%); stroke-linecap: butt; stroke-width: 1.7; fill: None; fill-rule: evenodd;"/>
+			<text x="958.3759765625" y="684.0" style="font-family: Arial; font-size: 17px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,1368) scale(1,-1)">S12</text>
+			<polyline points="949 665, 949 157" style="stroke: rgb(80%,84%,87%); stroke-linecap: butt; stroke-width: 1.7; fill: None; fill-rule: evenodd;"/>
+			<text x="15" y="635.0" style="font-family: Arial; font-size: 18px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,1270) scale(1,-1)">Analyse et cahier des charges</text>
+			<text x="15" y="613.0" style="font-family: Arial; font-size: 15px;fill: rgb(37%,43%,50%); stroke:none;" transform="translate(0,1226) scale(1,-1)">Socle existant · revue</text>
+			<rect x="410" y="614" width="94" height="36" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(84%,89%,92%); fill-rule: evenodd;"/>
+			<text x="15" y="574.0" style="font-family: Arial; font-size: 18px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,1148) scale(1,-1)">Conception générale</text>
+			<text x="15" y="552.0" style="font-family: Arial; font-size: 15px;fill: rgb(37%,43%,50%); stroke:none;" transform="translate(0,1104) scale(1,-1)">Socle existant · revue</text>
+			<rect x="459" y="553" width="94" height="36" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(84%,89%,92%); fill-rule: evenodd;"/>
+			<text x="15" y="513.0" style="font-family: Arial; font-size: 18px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,1026) scale(1,-1)">Serveur et base de données</text>
+			<text x="15" y="491.0" style="font-family: Arial; font-size: 15px;fill: rgb(37%,43%,50%); stroke:none;" transform="translate(0,982) scale(1,-1)">Réalisé · consolidation</text>
+			<rect x="508" y="492" width="143" height="36" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(84%,89%,92%); fill-rule: evenodd;"/>
+			<text x="15" y="452.0" style="font-family: Arial; font-size: 18px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,904) scale(1,-1)">Interface et éditeur 3D</text>
+			<text x="15" y="430.0" style="font-family: Arial; font-size: 15px;fill: rgb(37%,43%,50%); stroke:none;" transform="translate(0,860) scale(1,-1)">Réalisé · consolidation</text>
+			<rect x="508" y="431" width="192" height="36" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(84%,89%,92%); fill-rule: evenodd;"/>
+			<text x="15" y="391.0" style="font-family: Arial; font-size: 18px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,782) scale(1,-1)">Objets et espaces personnalisés</text>
+			<text x="15" y="369.0" style="font-family: Arial; font-size: 15px;fill: rgb(37%,43%,50%); stroke:none;" transform="translate(0,738) scale(1,-1)">Réalisé · consolidation</text>
+			<rect x="557" y="370" width="192" height="36" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(84%,89%,92%); fill-rule: evenodd;"/>
+			<text x="15" y="330.0" style="font-family: Arial; font-size: 18px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,660) scale(1,-1)">Validation et optimisation</text>
+			<text x="15" y="308.0" style="font-family: Arial; font-size: 15px;fill: rgb(37%,43%,50%); stroke:none;" transform="translate(0,616) scale(1,-1)">Réalisé · consolidation</text>
+			<rect x="606" y="309" width="192" height="36" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(84%,89%,92%); fill-rule: evenodd;"/>
+			<text x="15" y="269.0" style="font-family: Arial; font-size: 18px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,538) scale(1,-1)">Intégration et tests</text>
+			<text x="15" y="247.0" style="font-family: Arial; font-size: 15px;fill: rgb(37%,43%,50%); stroke:none;" transform="translate(0,494) scale(1,-1)">Reste à finaliser</text>
+			<rect x="753" y="248" width="192" height="36" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(0%,54%,58%); fill-rule: evenodd;"/>
+			<text x="15" y="208.0" style="font-family: Arial; font-size: 18px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,416) scale(1,-1)">Documentation et soutenance</text>
+			<text x="15" y="186.0" style="font-family: Arial; font-size: 15px;fill: rgb(37%,43%,50%); stroke:none;" transform="translate(0,372) scale(1,-1)">Reste à finaliser</text>
+			<rect x="802" y="187" width="192" height="36" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(0%,54%,58%); fill-rule: evenodd;"/>
+			<polygon points="503 144, 511 136, 503 128, 495 136" style="stroke: rgb(0%,54%,58%); stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,54%,58%); fill-rule: evenodd;"/>
+			<text x="472.3125" y="104.0" style="font-family: Arial; font-size: 16px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,208) scale(1,-1)">Cadrage</text>
+			<polygon points="797 144, 805 136, 797 128, 789 136" style="stroke: rgb(0%,54%,58%); stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,54%,58%); fill-rule: evenodd;"/>
+			<text x="738.3046875" y="104.0" style="font-family: Arial; font-size: 16px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,208) scale(1,-1)">Parcours intégré</text>
+			<polygon points="993 144, 1001 136, 993 128, 985 136" style="stroke: rgb(0%,54%,58%); stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,54%,58%); fill-rule: evenodd;"/>
+			<text x="888.953125" y="104.0" style="font-family: Arial; font-size: 16px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,208) scale(1,-1)">Démonstration</text>
+			<text x="253.19335937499994" y="62.0" style="font-family: Arial; font-size: 18px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,124) scale(1,-1)">Bleu clair : revue / consolidation du socle • Turquoise : finalisation à mener</text>
+			<text x="261.30712890625" y="29.0" style="font-family: Arial; font-size: 17px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,58) scale(1,-1)">Binôme : deux dominantes en parallèle ; tests et documentation en commun.</text>
+		</g>
+	</g>
+</svg>

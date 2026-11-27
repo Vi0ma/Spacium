@@ -1,0 +1,24 @@
+sequenceDiagram
+  actor E as Éditeur
+  participant UI as React
+  participant SEC as Session et tenant
+  participant S as ProjectService
+  participant G as Geometry et FurnitureAssets
+  participant DB as PostgreSQL
+  E->>UI: Save
+  UI->>SEC: PUT /api/projects/{id}, version, CSRF
+  SEC->>SEC: Authentifier et vérifier adhésion / rôle
+  SEC->>S: update(id, Write)
+  Note over S,DB: Transaction avec contexte JDBC local et RLS
+  S->>G: validate(space, objects), validateInstances
+  G-->>S: Résultat des contrôles
+  S->>DB: Lire projet tenant et version
+  alt Invalide ou version périmée
+    S-->>UI: 422 ou 409, aucune sauvegarde
+  else Valide
+    S->>S: Vérifier verrous et identité des actifs
+    S->>DB: saveAndFlush et audit
+    DB-->>S: Agrégat versionné
+    S-->>UI: View
+    UI->>UI: Actualiser cache et base du brouillon
+  end

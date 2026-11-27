@@ -1,0 +1,10 @@
+SPACIUM  /  PFA · DDSI 
+EMSI · Cahier des charges préliminaire     |     5 
+Fonctionnement général de la plateforme 
+Le parcours couvre la création, le placement manuel et l’optimisation facultative. Un brouillon peut être 
+optimisé malgré des chevauchements entre objets mobiles ; les définitions et les objets verrouillés doivent 
+être valides. 
+ 
+Figure 2 — Activité de création, d’aménagement et d’optimisation. Le serveur contrôle toute sauvegarde. 
+ 
+ 

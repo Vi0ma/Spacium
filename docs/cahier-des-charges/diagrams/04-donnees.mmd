@@ -1,0 +1,23 @@
+erDiagram
+  USERS ||--o{ ORGANIZATION_MEMBERSHIPS : appartient
+  ORGANIZATIONS ||--o{ ORGANIZATION_MEMBERSHIPS : contient
+  USERS o|--o{ ORGANIZATIONS : cree
+  ORGANIZATIONS ||--o{ PROJECTS : possede
+  ORGANIZATIONS ||--o{ LIBRARY_ITEMS : possede
+  ORGANIZATIONS ||--o{ SHAPE_TEMPLATES : possede
+  ORGANIZATIONS ||--o{ FURNITURE_ASSETS : possede
+  ORGANIZATIONS ||--o{ AUDIT_EVENTS : journalise
+  SPRING_SESSION ||--o{ SPRING_SESSION_ATTRIBUTES : contient
+  PROJECTS {
+    uuid id PK
+    uuid tenant_id FK
+    string scenario
+    jsonb geometry
+    bigint version
+  }
+  ORGANIZATION_MEMBERSHIPS {
+    uuid tenant_id FK
+    uuid user_id FK
+    string role
+    boolean active
+  }

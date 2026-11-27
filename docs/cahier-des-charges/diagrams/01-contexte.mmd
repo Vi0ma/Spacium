@@ -1,0 +1,8 @@
+flowchart LR
+  U["Membre d'une organisation"] --> B["Navigateur React et Studio"]
+  F["Fichiers 3D locaux autorisés"] --> B
+  B -->|"HTTP JSON et multipart /api"| A["SPACIUM Spring Boot"]
+  A --> D[("PostgreSQL : projets, identité, sessions")]
+  A --> S["Fichiers GLB et miniatures locaux"]
+  O["Opérateur"] -->|"Provisionnement et sauvegardes"| D
+  O --> S

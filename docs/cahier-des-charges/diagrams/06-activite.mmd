@@ -1,0 +1,12 @@
+flowchart TD
+  A(["Ouvrir un projet autorisé"]) --> B["Configurer espace et inventaire"]
+  B --> C["Manipuler dans 3D / Top / Split"]
+  C --> D{"Validation locale ?"}
+  D -->|"Conflits"| C
+  D -->|"Valide"| E{"Décision"}
+  E -->|"Sauvegarder"| F["Validation serveur et version"]
+  F -->|"Refus"| C
+  F -->|"Accepté"| G(["Nouvelle base persistée"])
+  E -->|"Optimiser"| H["Preview séparée"]
+  H -->|"Annuler"| C
+  H -->|"Accepter et sauver"| F

@@ -1,0 +1,37 @@
+SPACIUM  /  PFA · DDSI 
+EMSI · Cahier des charges préliminaire     |     2 
+Sommaire 
+1. Présentation générale · 2   |   2. Contexte et problématique · 2 
+3. Objectifs · 3   |   4. Public cible · 3   |   5. Périmètre · 3 
+Conception générale : modèle métier · 4   |   Fonctionnement · 5 
+6. Besoins fonctionnels · 6   |   Cas d’utilisation · 7 
+7. Besoins non fonctionnels · 8   |   8. Technologies · 8 
+Architecture globale · 9   |   9. Organisation et planning · 10 
+10. Livrables et critères de réussite · 11 
+1. Présentation générale du projet 
+SPACIUM est une plateforme web de planification, de visualisation et d’optimisation d’espaces en trois 
+dimensions. Elle permet de représenter un espace, d’y ajouter des objets et d’étudier leur disposition avant 
+une mise en place réelle. Le projet est développé en binôme dans le cadre du PFA de 5e année à l’EMSI, en 
+spécialisation DDSI. 
+L’utilisateur choisit un scénario, définit les dimensions utiles, puis compose son aménagement dans un 
+éditeur 3D interactif. Il déplace les objets, ajuste leurs propriétés et vérifie les contraintes spatiales. Il peut 
+ensuite demander une proposition de placement, l’examiner et décider de la sauvegarder. 
+Les applications envisagées couvrent le chargement de camions, l’organisation de palettes et de 
+conteneurs, la création d’espaces personnalisés ainsi que l’aménagement de pièces avec du mobilier et des 
+modèles 3D. La finalité est de mieux exploiter un volume disponible grâce à une représentation commune 
+et à des outils de placement adaptés à plusieurs usages. 
+2. Contexte et problématique 
+Organiser des objets dans un espace limité exige de tenir compte simultanément de leur taille, de leur 
+orientation et des zones disponibles. Une disposition réalisée à l’intuition peut laisser des volumes 
+inutilisés, provoquer des chevauchements ou rendre certains objets impossibles à placer. 
+Les croquis et les essais manuels donnent une vision partielle de l’ensemble. Ils deviennent difficiles à 
+réviser lorsque le nombre d’objets augmente ou que l’espace comporte des obstacles. Sans visualisation 
+préalable, les erreurs de dimensions et de positionnement sont souvent découvertes au moment de 
+l’installation. 
+Une solution interactive doit donc rendre les contraintes visibles, permettre des ajustements rapides et 
+proposer des arrangements vérifiables. Elle doit aussi expliquer les limites de ses suggestions pour aider 
+l’utilisateur à prendre sa décision. 
+Comment concevoir une plateforme web polyvalente permettant de visualiser, d’organiser et d’optimiser 
+des objets dans différents espaces 3D, tout en respectant leurs principales contraintes spatiales ? 
+ 
+ 

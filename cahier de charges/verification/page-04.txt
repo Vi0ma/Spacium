@@ -1,0 +1,15 @@
+SPACIUM  /  PFA · DDSI 
+EMSI · Cahier des charges préliminaire     |     4 
+Conception générale et modèle métier 
+Ce modèle simplifié présente huit types réellement présents dans le serveur. Il met en évidence le projet, 
+son contenu spatial et les références de mobilier, sans détailler les mécanismes techniques. 
+ 
+Figure 1 — Modèle métier simplifié. Les multiplicités décrivent les données d’un projet valide. 
+GeometryDocument représente le contenu spatial sérialisé du projet. Le scénario est identifié par son code 
+; l’organisation possède les projets. Box est le modèle commun des objets, y compris le mobilier : aucune 
+sous-classe artificielle n’est ajoutée. La définition géométrique sert aussi de représentation de collision 
+pour le mobilier. 
+Les comptes et leurs appartenances aux organisations sont gérés séparément. Ils ne sont pas développés 
+dans ce diagramme centré sur la planification spatiale. 
+ 
+ 

@@ -1,0 +1,25 @@
+SPACIUM  /  PFA · DDSI 
+EMSI · Cahier des charges préliminaire     |     11 
+10. Livrables attendus et critères de réussite 
+Les livrables comprennent une application web fonctionnelle, un environnement 3D interactif, un 
+mécanisme de validation spatiale, un moteur d’optimisation et une base de données persistante. Le code 
+source, la documentation technique, le rapport final et une démonstration fonctionnelle complètent la 
+livraison. 
+Critères de réussite 
+• 
+Créer un espace, y ajouter des objets et modifier leur disposition dans la vue interactive. 
+• 
+Détecter les collisions et les violations des contraintes prises en charge. 
+• 
+Exécuter une optimisation sur les scénarios retenus et visualiser ses résultats ainsi que les objets non 
+placés. 
+• 
+Accepter une proposition, sauvegarder la configuration et la retrouver après réouverture du projet. 
+La démonstration s’appuiera sur un scénario logistique et un espace personnalisé avec mobilier. Elle 
+montrera également un placement invalide, son signalement, une proposition d’optimisation et la 
+réouverture du projet sauvegardé. Les indicateurs seront commentés en tenant compte des limites de 
+l’heuristique et des volumes de collision simplifiés. 
+Conclusion 
+SPACIUM vise à rendre la planification d’espaces 3D plus accessible et vérifiable. Le PFA privilégie un 
+parcours complet, de la modélisation à la sauvegarde d’une disposition validée. Ce périmètre permet de 
+démontrer la polyvalence de la plateforme tout en gardant des objectifs réalisables et des limites explicites. 

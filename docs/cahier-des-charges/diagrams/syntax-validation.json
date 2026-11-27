@@ -1,0 +1,52 @@
+[
+  {
+    "file": "01-contexte.mmd",
+    "valid": true,
+    "type": "flowchart-v2"
+  },
+  {
+    "file": "03-composants.mmd",
+    "valid": true,
+    "type": "flowchart-v2"
+  },
+  {
+    "file": "04-donnees.mmd",
+    "valid": true,
+    "type": "er"
+  },
+  {
+    "file": "05-classes.mmd",
+    "valid": true,
+    "type": "classDiagram"
+  },
+  {
+    "file": "06-activite.mmd",
+    "valid": true,
+    "type": "flowchart-v2"
+  },
+  {
+    "file": "07-sauvegarde.mmd",
+    "valid": true,
+    "type": "sequence"
+  },
+  {
+    "file": "08-optimisation.mmd",
+    "valid": true,
+    "type": "sequence"
+  },
+  {
+    "file": "09-interaction.mmd",
+    "valid": true,
+    "type": "stateDiagram"
+  },
+  {
+    "file": "10-planning.mmd",
+    "valid": true,
+    "type": "flowchart-v2"
+  },
+  {
+    "file": "02-cas-utilisation.puml",
+    "validation": "Structural review only; no PlantUML runtime",
+    "valid": true
+  }
+]

@@ -1,0 +1,43 @@
+SPACIUM  /  PFA · DDSI 
+EMSI · Cahier des charges préliminaire     |     3 
+3. Objectifs du projet 
+Objectif général 
+Concevoir une plateforme web interactive permettant de modéliser, visualiser, aménager et optimiser 
+différents types d’espaces en 3D. 
+Objectifs spécifiques 
+• 
+Créer et configurer des espaces tridimensionnels adaptés aux scénarios retenus. 
+• 
+Ajouter et organiser des objets, puis modifier leurs dimensions, positions et orientations autorisées. 
+• 
+Visualiser les aménagements en temps réel et signaler les collisions, dépassements et autres 
+contraintes prises en charge. 
+• 
+Proposer des dispositions calculées, afficher les objets non placés et faciliter l’analyse des indicateurs 
+avant acceptation. 
+• 
+Sauvegarder les configurations et les retrouver pour poursuivre leur modification. 
+4. Public cible 
+La plateforme s’adresse aux professionnels de la logistique et aux responsables d’entrepôts ou de stockage 
+qui souhaitent préparer une disposition. Elle concerne aussi les personnes souhaitant aménager un 
+intérieur et, plus largement, les utilisateurs ayant besoin de visualiser et d’organiser un espace en 3D. Le 
+PFA vise à démontrer ces usages sur des scénarios représentatifs. 
+5. Périmètre du projet 
+Socle déjà réalisé et inclus dans le PFA 
+Le socle existant comprend les comptes et projets privés, les scénarios camion, palette, conteneur et 
+espace personnalisé, l’éditeur 3D, les formes géométriques, le mobilier et l’import de modèles statiques 
+GLB ou glTF. Il permet le placement manuel, la validation spatiale, la prévisualisation d’une optimisation, 
+son acceptation explicite et la sauvegarde avec réouverture. 
+Travaux prévus pour la livraison 
+La finalisation portera sur la consolidation de ce parcours, la lisibilité des erreurs et des résultats, les 
+vérifications sur les scénarios retenus, la documentation et la démonstration. La comparaison restera 
+centrée sur l’état courant et la proposition visualisée ; un historique complet de plusieurs solutions ne 
+constitue pas un engagement du PFA. 
+Limites et perspectives 
+L’optimisation utilise une heuristique déterministe : elle recherche une disposition admissible sans garantir 
+le meilleur résultat possible. Le mobilier est contrôlé par des volumes de collision simplifiés. Le calcul de 
+stabilité physique, la résistance des charges et les charges par essieu sont exclus. La réalité virtuelle ou 
+augmentée, la collaboration en temps réel, les rapports exportables et les optimisations avancées restent 
+des perspectives. La livraison vise une démonstration locale, avec une configuration enregistrée par projet. 
+ 
+ 

@@ -1,0 +1,36 @@
+classDiagram
+  class ProjectEntity {
+    UUID id
+    UUID tenantId
+    String scenario
+    String geometry
+    long version
+  }
+  class GeometryDocument {
+    Space space
+    List~Box~ objects
+  }
+  class Space {
+    Size size
+    long maxWeightGrams
+    SpaceGeometry.Definition definition
+  }
+  class Box {
+    UUID id
+    String name
+    String sku
+    Position position
+    Orientation orientation
+    Double rotationYDegrees
+    boolean locked
+    boolean unplaced
+  }
+  class ShapeDefinition
+  class FurnitureReference {
+    UUID assetId
+  }
+  ProjectEntity ..> GeometryDocument : serialise JSONB
+  GeometryDocument *-- Space
+  GeometryDocument *-- Box
+  Box *-- ShapeDefinition
+  Box o-- FurnitureReference

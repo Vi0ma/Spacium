@@ -1,0 +1,21 @@
+SPACIUM  /  PFA · DDSI 
+EMSI · Cahier des charges préliminaire     |     10 
+9. Organisation et planning prévisionnel 
+Les deux membres participent au cadrage, aux revues et aux tests. Une répartition par dominante est 
+proposée : interface et expérience 3D d’une part ; services, données et optimisation d’autre part. 
+L’attribution nominative reste à confirmer ensemble. L’intégration, la documentation et la démonstration 
+sont partagées. 
+Le planning ci-dessous donne un ordre de travail et des jalons, sans fixer de dates. Les phases déjà 
+engagées seront consolidées à partir du socle existant ; les durées seront ajustées avec l’encadrante selon 
+le calendrier du PFA. 
+Planning relatif de consolidation 
+Le cycle proposé couvre douze semaines à compter d’un démarrage à confirmer. Les fonctions du socle 
+existent déjà : les barres claires désignent leur revue et leur consolidation, et non leur développement 
+initial. 
+ 
+Figure 5 — Gantt prévisionnel. Jalons : cadrage en S2, parcours intégré en S8 et démonstration en S12. 
+Les dominantes interface 3D et serveur / données peuvent avancer en parallèle, sans attribution 
+nominative à ce stade. Les revues de fin de phase, les tests d’intégration et la préparation de la 
+présentation mobilisent les deux membres. Ce planning relatif reste à ajuster avec l’encadrante. 
+ 
+ 

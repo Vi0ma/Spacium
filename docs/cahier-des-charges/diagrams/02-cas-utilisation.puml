@@ -1,0 +1,26 @@
+@startuml
+left to right direction
+actor Visiteur
+actor Membre
+actor "VIEWER" as Viewer
+actor "EDITOR / ADMIN / OWNER" as Editor
+actor "ADMIN / OWNER" as Admin
+actor OWNER as Owner
+Viewer --|> Membre
+Editor --|> Membre
+Owner --|> Admin
+rectangle SPACIUM {
+  usecase "S'inscrire et se connecter" as Auth
+  usecase "Consulter un projet et ses objets" as Read
+  usecase "Éditer, importer et sauvegarder" as Edit
+  usecase "Prévisualiser une optimisation" as Optimize
+  usecase "Gérer les membres ordinaires" as Members
+  usecase "Gérer les propriétaires" as Owners
+}
+Visiteur --> Auth
+Membre --> Read
+Editor --> Edit
+Editor --> Optimize
+Admin --> Members
+Owner --> Owners
+@enduml

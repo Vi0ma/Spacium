@@ -1,0 +1,12 @@
+SPACIUM  /  PFA · DDSI 
+EMSI · Cahier des charges préliminaire     |     9 
+Architecture globale du système 
+SPACIUM associe une interface web à un serveur applicatif unique. Les traitements métier, la sécurité et 
+l’optimisation sont regroupés dans ce serveur, qui accède à PostgreSQL et aux fichiers des modèles 3D. 
+ 
+Figure 4 — Architecture générale existante. Les flèches matérialisent les échanges entre les couches. 
+Dans l’environnement local, Docker exécute PostgreSQL ; le navigateur et le serveur Java sont lancés 
+séparément. Flyway gère les migrations du schéma. Les ressources de mobilier sont stockées sous forme de 
+fichiers et délivrées par le serveur après vérification des droits. 
+ 
+ 

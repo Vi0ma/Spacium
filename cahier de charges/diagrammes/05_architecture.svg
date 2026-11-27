@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="1000" height="1010" preserveAspectRatio="xMinYMin meet" viewBox="0 0 1000 1010" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="1000" height="1010"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-1010)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="1000" height="1010" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="275" y="920" width="450" height="65" rx="12" ry="12" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(93%,96%,96%); fill-rule: evenodd;"/>
+			<text x="366.71630859375" y="946.5" style="font-family: Arial; font-size: 22px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,1893) scale(1,-1)">Utilisateur · navigateur web</text>
+			<rect x="95" y="685" width="810" height="185" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(93%,96%,96%); fill-rule: evenodd;"/>
+			<text x="400.00390625" y="835.0" style="font-family: ArialBold; font-size: 24px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,1670) scale(1,-1)">INTERFACE WEB</text>
+			<text x="404.77685546875" y="795.0" style="font-family: Arial; font-size: 23px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,1590) scale(1,-1)">React · TypeScript</text>
+			<text x="378.60400390625" y="757.0" style="font-family: Arial; font-size: 21px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,1514) scale(1,-1)">Éditeur et visualisation 3D</text>
+			<text x="368.12451171875" y="723.0" style="font-family: Arial; font-size: 21px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,1446) scale(1,-1)">Three.js · React Three Fiber</text>
+			<polyline points="460 920, 460 870" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7; fill: None; fill-rule: evenodd;"/>
+			<path d="M 460,870 L 455.215379,879.904918 Z" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7;"/>
+			<path d="M 460,870 L 464.784621,879.904918 Z" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7;"/>
+			<polyline points="540 870, 540 920" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7; fill: None; fill-rule: evenodd;"/>
+			<path d="M 540,920 L 544.784621,910.095082 Z" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7;"/>
+			<path d="M 540,920 L 535.215379,910.095082 Z" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7;"/>
+			<polyline points="460 685, 460 580" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7; fill: None; fill-rule: evenodd;"/>
+			<path d="M 460,580 L 455.215379,589.904918 Z" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7;"/>
+			<path d="M 460,580 L 464.784621,589.904918 Z" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7;"/>
+			<polyline points="540 580, 540 685" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7; fill: None; fill-rule: evenodd;"/>
+			<path d="M 540,685 L 544.784621,675.095082 Z" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7;"/>
+			<path d="M 540,685 L 535.215379,675.095082 Z" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7;"/>
+			<text x="575" y="639.0" style="font-family: Arial; font-size: 18px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,1278) scale(1,-1)">Requêtes / réponses HTTP</text>
+			<text x="575" y="610.0" style="font-family: Arial; font-size: 18px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,1220) scale(1,-1)">API REST · JSON et fichiers</text>
+			<rect x="95" y="335" width="810" height="245" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(93%,96%,96%); fill-rule: evenodd;"/>
+			<text x="317.984375" y="540.0" style="font-family: ArialBold; font-size: 24px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,1080) scale(1,-1)">SERVEUR APPLICATIF UNIQUE</text>
+			<text x="334.31787109375" y="503.0" style="font-family: Arial; font-size: 22px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,1006) scale(1,-1)">Java 21 · Spring Boot · API REST</text>
+			<text x="306.5771484375" y="460.0" style="font-family: Arial; font-size: 20px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,920) scale(1,-1)">Sécurité et utilisateurs · Gestion des projets</text>
+			<text x="254.3310546875" y="424.0" style="font-family: Arial; font-size: 20px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,848) scale(1,-1)">Validation géométrique (JTS) · Optimisation heuristique</text>
+			<text x="316.0595703125" y="384.0" style="font-family: Arial; font-size: 20px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,768) scale(1,-1)">Spring Security · JPA · Migrations Flyway</text>
+			<polyline points="320 335, 320 215" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7; fill: None; fill-rule: evenodd;"/>
+			<path d="M 320,215 L 315.215379,224.904918 Z" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7;"/>
+			<path d="M 320,215 L 324.784621,224.904918 Z" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7;"/>
+			<polyline points="390 215, 390 335" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7; fill: None; fill-rule: evenodd;"/>
+			<path d="M 390,335 L 394.784621,325.095082 Z" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7;"/>
+			<path d="M 390,335 L 385.215379,325.095082 Z" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7;"/>
+			<text x="298.710693359375" y="287.0" style="font-family: Arial; font-size: 17px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,574) scale(1,-1)">SQL / JDBC</text>
+			<polyline points="745 335, 745 215" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7; fill: None; fill-rule: evenodd;"/>
+			<path d="M 745,215 L 740.215379,224.904918 Z" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7;"/>
+			<path d="M 745,215 L 749.784621,224.904918 Z" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7;"/>
+			<polyline points="815 215, 815 335" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7; fill: None; fill-rule: evenodd;"/>
+			<path d="M 815,335 L 819.784621,325.095082 Z" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7;"/>
+			<path d="M 815,335 L 810.215379,325.095082 Z" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.7;"/>
+			<text x="716.220947265625" y="287.0" style="font-family: Arial; font-size: 17px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,574) scale(1,-1)">Lecture / écriture</text>
+			<rect x="95" y="105" width="510" height="110" rx="12" ry="12" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(93%,96%,96%); fill-rule: evenodd;"/>
+			<text x="295.52734375" y="176.0" style="font-family: Arial; font-size: 20px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,352) scale(1,-1)">PostgreSQL</text>
+			<text x="158.232421875" y="151.0" style="font-family: Arial; font-size: 20px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,302) scale(1,-1)">Projets, comptes, bibliothèques et sessions</text>
+			<text x="196.58203125" y="126.0" style="font-family: Arial; font-size: 20px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,252) scale(1,-1)">Base locale exécutée avec Docker</text>
+			<rect x="660" y="105" width="275" height="110" rx="12" ry="12" style="stroke: rgb(7%,18%,29%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(93%,96%,96%); fill-rule: evenodd;"/>
+			<text x="730.810546875" y="176.0" style="font-family: Arial; font-size: 20px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,352) scale(1,-1)">Fichiers locaux</text>
+			<text x="744.140625" y="151.0" style="font-family: Arial; font-size: 20px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,302) scale(1,-1)">Modèles 3D</text>
+			<text x="750.8056640625" y="126.0" style="font-family: Arial; font-size: 20px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,252) scale(1,-1)">et aperçus</text>
+			<text x="186.78662109375" y="46.0" style="font-family: Arial; font-size: 17px;fill: rgb(7%,18%,29%); stroke:none;" transform="translate(0,92) scale(1,-1)">Flyway fait évoluer le schéma ; les fichiers 3D sont servis par le serveur authentifié.</text>
+		</g>
+	</g>
+</svg>

@@ -1,0 +1,5 @@
+reference,name,width,height,depth,weight,quantity
+BOX-001,Small carton,400,300,250,5,28
+BOX-002,Medium carton,600,400,350,12,14
+BOX-003,Large carton,800,500,450,20,7
+CRATE-004,Oversized display crate,13000,900,700,40,1

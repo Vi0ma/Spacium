@@ -1,0 +1,51 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 600 520] /Resources << /Font << /F1 7 0 R >> >> /Contents 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 600 520] /Resources << /Font << /F1 7 0 R >> >> /Contents 6 0 R >>
+endobj
+5 0 obj
+<< /Length 57 >>
+stream
+BT /F1 22 Tf 105 260 Td (SPACIUM floor plan sample) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Length 309 >>
+stream
+0.95 0.97 0.98 rg 70 70 420 360 re f
+0.12 0.24 0.28 RG 2 w
+100 100 m 100 400 l 500 400 l 500 100 l h S
+0.45 0.57 0.62 RG .6 w
+100 410 m 100 440 l 500 440 l 500 410 l S
+0.12 0.24 0.28 rg BT /F1 14 Tf 283 450 Td (4 m) Tj ET
+BT /F1 18 Tf 245 250 Td (Living room) Tj ET
+BT /F1 10 Tf 245 232 Td (Floor plan) Tj ET
+
+endstream
+endobj
+7 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000247 00000 n 
+0000000373 00000 n 
+0000000480 00000 n 
+0000000840 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+910
+%%EOF

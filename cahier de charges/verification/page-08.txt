@@ -1,0 +1,66 @@
+SPACIUM  /  PFA · DDSI 
+EMSI · Cahier des charges préliminaire     |     8 
+7. Besoins non fonctionnels 
+Exigence 
+Description 
+Ergonomie 
+Proposer un parcours lisible, des commandes cohérentes et des messages 
+compréhensibles. 
+Fluidité 3D 
+Préserver une navigation et des manipulations réactives sur les scènes représentatives 
+du PFA. 
+Performance 
+Encadrer le coût des imports et des calculs, et informer l’utilisateur des traitements en 
+cours. 
+Sécurité des données 
+Authentifier les utilisateurs, contrôler leurs droits et isoler les projets et ressources de 
+chaque organisation. 
+Fiabilité 
+Vérifier les configurations sauvegardées et les propositions calculées, en indiquant 
+clairement les limites du modèle. 
+Compatibilité 
+Permettre l’utilisation dans les navigateurs modernes compatibles avec la 3D web, sur 
+ordinateur. 
+Maintenabilité 
+Séparer les responsabilités de l’interface, des règles métier et du stockage pour faciliter 
+les évolutions. 
+ 
+8. Technologies envisagées 
+Les choix ci-dessous sont déjà employés dans le projet. Ils associent une interface web interactive, des 
+règles de validation centralisées et un stockage persistant. 
+Couche 
+Technologies 
+Justification 
+Interface web 
+React, TypeScript, Vite 
+Construire une interface modulaire et fiabiliser les 
+échanges de données. 
+Visualisation 3D 
+Three.js, React Three Fiber 
+Afficher et manipuler les espaces, formes et modèles 3D 
+dans le navigateur. 
+Serveur applicatif 
+Java 21, Spring Boot 
+Structurer la gestion des projets, la validation et le moteur 
+heuristique. 
+Géométrie 
+JTS 
+Vérifier les contours et intersections des empreintes 
+spatiales. 
+Persistance 
+PostgreSQL, JPA, Flyway 
+Conserver les projets et faire évoluer leur stockage de 
+façon maîtrisée. 
+Sécurité 
+Spring Security 
+Gérer les sessions et les autorisations d’accès. 
+Outils de travail 
+Docker, Git, GitHub 
+Reproduire l’environnement et suivre le travail du 
+binôme. 
+ 
+Le navigateur assure l’interaction et l’affichage ; le serveur applique les règles et enregistre les données. 
+Cette organisation permet de faire évoluer les scénarios tout en conservant un parcours commun. Aucun 
+recours à l’intelligence artificielle n’est revendiqué pour l’optimisation. 
+ 
+ 

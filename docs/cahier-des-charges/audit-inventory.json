@@ -1,0 +1,2397 @@
+{
+  "date": "2026-11-04",
+  "scope": "Sources, tests, documentation and configuration; excludes secrets, private data, binaries, generated outputs and Git internals",
+  "files": [
+    {
+      "path": "backend/src/main/java/com/spacium/furniture/Furniture.java",
+      "sha256": "babb651f2481d3220544f73e0a279e09ba4d7ec9055a544d99389b6803aa0038",
+      "lines": 20,
+      "symbols": [
+        "Furniture",
+        "Reference",
+        "Template",
+        "Variant",
+        "Processing",
+        "Stored",
+        "Write",
+        "View"
+      ],
+      "test": false
+    },
+    {
+      "path": "backend/src/main/java/com/spacium/furniture/FurnitureAssetEntity.java",
+      "sha256": "e72475e202b96c9cf4a4656e25710f401eef9c1eba62f6283e750ef64bf3078f",
+      "lines": 14,
+      "symbols": [
+        "FurnitureAssetEntity"
+      ],
+      "test": false
+    },
+    {
+      "path": "backend/src/main/java/com/spacium/furniture/FurnitureAssetRepository.java",
+      "sha256": "c4eb3708ce5f41f9c53d2ac40158c0d4b8cea88c0bba1aaeba257e5320d33730",
+      "lines": 7,
+      "symbols": [
+        "FurnitureAssetRepository"
+      ],
+      "test": false
+    },
+    {
+      "path": "backend/src/main/java/com/spacium/furniture/FurnitureAssets.java",
+      "sha256": "e8b154223de83dc59b5af01539089616abc7f337fa458ba41ae64321c046de58",
+      "lines": 82,
+      "symbols": [
+        "FurnitureAssets",
+        "Limits"
+      ],
+      "test": false
+    },
+    {
+      "path": "backend/src/main/java/com/spacium/furniture/FurnitureController.java",
+      "sha256": "91926c879ec16e484cf2af35bb64ed115777e105fe952e80600d53cefcdb2c3b",
+      "lines": 25,
+      "symbols": [
+        "FurnitureController"
+      ],
+      "test": false
+    },
+    {
+      "path": "backend/src/main/java/com/spacium/furniture/GlbInspector.java",
+      "sha256": "daeb45c9d99c9bb9b9e0296024f8c83716c4778cefa13532ddfa45362fb7bf5f",
+      "lines": 69,
+      "symbols": [
+        "GlbInspector",
+        "Info"
+      ],
+      "test": false
+    },
+    {
+      "path": "backend/src/main/java/com/spacium/geometry/Footprints.java",
+      "sha256": "9a3216d34d9f3352e7fde7ba516da28d83461ea9fba7b613c75744a359a482ba",
+      "lines": 41,
+      "symbols": [
+        "Footprints"
+      ],
+      "test": false
+    },
+    {
+      "path": "backend/src/main/java/com/spacium/geometry/Geometry.java",
+      "sha256": "964f442ba80fb2ab0b548d67a412c9eb3434f1df4560ca69da5db19fcba41ada",
+      "lines": 172,
+      "symbols": [
+        "Geometry",
+        "Orientation",
+        "Size",
+        "Space",
+        "Position",
+        "Box"
+      ],
+      "test": false
+    },
+    {
+      "path": "backend/src/main/java/com/spacium/geometry/ShapeGeometry.java",
+      "sha256": "bb074cf0e0f92c63891128035e73663b973cf210142ca5699c74284a9b2d76bf",
+      "lines": 75,
+      "symbols": [
+        "ShapeGeometry",
+        "Definition",
+        "BoxShape",
+        "Cylinder",
+        "Vertex",
+        "Prism",
+        "ExtrudedPolygon",
+        "Finish",
+        "Appearance"
+      ],
+      "test": false
+    },
+    {
+      "path": "backend/src/main/java/com/spacium/geometry/SpaceGeometry.java",
+      "sha256": "415627beefa6a48ab3f8365b5fda002efa7dcde09f95eb75c071e7edf4935464",
+      "lines": 99,
+      "symbols": [
+        "SpaceGeometry",
+        "ObstacleType",
+        "ZoneType",
+        "Obstacle",
+        "Zone",
+        "Definition",
+        "Prepared",
+        "Metrics"
+      ],
+      "test": false
+    },
+    {
+      "path": "backend/src/main/java/com/spacium/identity/AuthController.java",
+      "sha256": "b4dcb414f5ae9bd5205ad5d9a266928ecb5aee468d622a0350c439f4eef6bdca",
+      "lines": 49,
+      "symbols": [
+        "AuthController",
+        "Registration",
+        "Login",
+        "Session"
+      ],
+      "test": false
+    },
+    {
+      "path": "backend/src/main/java/com/spacium/identity/IdentityService.java",
+      "sha256": "8273760d6f0f90d33bdf1221d8b8b0be75d26384337236becb2a19d9ac875bd4",
+      "lines": 68,
+      "symbols": [
+        "IdentityService",
+        "Organization",
+        "Membership",
+        "Member",
+        "Registered"
+      ],
+      "test": false
+    },
+    {
+      "path": "backend/src/main/java/com/spacium/identity/OrganizationController.java",
+      "sha256": "98dd3a3e1c936ea48b2770933ba832c948fd46ae0793cbdc47aebe0bfb16b743",
+      "lines": 26,
+      "symbols": [
+        "OrganizationController",
+        "Name",
+        "AddMember",
+        "ChangeMember"
+      ],
+      "test": false
+    },
+    {
+      "path": "backend/src/main/java/com/spacium/library/LibraryController.java",
+      "sha256": "19e16976522430a8e8cb7df9cb189694fecf580b30ca35e59d4ba76bf1becac6",
+      "lines": 46,
+      "symbols": [
+        "LibraryController",
+        "Item",
+        "View",
+        "LibraryEntity",
+        "LibraryRepository"
+      ],
+      "test": false
+    },
+    {
+      "path": "backend/src/main/java/com/spacium/optimization/api/OptimizationController.java",
+      "sha256": "ba6f6b72eceea17df70627d639b5a827fab9433b47e4db97db80573e08adf9ab",
+      "lines": 36,
+      "symbols": [
+        "OptimizationController",
+        "Request"
+      ],
+      "test": false
+    },
+    {
+      "path": "backend/src/main/java/com/spacium/optimization/domain/ExtremePointPacker.java",
+      "sha256": "15858537375428080ba57003a4c988aead2fc735cfde4e22ab89e356b0f12766",
+      "lines": 137,
+      "symbols": [
+        "ExtremePointPacker"
+      ],
+      "test": false
+    },
+    {
+      "path": "backend/src/main/java/com/spacium/optimization/domain/PackingModel.java",
+      "sha256": "0fd53977fe3de9ff2b3047d88a0476aae7351c42b28f5996556f7b7eb9a9df56",
+      "lines": 19,
+      "symbols": [
+        "PackingModel",
+        "Batch",
+        "Reason",
+        "Unplaced",
+        "Metrics",
+        "Validation",
+        "Result"
+      ],
+      "test": false
+    },
+    {
+      "path": "backend/src/main/java/com/spacium/optimization/domain/ShapeCandidates.java",
+      "sha256": "b89506cb11c15331804124b92234af0c7c6beda4999b1390095fa1386c501001",
+      "lines": 49,
+      "symbols": [
+        "ShapeCandidates",
+        "Generated"
+      ],
+      "test": false
+    },
+    {
+      "path": "backend/src/main/java/com/spacium/optimization/domain/SolutionValidator.java",
+      "sha256": "5e9f607a27d97f431f44f1600b10f61c67a572d39d1f733330888f8c9f7c306b",
+      "lines": 32,
+      "symbols": [
+        "SolutionValidator"
+      ],
+      "test": false
+    },
+    {
+      "path": "backend/src/main/java/com/spacium/project/api/ProjectController.java",
+      "sha256": "b0375cae46c8843eca056b975fcba5703156f369ba79987d902ba8bfe9add8ad",
+      "lines": 25,
+      "symbols": [
+        "ProjectController"
+      ],
+      "test": false
+    },
+    {
+      "path": "backend/src/main/java/com/spacium/project/api/ProjectDtos.java",
+      "sha256": "231e5e441eff8d8633c933e6ccfcb2f4b8a60d2bffb260dd50bbff3ced2af518",
+      "lines": 15,
+      "symbols": [
+        "ProjectDtos",
+        "Write",
+        "View"
+      ],
+      "test": false
+    },
+    {
+      "path": "backend/src/main/java/com/spacium/project/application/ProjectService.java",
+      "sha256": "e53b3182e0015d1a2ebb3221eb6e8c7a572790bd0f7da8b9a84f9c27829c0621",
+      "lines": 76,
+      "symbols": [
+        "ProjectService",
+        "GeometryDocument"
+      ],
+      "test": false
+    },
+    {
+      "path": "backend/src/main/java/com/spacium/project/persistence/ProjectEntity.java",
+      "sha256": "c9a55eef68c888c6acd94a2f9837f6e0223b638613d7936a8737d2a614da9fe7",
+      "lines": 17,
+      "symbols": [
+        "ProjectEntity"
+      ],
+      "test": false
+    },
+    {
+      "path": "backend/src/main/java/com/spacium/project/persistence/ProjectRepository.java",
+      "sha256": "9ee345fca89ec7bd29f5ade63172cfa3c7b8c3117327ac2a9901c3beca8501df",
+      "lines": 7,
+      "symbols": [
+        "ProjectRepository"
+      ],
+      "test": false
+    },
+    {
+      "path": "backend/src/main/java/com/spacium/scenario/ScenarioRegistry.java",
+      "sha256": "deafb9194181b908a7f98990f1958fcbd0e26338c96823bdb3bceb4a689217d6",
+      "lines": 21,
+      "symbols": [
+        "ScenarioRegistry",
+        "Scenario"
+      ],
+      "test": false
+    },
+    {
+      "path": "backend/src/main/java/com/spacium/security/AppPrincipal.java",
+      "sha256": "d0c3533be34791560c09c23ec3db2067a45bee2f29885cb435b34c80362eebdd",
+      "lines": 12,
+      "symbols": [
+        "AppPrincipal"
+      ],
+      "test": false
+    },
+    {
+      "path": "backend/src/main/java/com/spacium/security/RuntimeDatabaseGuard.java",
+      "sha256": "6f8e6a5ebae1101582af81e7ef5197688b5644c120f758177a80c5e3bed2134a",
+      "lines": 13,
+      "symbols": [
+        "RuntimeDatabaseGuard"
+      ],
+      "test": false
+    },
+    {
+      "path": "backend/src/main/java/com/spacium/security/SecurityConfiguration.java",
+      "sha256": "8c82a99760da7f076ca55f9d1f64623b9c4c3394b094f9e1f5d44e3ec37ed8f2",
+      "lines": 46,
+      "symbols": [
+        "SecurityConfiguration"
+      ],
+      "test": false
+    },
+    {
+      "path": "backend/src/main/java/com/spacium/shapes/ShapeController.java",
+      "sha256": "6ee21133caea96d961b008fc0964e742f78a6fd29a03b9a24796442be0066cc2",
+      "lines": 16,
+      "symbols": [
+        "ShapeController"
+      ],
+      "test": false
+    },
+    {
+      "path": "backend/src/main/java/com/spacium/shapes/ShapeTemplateEntity.java",
+      "sha256": "88c1f6f23ba786dbaec70e105db692b6c0585ba5b6b4cf3a3108be9833913a39",
+      "lines": 14,
+      "symbols": [
+        "ShapeTemplateEntity"
+      ],
+      "test": false
+    },
+    {
+      "path": "backend/src/main/java/com/spacium/shapes/ShapeTemplateRepository.java",
+      "sha256": "98fd043c318cbd15f8abd7ebf20afa964e7b9c7738bed9b2c65bfc36f1ce2e6c",
+      "lines": 7,
+      "symbols": [
+        "ShapeTemplateRepository"
+      ],
+      "test": false
+    },
+    {
+      "path": "backend/src/main/java/com/spacium/shapes/ShapeTemplates.java",
+      "sha256": "075a7202d653eb53e9ca70e9cebbc0408bff2b990ccc648af7b69f943de07b11",
+      "lines": 48,
+      "symbols": [
+        "ShapeTemplates",
+        "Template",
+        "Write",
+        "View"
+      ],
+      "test": false
+    },
+    {
+      "path": "backend/src/main/java/com/spacium/shared/ApiErrors.java",
+      "sha256": "07f0977283e9461667fe720db84b455fa0120952dc05682ce570d77d260c83d8",
+      "lines": 23,
+      "symbols": [
+        "ApiErrors",
+        "already"
+      ],
+      "test": false
+    },
+    {
+      "path": "backend/src/main/java/com/spacium/SpaciumApplication.java",
+      "sha256": "2598e2e4ec747775ef70e8d116af6e2b3c11ed1642a6cf12292ccd82e5551897",
+      "lines": 7,
+      "symbols": [
+        "SpaciumApplication"
+      ],
+      "test": false
+    },
+    {
+      "path": "backend/src/main/java/com/spacium/tenant/TenantContext.java",
+      "sha256": "40ff0ef8d505ef845dec289c49466526d4ea46f7d3d4f3a29244177446e78b97",
+      "lines": 20,
+      "symbols": [
+        "TenantContext",
+        "Role",
+        "Identity"
+      ],
+      "test": false
+    },
+    {
+      "path": "backend/src/main/java/com/spacium/tenant/TenantFilter.java",
+      "sha256": "b27d03cfb52e39d8088ccc6e942af08f7cf06bdecfb65f412c2f396de3576744",
+      "lines": 41,
+      "symbols": [
+        "TenantFilter"
+      ],
+      "test": false
+    },
+    {
+      "path": "backend/src/main/java/com/spacium/tenant/TenantInfrastructure.java",
+      "sha256": "cd826cda726ede111aec824fc64eb10c44258971406c3b2221a95869e10b6a1b",
+      "lines": 9,
+      "symbols": [
+        "TenantInfrastructure"
+      ],
+      "test": false
+    },
+    {
+      "path": "backend/src/main/java/com/spacium/tenant/TenantTransactionManager.java",
+      "sha256": "36ff8edc6537438e78544bd1dc4a79e78dbf66bcef34a2e83d4d3e70d092d006",
+      "lines": 25,
+      "symbols": [
+        "TenantTransactionManager"
+      ],
+      "test": false
+    },
+    {
+      "path": "backend/src/main/resources/application-production.yml",
+      "sha256": "cc463ad65fbd5a8d63773c51720abb0da33b18d70a934ce96e205bc47d06c7b1",
+      "lines": 8,
+      "symbols": [],
+      "test": false
+    },
+    {
+      "path": "backend/src/main/resources/application.yml",
+      "sha256": "1a19fef9f472a98c4eef36ffbd5e448d2f61c1f74ba7f625d3bf25fbc905584f",
+      "lines": 47,
+      "symbols": [],
+      "test": false
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V1__foundation.sql",
+      "sha256": "970bfb8c6c656f69ed31b60dbbc643b2bbbb1fd2f54f344b8200926fd11b5d16",
+      "lines": 11,
+      "symbols": [],
+      "test": false
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V2__demonstration_data.sql",
+      "sha256": "7ed7e14ab4215a3db295c9f8abb73755bd90dd63c48076376afc894ab085ce2e",
+      "lines": 4,
+      "symbols": [],
+      "test": false
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V3__identity_and_legacy_ownership.sql",
+      "sha256": "5284856864ed38656b4ac275a41cfaa71d38acc7f664506f1b5914632d4a42b8",
+      "lines": 65,
+      "symbols": [],
+      "test": false
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V4__force_tenant_row_security.sql",
+      "sha256": "bb85cb08691103a509fb851eaa8b620b81c62740cd092ebaf67cd12053f2d9ef",
+      "lines": 58,
+      "symbols": [],
+      "test": false
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V5__membership_aware_rls.sql",
+      "sha256": "51fe966bf094ab7eb017acaf8767fd927d2075390533d2faab49a8af430c6f4d",
+      "lines": 34,
+      "symbols": [
+        "or"
+      ],
+      "test": false
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V6__identity_column_privileges.sql",
+      "sha256": "80dd94233945892fbc460c89c6721bb555fdb518f2d761a2f78a491c367f4fc1",
+      "lines": 5,
+      "symbols": [],
+      "test": false
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V7__shape_templates.sql",
+      "sha256": "ff7a4dad088cef64c75fc9d04823ad08ac8f9ed5e2efdf8555c876ea751e7ac1",
+      "lines": 22,
+      "symbols": [],
+      "test": false
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V8__custom_space_scenario.sql",
+      "sha256": "2b07fc4404c91466e84ee03b0c89d0c1b2e62f41450c50e769fcfbe84bfa3e3c",
+      "lines": 3,
+      "symbols": [],
+      "test": false
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V9__furniture_assets.sql",
+      "sha256": "46fd7477df6c4902612ccb30486ade5b93c85f059b205cc8a5a10c40672aa921",
+      "lines": 22,
+      "symbols": [],
+      "test": false
+    },
+    {
+      "path": "backend/src/test/java/com/spacium/FurnitureApiTest.java",
+      "sha256": "6aa8fc680aeaa8be5c1ae7539003014bdc0b748a9c25e2d5887ec1bb1cfc8c8b",
+      "lines": 73,
+      "symbols": [
+        "FurnitureApiTest"
+      ],
+      "test": true
+    },
+    {
+      "path": "backend/src/test/java/com/spacium/geometry/BundledFurnitureTest.java",
+      "sha256": "085e33b93308b0d283ef240cb437a6dd5f2076667b91ed1ef4526b089211cd8f",
+      "lines": 9,
+      "symbols": [
+        "BundledFurnitureTest"
+      ],
+      "test": true
+    },
+    {
+      "path": "backend/src/test/java/com/spacium/geometry/CustomSpaceTest.java",
+      "sha256": "c27eb7c51499f0c353eb84720f9059bd9404ac5f276367fdd80d3cf27f532e1b",
+      "lines": 30,
+      "symbols": [
+        "CustomSpaceTest"
+      ],
+      "test": true
+    },
+    {
+      "path": "backend/src/test/java/com/spacium/geometry/FootprintsTest.java",
+      "sha256": "f12b1cb193ed0f2ce61415a99c314452d5b839f021691d6c9c4127b4f18fe38a",
+      "lines": 27,
+      "symbols": [
+        "FootprintsTest"
+      ],
+      "test": true
+    },
+    {
+      "path": "backend/src/test/java/com/spacium/geometry/FurnitureGeometryTest.java",
+      "sha256": "16d345e46ac9832dc2b24daf41a3ba241878b378df3056ed54df46ffdfa3b768",
+      "lines": 22,
+      "symbols": [
+        "FurnitureGeometryTest"
+      ],
+      "test": true
+    },
+    {
+      "path": "backend/src/test/java/com/spacium/geometry/GeometryTest.java",
+      "sha256": "1d61340d1a14d9d40a93e9fbb1265813c96c8e4a528879af9e2b8e0be1d899a4",
+      "lines": 15,
+      "symbols": [
+        "GeometryTest"
+      ],
+      "test": true
+    },
+    {
+      "path": "backend/src/test/java/com/spacium/geometry/ObjectIdentityTest.java",
+      "sha256": "50cfcb4778935422ccdcd4fa3f4903928225834b383610ec945aa27077b8306b",
+      "lines": 44,
+      "symbols": [
+        "ObjectIdentityTest"
+      ],
+      "test": true
+    },
+    {
+      "path": "backend/src/test/java/com/spacium/geometry/RotationTest.java",
+      "sha256": "8716b28c1ca45a2709a9292cadb7c65293f3b25f00979994c7fc284e4bb62917",
+      "lines": 37,
+      "symbols": [
+        "RotationTest"
+      ],
+      "test": true
+    },
+    {
+      "path": "backend/src/test/java/com/spacium/geometry/ShapeGeometryTest.java",
+      "sha256": "6c9c1865cffb8c2951545e3601527a65908525ebe839786942a8e561fe754a9d",
+      "lines": 65,
+      "symbols": [
+        "ShapeGeometryTest"
+      ],
+      "test": true
+    },
+    {
+      "path": "backend/src/test/java/com/spacium/optimization/MixedPackingTest.java",
+      "sha256": "1ebd02b13fbc3762d37a398c8fc26fb48e9fe9e78798f1d611e696b9bfe08f61",
+      "lines": 26,
+      "symbols": [
+        "MixedPackingTest"
+      ],
+      "test": true
+    },
+    {
+      "path": "backend/src/test/java/com/spacium/optimization/PackingTest.java",
+      "sha256": "23dd2ada65d75821c2df64ff8790b3c8e4bd116f216df60270b7a6c6da769490",
+      "lines": 145,
+      "symbols": [
+        "PackingTest"
+      ],
+      "test": true
+    },
+    {
+      "path": "backend/src/test/java/com/spacium/OptimizationApiTest.java",
+      "sha256": "8d35031e9d6c1077c37179526c0bfafd0a4e9c507dc526dc206108eaef9f90fd",
+      "lines": 102,
+      "symbols": [
+        "OptimizationApiTest"
+      ],
+      "test": true
+    },
+    {
+      "path": "backend/src/test/java/com/spacium/ProjectWorkflowTest.java",
+      "sha256": "6fec896c24bfc5912054396914e892dfd355bff3657accd36969da97f33bbe6a",
+      "lines": 84,
+      "symbols": [
+        "ProjectWorkflowTest"
+      ],
+      "test": true
+    },
+    {
+      "path": "backend/src/test/java/com/spacium/SaasSecurityTest.java",
+      "sha256": "86e359c71fd33acd72f8a7aff5fa9a550ce1d4a02c7cef9e34af10d77eb3c1cc",
+      "lines": 179,
+      "symbols": [
+        "SaasSecurityTest"
+      ],
+      "test": true
+    },
+    {
+      "path": "backend/src/test/java/com/spacium/ShapeApiTest.java",
+      "sha256": "7f1d1871aaa35572f0fc007017119efbf4786ac65ce295bab73d36d2f486fe6d",
+      "lines": 94,
+      "symbols": [
+        "ShapeApiTest"
+      ],
+      "test": true
+    },
+    {
+      "path": "backend/src/test/java/com/spacium/TenantTestSupport.java",
+      "sha256": "8f0a8ceafbf3aaadaf34190efe6d9f0c1f5048421f86314be77bf3a730ab5327",
+      "lines": 29,
+      "symbols": [
+        "TenantTestSupport"
+      ],
+      "test": true
+    },
+    {
+      "path": "backend/src/test/resources/application-test.yml",
+      "sha256": "636d859ce48c593c2e6aab1f75cfe06f390aa92419023b5e82c460c686cba261",
+      "lines": 14,
+      "symbols": [],
+      "test": true
+    },
+    {
+      "path": "frontend/src/api.test.ts",
+      "sha256": "ad64931bd56a63bcf9965bc266a0ac225791674273170da028adef44d2e63639",
+      "lines": 13,
+      "symbols": [],
+      "test": true
+    },
+    {
+      "path": "frontend/src/api.ts",
+      "sha256": "2c81c7a1b77fda9e4fbe10426b33667aad014a94e587569c444ff18c096e6540",
+      "lines": 24,
+      "symbols": [],
+      "test": false
+    },
+    {
+      "path": "frontend/src/App.tsx",
+      "sha256": "b1b88eb24f45299a7ed8fc11f2e5de991261d92755e81ded0ab8f2b8f4bd0354",
+      "lines": 9,
+      "symbols": [
+        "App",
+        "SettingsPage"
+      ],
+      "test": false
+    },
+    {
+      "path": "frontend/src/auth.tsx",
+      "sha256": "9a58fe717260345254b2624ef3c2a5bde2af790a3ce901be34c30b8eedeea6b7",
+      "lines": 47,
+      "symbols": [
+        "SessionGate",
+        "AuthPage",
+        "submit",
+        "OrganizationSwitcher",
+        "switchTo",
+        "logout"
+      ],
+      "test": false
+    },
+    {
+      "path": "frontend/src/components.tsx",
+      "sha256": "5ba141a1861ec1bfda5288fe8d1e6c5475cc7693f453c2ee067b66eceba18b53",
+      "lines": 13,
+      "symbols": [
+        "PageTitle",
+        "ErrorState",
+        "Loading",
+        "Empty",
+        "NumberField",
+        "SizeFields",
+        "SpaceFields"
+      ],
+      "test": false
+    },
+    {
+      "path": "frontend/src/furniture/api.ts",
+      "sha256": "01b094e24cf5df5206e8d6cc738a88a7168c8f81b15240ecf40812bf73aab118",
+      "lines": 9,
+      "symbols": [
+        "uploadFurniture"
+      ],
+      "test": false
+    },
+    {
+      "path": "frontend/src/furniture/asset.worker.ts",
+      "sha256": "bf0e095f303f077304b98f4f050f64a40b82aea4225142703cd7effa2dac3022",
+      "lines": 2,
+      "symbols": [],
+      "test": false
+    },
+    {
+      "path": "frontend/src/furniture/cache.ts",
+      "sha256": "3e91eda8ecda860f2ea8e6e38790fe5231c4fa85eb5f1e18e1834fca8577746c",
+      "lines": 21,
+      "symbols": [
+        "LoadedModel",
+        "Entry",
+        "notify",
+        "dispose",
+        "prune",
+        "resetModels",
+        "acquire",
+        "release",
+        "getEntry",
+        "useFurnitureModel",
+        "retryModels"
+      ],
+      "test": false
+    },
+    {
+      "path": "frontend/src/furniture/CalibrationFields.tsx",
+      "sha256": "1865a34d5b1085aa9769944918bf57976c7005a368e438162a4d500d4ebd700e",
+      "lines": 13,
+      "symbols": [
+        "CalibrationFields",
+        "dimension"
+      ],
+      "test": false
+    },
+    {
+      "path": "frontend/src/furniture/FurnitureInspector.tsx",
+      "sha256": "6c879c251c2fb55b3e593943bd2ea9b8544eb5d87a3b73d012d92009675592f6",
+      "lines": 18,
+      "symbols": [
+        "FurnitureInspector"
+      ],
+      "test": false
+    },
+    {
+      "path": "frontend/src/furniture/FurnitureLibrary.tsx",
+      "sha256": "f250913383d3f2643f3cf035ea85c61e4318e6cb244f87b7b931250070b49624",
+      "lines": 28,
+      "symbols": [
+        "FurnitureLibrary",
+        "FurnitureCatalog",
+        "add",
+        "saveTemplate",
+        "archive"
+      ],
+      "test": false
+    },
+    {
+      "path": "frontend/src/furniture/FurnitureVisual.tsx",
+      "sha256": "43d60bdb819a0cbdba5a5b808ca137aeb2364a369bed86572106e1592035debc",
+      "lines": 36,
+      "symbols": [
+        "FurnitureEnvironment",
+        "LoadedVisual",
+        "FurnitureVisual",
+        "FurnitureModel",
+        "ModelStatus",
+        "FurniturePreview",
+        "capturePreview"
+      ],
+      "test": false
+    },
+    {
+      "path": "frontend/src/furniture/glb.ts",
+      "sha256": "31e5dde0672d98f071ac887937d2aaf105af4d76e09abd3072581d16a942246a",
+      "lines": 22,
+      "symbols": [
+        "inspectGlbHeader"
+      ],
+      "test": false
+    },
+    {
+      "path": "frontend/src/furniture/ImportFurniture.tsx",
+      "sha256": "62a62a9a5ebb22a3f7fb76efbec7346f89334b5c7c853fc765725526e25ad3f8",
+      "lines": 23,
+      "symbols": [
+        "ImportFurniture",
+        "begin",
+        "prepare",
+        "unpack",
+        "select",
+        "choose",
+        "save"
+      ],
+      "test": false
+    },
+    {
+      "path": "frontend/src/furniture/model.test.ts",
+      "sha256": "26518f3f29cf5ee3c567e18b129a1305e73f5b235bb0e5dbccdb60dfef7d6162",
+      "lines": 20,
+      "symbols": [
+        "glb"
+      ],
+      "test": true
+    },
+    {
+      "path": "frontend/src/furniture/model.ts",
+      "sha256": "662af1c58b201785f5d8555da9e037e80ebb60f3bbe6e8a34ed8992543445601",
+      "lines": 12,
+      "symbols": [
+        "FurnitureReference",
+        "FurnitureTemplate",
+        "ModelInfo",
+        "FurnitureAsset",
+        "furnitureErrors",
+        "templateErrors",
+        "furnitureInstance",
+        "modelTransform"
+      ],
+      "test": false
+    },
+    {
+      "path": "frontend/src/furniture/original.ts",
+      "sha256": "dc7b99773a9a5b7779e9832484a697cb75a0266a1ff53e16adae1f735f72e5c6",
+      "lines": 2,
+      "symbols": [
+        "downloadOriginal"
+      ],
+      "test": false
+    },
+    {
+      "path": "frontend/src/furniture/packageImport.test.ts",
+      "sha256": "a30aec54821ce16dbfd9431f97d04efa731586022e5bd55dbff76bed4ccc2913",
+      "lines": 24,
+      "symbols": [
+        "fixture",
+        "entry",
+        "source",
+        "zip"
+      ],
+      "test": true
+    },
+    {
+      "path": "frontend/src/furniture/packageImport.ts",
+      "sha256": "84d3a40ce0726f3ae4a66a611e8d1faea92bf05906fcbcceed45179f2cb44ca6",
+      "lines": 90,
+      "symbols": [
+        "PackageEntry",
+        "ImportPackage",
+        "path",
+        "packageEntries",
+        "folderPackage",
+        "dependency",
+        "read",
+        "mime",
+        "packModel",
+        "crc32",
+        "zipPackage"
+      ],
+      "test": false
+    },
+    {
+      "path": "frontend/src/furniture/performance.test.ts",
+      "sha256": "77db2ff17da9604255f73b3f40f3d8eece2dc36d542370b3f53de35ba0af7270",
+      "lines": 10,
+      "symbols": [],
+      "test": true
+    },
+    {
+      "path": "frontend/src/furniture/performance.ts",
+      "sha256": "2e72bfd60209d289f47b70df94efdb819f96e768ef37b7962e8860fd0eaf7e15",
+      "lines": 11,
+      "symbols": [
+        "variantInfo",
+        "sceneCost",
+        "detailLevel"
+      ],
+      "test": false
+    },
+    {
+      "path": "frontend/src/furniture/placement.ts",
+      "sha256": "8de33f34d03ad24d6c9e4ae4050026b165b85f881d1ca260614101fb9cebfafc",
+      "lines": 11,
+      "symbols": [
+        "placeFurniture"
+      ],
+      "test": false
+    },
+    {
+      "path": "frontend/src/furniture/processing.ts",
+      "sha256": "fe07361ebe32b5a10a79c48d8af586f6242f1be9933e94ae860a99c60fa16879",
+      "lines": 5,
+      "symbols": [
+        "PreparedModel",
+        "assetWorker"
+      ],
+      "test": false
+    },
+    {
+      "path": "frontend/src/furniture/processModel.test.ts",
+      "sha256": "e14cb374354e74f15f348143000c19fa87d3820f34d79fe1a49bc723765f5f0f",
+      "lines": 19,
+      "symbols": [],
+      "test": true
+    },
+    {
+      "path": "frontend/src/furniture/processModel.ts",
+      "sha256": "4062bd49ede101bba6cc227fde505d1bf7725fbe96b941108875fc9555b94ff0",
+      "lines": 27,
+      "symbols": [
+        "stats",
+        "imagePixels",
+        "processModel"
+      ],
+      "test": false
+    },
+    {
+      "path": "frontend/src/furniture/SceneBudget.tsx",
+      "sha256": "73370ce29ce18687e3b1d48eebabe3ec8ef118a5810603eb1247aeb016d2b3af",
+      "lines": 17,
+      "symbols": [
+        "SceneBudget"
+      ],
+      "test": false
+    },
+    {
+      "path": "frontend/src/geometry.test.ts",
+      "sha256": "174707f80126aa6fcf383c92a0e7e63b337a656c2de4b5493496a3990e72003f",
+      "lines": 14,
+      "symbols": [],
+      "test": true
+    },
+    {
+      "path": "frontend/src/geometry.ts",
+      "sha256": "327727902dd77e2025ca632c7d0af112f1b5591bb355a5b703c49d05d63909c7",
+      "lines": 69,
+      "symbols": [
+        "oriented",
+        "overlap",
+        "validate",
+        "supported",
+        "supportingObject"
+      ],
+      "test": false
+    },
+    {
+      "path": "frontend/src/http.ts",
+      "sha256": "6e10e16d2c99fc3d3acd15eeeda4cd1b88b4c83fa3477b5bb88ad32165d89a2a",
+      "lines": 19,
+      "symbols": [
+        "resetCsrf",
+        "csrf",
+        "HttpError",
+        "request"
+      ],
+      "test": false
+    },
+    {
+      "path": "frontend/src/main.tsx",
+      "sha256": "9e1a9e704f0600ec405d719f03a727c6636c46ca1d90b97e56971b0061638d39",
+      "lines": 19,
+      "symbols": [],
+      "test": false
+    },
+    {
+      "path": "frontend/src/optimization.test.ts",
+      "sha256": "499c0452bf3bb15b68b22705dda27854faa16e9a4e5c04af653843ad08dcb9f6",
+      "lines": 29,
+      "symbols": [],
+      "test": true
+    },
+    {
+      "path": "frontend/src/optimization.ts",
+      "sha256": "a88600fdca4a94e38297945ef4f167c40ffffb0d8a5b8a4b960c8d586aee0f86",
+      "lines": 26,
+      "symbols": [
+        "previewProject",
+        "beforeMetrics"
+      ],
+      "test": false
+    },
+    {
+      "path": "frontend/src/pages/Dashboard.tsx",
+      "sha256": "9613e66009b3aaa4e39511b11144ba23d8bd5e0880b4d347710f1c38d4be8fa3",
+      "lines": 15,
+      "symbols": [
+        "Dashboard"
+      ],
+      "test": false
+    },
+    {
+      "path": "frontend/src/pages/Library.tsx",
+      "sha256": "41b54f0b4420dfb26db20e69b60d72a7b957f6ad2bac278181edf90b7d826c7e",
+      "lines": 13,
+      "symbols": [
+        "Library"
+      ],
+      "test": false
+    },
+    {
+      "path": "frontend/src/pages/Organizations.tsx",
+      "sha256": "89ac04a19b337a4b30458d6578cc9e7bcd95707e0b8236ffdff8c02847230854",
+      "lines": 24,
+      "symbols": [
+        "Member",
+        "Organizations"
+      ],
+      "test": false
+    },
+    {
+      "path": "frontend/src/pages/Projects.tsx",
+      "sha256": "bb6777d19bed65c8b5843b6a8915132bbbf695a1d10260214a48aef54cbdeb42",
+      "lines": 30,
+      "symbols": [
+        "ProjectList",
+        "CreateProject",
+        "Scenarios"
+      ],
+      "test": false
+    },
+    {
+      "path": "frontend/src/session.test.ts",
+      "sha256": "2849b5b71f7c9e932ae40cb91fc9de2ad35fb788b2c5a9698254496bc11eebef",
+      "lines": 19,
+      "symbols": [],
+      "test": true
+    },
+    {
+      "path": "frontend/src/session.ts",
+      "sha256": "dc233d4092fd731df0404e1323206d070d1b09e4cb0bd5193f5433c5f90f7d0b",
+      "lines": 8,
+      "symbols": [
+        "Organization",
+        "Session"
+      ],
+      "test": false
+    },
+    {
+      "path": "frontend/src/shapes/draftState.ts",
+      "sha256": "aafbc753b644dba541dd68a85eb53b01a5c9f2f2181fb1bc7dd27285f6663213",
+      "lines": 3,
+      "symbols": [],
+      "test": false
+    },
+    {
+      "path": "frontend/src/shapes/footprints.test.ts",
+      "sha256": "d82fd759dfb3c38e048d86d0466e43337d41cd5b98a1d06602f07a886eecde50",
+      "lines": 18,
+      "symbols": [],
+      "test": true
+    },
+    {
+      "path": "frontend/src/shapes/footprints.ts",
+      "sha256": "c44db9eb9f2d3a123ded8aafd8806952eb7d7cb15b77ec8dea5641b62d02e3d0",
+      "lines": 52,
+      "symbols": [
+        "footprint",
+        "insideEnvelope",
+        "triangles",
+        "intersectionArea",
+        "footprintOverlap",
+        "envelope",
+        "polygonIntersectionArea"
+      ],
+      "test": false
+    },
+    {
+      "path": "frontend/src/shapes/geometry.test.ts",
+      "sha256": "4ded1b4fa0a0cec5771bac8843c5914dd04e05e3846b822aaf63a0ce5b554bf7",
+      "lines": 41,
+      "symbols": [],
+      "test": true
+    },
+    {
+      "path": "frontend/src/shapes/geometry.ts",
+      "sha256": "0dc3930f00ff06727a20dcae624f098375e14680132d5584b5ccf6e14041d60d",
+      "lines": 46,
+      "symbols": [
+        "Appearance",
+        "ShapeTemplate",
+        "SavedShape",
+        "shapeBounds",
+        "shapeVolume",
+        "shapeErrors",
+        "preset",
+        "newTemplate"
+      ],
+      "test": false
+    },
+    {
+      "path": "frontend/src/shapes/GeometryFields.tsx",
+      "sha256": "b3a5e3344698336c848a95e647cda5db0434794b7a66b1d8fb488454e6d442e4",
+      "lines": 9,
+      "symbols": [
+        "GeometryFields"
+      ],
+      "test": false
+    },
+    {
+      "path": "frontend/src/shapes/mesh.ts",
+      "sha256": "2091a7f5e8dbcf8c8f93d1bddb956b64daf668dd99383f01573ce3bf70a7d0f2",
+      "lines": 21,
+      "symbols": [
+        "buildGeometry"
+      ],
+      "test": false
+    },
+    {
+      "path": "frontend/src/shapes/ShapeMesh.tsx",
+      "sha256": "007868fb5a3409231d23658dfd9f1bf1bf5ee2376a2847b2a898e951fc0bd9cd",
+      "lines": 9,
+      "symbols": [
+        "useShapeGeometry"
+      ],
+      "test": false
+    },
+    {
+      "path": "frontend/src/shapes/ShapePreview.tsx",
+      "sha256": "1b0d820452d74b04d847ab8d7d53664bd1066e60f9e80d8e9d6bad4c54c89903",
+      "lines": 10,
+      "symbols": [
+        "PreviewMesh",
+        "ShapePreview"
+      ],
+      "test": false
+    },
+    {
+      "path": "frontend/src/shapes/ShapeStudio.tsx",
+      "sha256": "3f9fbacfd2b2953f8e13c53095a9bd38bb2d7910020d1ae214d6414889bbdee0",
+      "lines": 45,
+      "symbols": [
+        "Footprint",
+        "ShapeEditor",
+        "patch",
+        "ShapeStudio",
+        "choose"
+      ],
+      "test": false
+    },
+    {
+      "path": "frontend/src/shapes/Sketcher.tsx",
+      "sha256": "9e20e9ec461827235a3536ceaf3b56bfd1e45252221f7130e0e1240a98d51add",
+      "lines": 41,
+      "symbols": [
+        "Sketcher",
+        "update",
+        "commit",
+        "close",
+        "undo",
+        "redo",
+        "position",
+        "remove"
+      ],
+      "test": false
+    },
+    {
+      "path": "frontend/src/shapes/sketchViewport.test.ts",
+      "sha256": "c872452dd5e9dc356bd4c40f81324f710748ba3c3d452f45aee977d968eafc10",
+      "lines": 21,
+      "symbols": [],
+      "test": true
+    },
+    {
+      "path": "frontend/src/shapes/sketchViewport.ts",
+      "sha256": "00818c6a43e072a41f440cec2dd0c3f253c3941f798b39f3c98af29265dbc7e6",
+      "lines": 15,
+      "symbols": [
+        "SketchViewport",
+        "fitSketchViewport"
+      ],
+      "test": false
+    },
+    {
+      "path": "frontend/src/shapes/StudioShapes.tsx",
+      "sha256": "80fe6f53d6a2ddf8c87fed2002a247b83067a4befb60be5be50db6d989d261c4",
+      "lines": 9,
+      "symbols": [
+        "StudioShapes"
+      ],
+      "test": false
+    },
+    {
+      "path": "frontend/src/spaces/model.test.ts",
+      "sha256": "b3667be1269734955f1a6c26beba564dc42c7385711b1b08d0d8ebcdd2da8a38",
+      "lines": 15,
+      "symbols": [],
+      "test": true
+    },
+    {
+      "path": "frontend/src/spaces/model.ts",
+      "sha256": "3cce072cb7031bffd7d8d4aa8c5d4036d06fffd465a16d39b4fc1f1a340c8745",
+      "lines": 40,
+      "symbols": [
+        "Obstacle",
+        "Zone",
+        "SpaceDefinition",
+        "customSpace",
+        "polygonErrors",
+        "spaceErrors",
+        "spacePlacementErrors",
+        "spaceErrorsCached",
+        "preparedSpace"
+      ],
+      "test": false
+    },
+    {
+      "path": "frontend/src/spaces/SpaceBuilder.tsx",
+      "sha256": "68e8c5891d0dffd9b0709b2354d0b2512213c825cd9f83aa0742237a7458e3b9",
+      "lines": 26,
+      "symbols": [
+        "SpaceBuilder",
+        "floor",
+        "addObstacle",
+        "addZone",
+        "dimensions"
+      ],
+      "test": false
+    },
+    {
+      "path": "frontend/src/spaces/SpaceScene.tsx",
+      "sha256": "62457ae6ce86d95e740fda1dc5fc63f5f3ac32f419f25c1db5dd674235721385",
+      "lines": 25,
+      "symbols": [
+        "Poly",
+        "Structure",
+        "SpaceScene"
+      ],
+      "test": false
+    },
+    {
+      "path": "frontend/src/spaces/StudioSpace.tsx",
+      "sha256": "cbe36f150de227334090acfcebbce6c875ec80501b38514b0fc9544d84e8f481",
+      "lines": 13,
+      "symbols": [
+        "StudioSpace"
+      ],
+      "test": false
+    },
+    {
+      "path": "frontend/src/spaces/ui.ts",
+      "sha256": "2bb23e04bff0cc4f9d96b5140b472948f4d0f8f810d28b53e8d0e67d9727fda9",
+      "lines": 2,
+      "symbols": [],
+      "test": false
+    },
+    {
+      "path": "frontend/src/store.ts",
+      "sha256": "1d3cdc2c40163c1758d3ff96986e287046bef279f0f346ed44194b7b98d4725e",
+      "lines": 61,
+      "symbols": [
+        "DragPreview",
+        "Entry",
+        "EditorState",
+        "bounded"
+      ],
+      "test": false
+    },
+    {
+      "path": "frontend/src/studio/BoxInspector.tsx",
+      "sha256": "fe1dd3633859fbd6f2bb5210278a145f55068928ad50c00a321401f402c81d7a",
+      "lines": 37,
+      "symbols": [
+        "BoxInspector"
+      ],
+      "test": false
+    },
+    {
+      "path": "frontend/src/studio/catalogDrag.ts",
+      "sha256": "c41a3de808027631319becc7e748453aa75eb5e23511091fae3df64af6ee79aa",
+      "lines": 10,
+      "symbols": [
+        "instanceFromTemplate",
+        "itemTemplate",
+        "CatalogDrag"
+      ],
+      "test": false
+    },
+    {
+      "path": "frontend/src/studio/CatalogDrop.tsx",
+      "sha256": "d404d230b736a46750e40527d54959e6ca7068afe8d13e10bfc135154c315ef5",
+      "lines": 40,
+      "symbols": [
+        "CatalogDrop",
+        "Ghost"
+      ],
+      "test": false
+    },
+    {
+      "path": "frontend/src/studio/editing.test.ts",
+      "sha256": "a49a2e68f47320e7cbe23e6840260794856ea1aa11a1e2b6de465e587b5077e1",
+      "lines": 17,
+      "symbols": [],
+      "test": true
+    },
+    {
+      "path": "frontend/src/studio/EditorShortcuts.tsx",
+      "sha256": "be7bdc4ca5408629a966a15246c3cd6269c62af110b3aebe106e6a9e80bbb5f8",
+      "lines": 25,
+      "symbols": [
+        "EditorShortcuts"
+      ],
+      "test": false
+    },
+    {
+      "path": "frontend/src/studio/EditorToolbar.tsx",
+      "sha256": "ce197113b33ffe40fd303eb3de9d52139f12c266f5d098670c24e95b0ed9ecfa",
+      "lines": 49,
+      "symbols": [
+        "EditorToolbar"
+      ],
+      "test": false
+    },
+    {
+      "path": "frontend/src/studio/editorTools.ts",
+      "sha256": "378debe96bb9a31385c3ee1a07aee2f0f594e7801300dd1fdbd88a7ef15bf52e",
+      "lines": 13,
+      "symbols": [
+        "SnapSettings",
+        "Tools"
+      ],
+      "test": false
+    },
+    {
+      "path": "frontend/src/studio/fullscreen.css",
+      "sha256": "4186cb85f345f32251d52634579c36c376117be66d48a78c30e6c53e40d0b7b1",
+      "lines": 36,
+      "symbols": [],
+      "test": false
+    },
+    {
+      "path": "frontend/src/studio/fullscreenSession.test.ts",
+      "sha256": "601eac8648b7225fa922e751f799b547bb180110e6a94f53638f6884b8f2b80b",
+      "lines": 15,
+      "symbols": [
+        "Browser"
+      ],
+      "test": true
+    },
+    {
+      "path": "frontend/src/studio/fullscreenSession.ts",
+      "sha256": "666f53976db9565e2c6b7f1973913cd9dd91443cc91d9e2beeff9dd50b21b4af",
+      "lines": 19,
+      "symbols": [
+        "FullscreenDocument",
+        "FullscreenTarget",
+        "FullscreenSession"
+      ],
+      "test": false
+    },
+    {
+      "path": "frontend/src/studio/gestureFrame.test.ts",
+      "sha256": "65a4278ea988055d703f3af66bb3350a955e479b751aae00e39868913aa6cdb5",
+      "lines": 4,
+      "symbols": [],
+      "test": true
+    },
+    {
+      "path": "frontend/src/studio/gestureFrame.ts",
+      "sha256": "8d5b385539c01458ece726ea46de9bb99fca8242e46c161165846779fd62ec0c",
+      "lines": 6,
+      "symbols": [
+        "gestureFrame"
+      ],
+      "test": false
+    },
+    {
+      "path": "frontend/src/studio/history.test.ts",
+      "sha256": "8fdd7e79fe5dd4faa58866a67a27a56f5ff05f57d2991690fde4dae9a15cc71e",
+      "lines": 13,
+      "symbols": [],
+      "test": true
+    },
+    {
+      "path": "frontend/src/studio/ImmersiveActions.tsx",
+      "sha256": "c27ecdc40f3ab32a4da57b496b670ce658efccec28d56a1ca1526caeb6e6b642",
+      "lines": 13,
+      "symbols": [
+        "FullscreenButton",
+        "ImmersiveActions"
+      ],
+      "test": false
+    },
+    {
+      "path": "frontend/src/studio/interaction.ts",
+      "sha256": "7077637a6f049ef7a13235b356f4d5d73e0cc129388d2b79fa5272893e357be4",
+      "lines": 4,
+      "symbols": [
+        "cancelInteraction",
+        "registerInteraction"
+      ],
+      "test": false
+    },
+    {
+      "path": "frontend/src/studio/labels.test.ts",
+      "sha256": "86106ad1a215c847f9ca566ec85376ee95c6be5a25f2866e7e52dbcdc3f193f4",
+      "lines": 36,
+      "symbols": [],
+      "test": true
+    },
+    {
+      "path": "frontend/src/studio/labels.ts",
+      "sha256": "a1e40354b9c43c3b9e5e94426f54feb23b8b18184966338cd8affe5af211dd47",
+      "lines": 21,
+      "symbols": [
+        "LabelCandidate",
+        "LabelPlacement",
+        "layoutLabels"
+      ],
+      "test": false
+    },
+    {
+      "path": "frontend/src/studio/measurement.test.ts",
+      "sha256": "4e5aebb2f60c9b1eb8ec442d2273cbefa47f1fe317551370c9ee588a93dd9413",
+      "lines": 7,
+      "symbols": [],
+      "test": true
+    },
+    {
+      "path": "frontend/src/studio/measurement.ts",
+      "sha256": "699f472544777fd001ea02fe1484721c6b9a4f81b8027c9a05a915276bf34573",
+      "lines": 7,
+      "symbols": [
+        "Measurement"
+      ],
+      "test": false
+    },
+    {
+      "path": "frontend/src/studio/MeasurementOverlay.tsx",
+      "sha256": "823872c69013ed73752184cbfb934554ef6c39378e4a45f4f87890c75c19782e",
+      "lines": 18,
+      "symbols": [
+        "MeasurementPanel",
+        "Measurement3D"
+      ],
+      "test": false
+    },
+    {
+      "path": "frontend/src/studio/ObjectLabels.tsx",
+      "sha256": "b09982f0bc5b157726080ed0eeac82a0aa6a792d730988472aca028ceb80d620",
+      "lines": 35,
+      "symbols": [
+        "ObjectLabelProjector",
+        "ObjectLabelOverlay"
+      ],
+      "test": false
+    },
+    {
+      "path": "frontend/src/studio/ObjectProperties.tsx",
+      "sha256": "56f281e35c1e7f501ebd3d2a7c808f9b0a5d9863c33c87a32da36a545a623a91",
+      "lines": 37,
+      "symbols": [
+        "ObjectProperties"
+      ],
+      "test": false
+    },
+    {
+      "path": "frontend/src/studio/OptimizationPanel.tsx",
+      "sha256": "8766cbf061d4cc58ffefaad6c9f7bd294bd9249268fb2b3e727867e31f7a345d",
+      "lines": 26,
+      "symbols": [
+        "OptimizationPanel"
+      ],
+      "test": false
+    },
+    {
+      "path": "frontend/src/studio/OrientationControls.tsx",
+      "sha256": "ed6b2181457a151b9ac7b71e37d1fda27a05df4fd1b1b4509843e3b71f58c84b",
+      "lines": 18,
+      "symbols": [
+        "OrientationControls"
+      ],
+      "test": false
+    },
+    {
+      "path": "frontend/src/studio/placement.ts",
+      "sha256": "19540e495ec2c4d6121a408b63f074d5379030153afd187d984f2b19c368402b",
+      "lines": 20,
+      "symbols": [
+        "placementIssues"
+      ],
+      "test": false
+    },
+    {
+      "path": "frontend/src/studio/placementModel.test.ts",
+      "sha256": "6126666b87ec4475b80f48b6528bab5875de3f06c0c45c5e6d6d0d7774d1331e",
+      "lines": 9,
+      "symbols": [],
+      "test": true
+    },
+    {
+      "path": "frontend/src/studio/placementModel.ts",
+      "sha256": "bf91413d535bfb7622f5d8f00f44a76696ca24b541a99d9e4f020c36d25f91d4",
+      "lines": 32,
+      "symbols": [
+        "fixedPlacementChecks",
+        "movingPlacementChecks",
+        "usePlacementModel"
+      ],
+      "test": false
+    },
+    {
+      "path": "frontend/src/studio/rotation.test.ts",
+      "sha256": "8ff5f099b4bac9f5d319b90f3163c3f509440fdb0a0933b7cd29d35b798420ba",
+      "lines": 16,
+      "symbols": [],
+      "test": true
+    },
+    {
+      "path": "frontend/src/studio/rotation.ts",
+      "sha256": "1ecaa3f2e3a724ace9b48ccea828c31ccdb4baebec8e25baff0ad439a3e96404",
+      "lines": 7,
+      "symbols": [],
+      "test": false
+    },
+    {
+      "path": "frontend/src/studio/RotationGizmo.tsx",
+      "sha256": "79f4fd7b60ed91fe44fd541e7884d5ab0ea353a306ab2fd2bd9905d1b5b381bf",
+      "lines": 21,
+      "symbols": [
+        "RotationGizmo"
+      ],
+      "test": false
+    },
+    {
+      "path": "frontend/src/studio/scene.test.ts",
+      "sha256": "45e2294179d4bbc0da0a04912798a8563b517dbbbb1d16e9c6e2cd9264175e06",
+      "lines": 46,
+      "symbols": [],
+      "test": true
+    },
+    {
+      "path": "frontend/src/studio/scene.ts",
+      "sha256": "a427e6ab86a6796673bc6115ba27bf851bf3926603aa5255df11c40149a554a7",
+      "lines": 34,
+      "symbols": [
+        "placementStatus",
+        "filterObjects",
+        "supportHierarchy",
+        "objectErrors",
+        "objectCenter"
+      ],
+      "test": false
+    },
+    {
+      "path": "frontend/src/studio/SceneExplorer.tsx",
+      "sha256": "96b988eefd969905f3c96d2fb0fa88def2177d77985362b01f1e467c7de98a68",
+      "lines": 32,
+      "symbols": [
+        "SceneExplorer",
+        "entry"
+      ],
+      "test": false
+    },
+    {
+      "path": "frontend/src/studio/snapping.test.ts",
+      "sha256": "18566aeb403b2ab1c829fd035b18e61957268cf68f81b12fbc9304280279e2a4",
+      "lines": 11,
+      "symbols": [],
+      "test": true
+    },
+    {
+      "path": "frontend/src/studio/snapping.ts",
+      "sha256": "b13b0d4b1a45cede46469e35289c3264967fcbb2395032bccd63c78c916c8442",
+      "lines": 32,
+      "symbols": [
+        "snapPosition"
+      ],
+      "test": false
+    },
+    {
+      "path": "frontend/src/studio/Studio.tsx",
+      "sha256": "6407dd261e730d13f94b37c87e3a105fbe745cddf26532894df8bc4f296d530f",
+      "lines": 124,
+      "symbols": [
+        "Studio",
+        "addFurniture",
+        "addShape",
+        "add",
+        "resetCamera",
+        "cancel"
+      ],
+      "test": false
+    },
+    {
+      "path": "frontend/src/studio/TopView.tsx",
+      "sha256": "c5017b6f2393670a4639d4176d6303775d843ba11255c11018047929b9a018ec",
+      "lines": 105,
+      "symbols": [
+        "TopView",
+        "TopObject"
+      ],
+      "test": false
+    },
+    {
+      "path": "frontend/src/studio/useDirectDrag.ts",
+      "sha256": "6f750d94b187242ed150464ddcba5f98dfee520e014ac5d9a03d7e72136935fe",
+      "lines": 60,
+      "symbols": [
+        "useDirectDrag"
+      ],
+      "test": false
+    },
+    {
+      "path": "frontend/src/studio/useOptimizationPreview.ts",
+      "sha256": "d3ce8d6106a265359bc9d66ea9b66ddd600c93bd5365a6cc6530082951e14dca",
+      "lines": 23,
+      "symbols": [
+        "Preview",
+        "useOptimizationPreview"
+      ],
+      "test": false
+    },
+    {
+      "path": "frontend/src/studio/useStudioImmersion.ts",
+      "sha256": "a2f749d59ccb0c833207ccf0f9ee616d8fbe79467c25955510a58bb78ce0b737",
+      "lines": 26,
+      "symbols": [
+        "useStudioImmersion"
+      ],
+      "test": false
+    },
+    {
+      "path": "frontend/src/studio/Viewport.tsx",
+      "sha256": "39f7dc768ee4b52cb95a3736d49a709e58d9b1b20dc104aa350c3343e43d3cc9",
+      "lines": 92,
+      "symbols": [
+        "CanvasBoundary",
+        "Cargo",
+        "Envelope",
+        "AlignmentGuides",
+        "CameraFocus",
+        "Viewport"
+      ],
+      "test": false
+    },
+    {
+      "path": "frontend/src/styles.css",
+      "sha256": "6d4b34a0d8c033ad34ff0e78a09cec0dd4af81824de126600488349d8263403d",
+      "lines": 30,
+      "symbols": [],
+      "test": false
+    },
+    {
+      "path": "frontend/src/types.ts",
+      "sha256": "e228ed0713bf24368ec196f5e1334740cea92552c2ec77483d8572e6ef2fbd59",
+      "lines": 18,
+      "symbols": [
+        "Size",
+        "Space",
+        "Item",
+        "Box",
+        "Project",
+        "Scenario",
+        "LibraryItem",
+        "OptimizationMetrics",
+        "OptimizationResult"
+      ],
+      "test": false
+    },
+    {
+      "path": "docs/adaptive-furniture.md",
+      "sha256": "d3cab128e6f7912751c811b58f52d3f71bf8f4bfa769cd2ea7c770e1a9db0715",
+      "lines": 72,
+      "symbols": [],
+      "test": false
+    },
+    {
+      "path": "docs/api.md",
+      "sha256": "f77851a56b1b44005562e2517f90264ddcc29b9e5afaba97e9c454dc0328e5c7",
+      "lines": 132,
+      "symbols": [],
+      "test": false
+    },
+    {
+      "path": "docs/architecture.md",
+      "sha256": "51c5fba0c8d46d46053a9c49842602212d46f18550a53785f675c0bd7393b11f",
+      "lines": 126,
+      "symbols": [
+        "migration",
+        "mutations"
+      ],
+      "test": false
+    },
+    {
+      "path": "docs/cahier-des-charges-sources.json",
+      "sha256": "21d9e31a021c3d8a7129deba978af39d85c56c7a45d22a43ec9cbcb660abfa84",
+      "lines": 2180,
+      "symbols": [],
+      "test": false
+    },
+    {
+      "path": "docs/cahier-des-charges-spacium.md",
+      "sha256": "633ed5e2bb2d7c45078f08816f969c7c506f94d0e0b154391dd16fa4a3091b0a",
+      "lines": 872,
+      "symbols": [],
+      "test": false
+    },
+    {
+      "path": "docs/custom-geometry-migration.md",
+      "sha256": "7146112c9257e57052123d8035a2f9d65b6ce34f32d26b6cc2c929aa4d68e763",
+      "lines": 16,
+      "symbols": [],
+      "test": false
+    },
+    {
+      "path": "docs/editor.md",
+      "sha256": "b0323e90706ba126d178fd5206f5ac5546753c9783713207f1b1c9420dde94e1",
+      "lines": 107,
+      "symbols": [
+        "serves"
+      ],
+      "test": false
+    },
+    {
+      "path": "docs/fullscreen-studio.md",
+      "sha256": "bfb02c697140a2cfe80336582b64478170c28b8efe21aa57dd7f46eb528132ae",
+      "lines": 22,
+      "symbols": [],
+      "test": false
+    },
+    {
+      "path": "docs/furniture-rotation.md",
+      "sha256": "23f896ed58a6bc44a7aa05a0b67734f4c0937e225163986bdf38f751714981d8",
+      "lines": 29,
+      "symbols": [
+        "reads"
+      ],
+      "test": false
+    },
+    {
+      "path": "docs/furniture.md",
+      "sha256": "ab8e027fe8341aaa8159b9a6eb98b0aaa3552aace901894a13f9e7df374d768f",
+      "lines": 51,
+      "symbols": [],
+      "test": false
+    },
+    {
+      "path": "docs/geometry.md",
+      "sha256": "c604ba0a86f6bbe89dc57a530c6782fbd3972414cb84d82e58d3c464e87aaa33",
+      "lines": 63,
+      "symbols": [],
+      "test": false
+    },
+    {
+      "path": "docs/gltf-import.md",
+      "sha256": "1293e1f9b6bea97850a2334349cb8a7093dd75cc95e91e684b792df39be6b704",
+      "lines": 41,
+      "symbols": [],
+      "test": false
+    },
+    {
+      "path": "docs/multitenancy-migration.md",
+      "sha256": "2f7df0e4e048a4e9ad89a360a0d5b54541a9b66eda6da8367b5536a3e8f792ab",
+      "lines": 23,
+      "symbols": [],
+      "test": false
+    },
+    {
+      "path": "docs/optimization.md",
+      "sha256": "1a72374db795c235997882a4cc1f1e4e0b05d9fb26d0d43418b81186dcde5d0f",
+      "lines": 117,
+      "symbols": [
+        "rewrite",
+        "orientation"
+      ],
+      "test": false
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "1f52e34cc512095a1a45270594c505f90ad6d152c1a41565c86c933b39a3d306",
+      "lines": 16,
+      "symbols": [],
+      "test": false
+    },
+    {
+      "path": "docs/security.md",
+      "sha256": "53e6b8c52f9e59482d72524d20c85b02dca5cb7f42f6b0ac4f8023e75f61aec7",
+      "lines": 136,
+      "symbols": [
+        "privileges",
+        "returns",
+        "references"
+      ],
+      "test": false
+    },
+    {
+      "path": "docs/spaces.md",
+      "sha256": "a5ab17e122ce1902b4ac45d583b9ed6f366b659285ae57204794589e6e192eed",
+      "lines": 35,
+      "symbols": [],
+      "test": false
+    },
+    {
+      "path": "docs/verification-adaptive-furniture.md",
+      "sha256": "47c26ae1903e2f47da9d605307c1d447d1d3b32458af265c11a3574739a34a31",
+      "lines": 102,
+      "symbols": [],
+      "test": false
+    },
+    {
+      "path": "docs/verification-fullscreen-correction.md",
+      "sha256": "308f886e3244bb0be18c079b3eec912cc5bc3416afcdd97411d49d49b7340740",
+      "lines": 80,
+      "symbols": [],
+      "test": false
+    },
+    {
+      "path": "docs/verification-milestone-1.md",
+      "sha256": "8a03e7796f33eaa683c307c49265e7f1b73a7988a23b743bf2ca3621c0bbe5c0",
+      "lines": 115,
+      "symbols": [],
+      "test": false
+    },
+    {
+      "path": "docs/verification-milestone-2.md",
+      "sha256": "5486913bbe531cd64158cff8fe5bcd9d77888c1b2586bb31b1642062ee414c60",
+      "lines": 131,
+      "symbols": [],
+      "test": false
+    },
+    {
+      "path": "docs/verification-milestone-4b2.md",
+      "sha256": "672973baedf913049142cbeb837baff46971ed54240b22f1700a8394a352c145",
+      "lines": 124,
+      "symbols": [
+        "supersedes"
+      ],
+      "test": false
+    },
+    {
+      "path": "docs/verification-milestone-4c.md",
+      "sha256": "21c87a750c31ce30dc4e68015e6f4e88d7ebce909773cb9a3cdfe8007909056e",
+      "lines": 122,
+      "symbols": [],
+      "test": false
+    },
+    {
+      "path": "docs/verification-milestone-5.md",
+      "sha256": "6b3e264580b67ef261169dc0075333447af7f545483eddae837d8a63221f01bc",
+      "lines": 162,
+      "symbols": [
+        "the",
+        "comparisons",
+        "remains"
+      ],
+      "test": false
+    },
+    {
+      "path": "docs/verification-milestone-51.md",
+      "sha256": "4316a37601fcd53ae8bfb7e90d685812df73cb2b06c0709ef241f8ca1acceeae",
+      "lines": 112,
+      "symbols": [
+        "values"
+      ],
+      "test": false
+    },
+    {
+      "path": "docs/verification-milestone-53.md",
+      "sha256": "e4b15f2398c7f80f99219e82f4a4f925b049b2b63a31d3186493a769c95e73d4",
+      "lines": 77,
+      "symbols": [],
+      "test": false
+    },
+    {
+      "path": "docs/verification-milestone-54.md",
+      "sha256": "ceb0df493b4b9faa680b971fdbd77e4f6c2fe887177300223ac313470d200234",
+      "lines": 82,
+      "symbols": [],
+      "test": false
+    },
+    {
+      "path": "docs/verification.md",
+      "sha256": "05d74f7ff9467be1d49462e24e590cf6a15faed0f6384512e0b94b7cb42c01dd",
+      "lines": 250,
+      "symbols": [
+        "Latest",
+        "for",
+        "changed"
+      ],
+      "test": false
+    },
+    {
+      "path": "scripts/backup-furniture.ps1",
+      "sha256": "aa34cf463b613dd9694fbfdd3c34d58abb9bd69cc33df87ebdc81da2fd6da7e3",
+      "lines": 27,
+      "symbols": [],
+      "test": false
+    },
+    {
+      "path": "scripts/benchmark-adaptive-assets.mjs",
+      "sha256": "b002183d54192b93fbf2b0dcbcdcf0f77a066135b6a36731ba011a3686e022dc",
+      "lines": 12,
+      "symbols": [
+        "api",
+        "frame"
+      ],
+      "test": false
+    },
+    {
+      "path": "scripts/benchmark-editor-4c.mjs",
+      "sha256": "8b24d728e880c69a5a332b7a3bd3ee793a9115d54498d880d5e9d92b0adec645",
+      "lines": 30,
+      "symbols": [
+        "api",
+        "tick"
+      ],
+      "test": false
+    },
+    {
+      "path": "scripts/benchmark-furniture.mjs",
+      "sha256": "3da892d5e8d82eaf56a7eafc1bbeb599ef3846e181349460c7601f6358237b20",
+      "lines": 12,
+      "symbols": [
+        "api",
+        "frame"
+      ],
+      "test": false
+    },
+    {
+      "path": "scripts/benchmark-render-modes.mjs",
+      "sha256": "b7b1070a68b715dcad98622d23fb2a3335bdb0f96847c6c43a36b11f94b741b4",
+      "lines": 4,
+      "symbols": [
+        "api",
+        "observe",
+        "tick"
+      ],
+      "test": false
+    },
+    {
+      "path": "scripts/benchmark-shapes.mjs",
+      "sha256": "ce18d91b9175f65237a80d1336a89c2114858e86199fc0a3a7ef647f9cd4a1fc",
+      "lines": 21,
+      "symbols": [
+        "sample"
+      ],
+      "test": false
+    },
+    {
+      "path": "scripts/benchmark-spaces.mjs",
+      "sha256": "9c9af4cdeac2781349593259a84ce78bd1a29878adc3b067afb7c8ede8641ecc",
+      "lines": 33,
+      "symbols": [
+        "api",
+        "tick"
+      ],
+      "test": false
+    },
+    {
+      "path": "scripts/browser-auth.mjs",
+      "sha256": "0afe181d477b0c229215ea425ec3450b6d96b368ed884bbe8e15f0751d33c3d3",
+      "lines": 17,
+      "symbols": [
+        "authenticatedOptions"
+      ],
+      "test": false
+    },
+    {
+      "path": "scripts/capture-optimization-examples.mjs",
+      "sha256": "3d9c473357112659eb6508407b854974574893875f07c717a6e0e727838823e2",
+      "lines": 15,
+      "symbols": [],
+      "test": false
+    },
+    {
+      "path": "scripts/create-furniture-demo.mjs",
+      "sha256": "29e5955909b0c09ad0a502041c4202a18352b818a3de1ed0dc4f3ffc8311b6d1",
+      "lines": 11,
+      "symbols": [
+        "api"
+      ],
+      "test": false
+    },
+    {
+      "path": "scripts/db/grant-demo-owner.sql",
+      "sha256": "e3fa16c5a19439dd101ff4d97a7e6c840a878aa4a82d812f06d17e65ab9d27f5",
+      "lines": 23,
+      "symbols": [],
+      "test": false
+    },
+    {
+      "path": "scripts/db/grant-demo-test-access.sql",
+      "sha256": "04b2ba7cf1090cd49c5b72e6f17627ae77aad8dd6fa10b55f10d5ae5e861d7d3",
+      "lines": 6,
+      "symbols": [],
+      "test": false
+    },
+    {
+      "path": "scripts/db/provision-roles.sql",
+      "sha256": "81ca495bd031f4e454cc2d6714d131d5d703f0bf6e33f50a22fc54ae09ca8296",
+      "lines": 23,
+      "symbols": [],
+      "test": false
+    },
+    {
+      "path": "scripts/db/revoke-demo-test-access.sql",
+      "sha256": "d7531020752482ace695dc017e00ffe700fcb0f506b42f996390c4e24515b5d5",
+      "lines": 4,
+      "symbols": [],
+      "test": false
+    },
+    {
+      "path": "scripts/prepare-browser-account.mjs",
+      "sha256": "165f43fa2dfd385bc7ac8b34108c6b17de3ec8aefd40c3aebe9ebaeb5e5b2943",
+      "lines": 19,
+      "symbols": [],
+      "test": false
+    },
+    {
+      "path": "scripts/render-furniture-thumbnails.mjs",
+      "sha256": "afef641561c15b3bff9c41edf5a28399003d1c3eeb3a548091fdb7cea732b456",
+      "lines": 6,
+      "symbols": [
+        "api"
+      ],
+      "test": false
+    },
+    {
+      "path": "scripts/start-rotation-local.ps1",
+      "sha256": "555a436119307fcfa6b4484567ccd8315eeeba4cbdd16665d3ce9cc5cfca7eda",
+      "lines": 26,
+      "symbols": [],
+      "test": false
+    },
+    {
+      "path": "scripts/validate-adaptive-assets.mjs",
+      "sha256": "d75420a2d1b422d3936ab31b6c53ddedcbe3f41200afd2964acb6077aa9ab783",
+      "lines": 19,
+      "symbols": [
+        "api",
+        "check",
+        "open",
+        "ready",
+        "save",
+        "acceptLayout",
+        "repack",
+        "instance"
+      ],
+      "test": false
+    },
+    {
+      "path": "scripts/validate-browser.mjs",
+      "sha256": "b9b84f64556eedc2863f29be6629f7fbc06fc5b56944709c8064c27c8141186c",
+      "lines": 265,
+      "symbols": [
+        "json",
+        "check",
+        "save",
+        "add",
+        "projectScreen"
+      ],
+      "test": false
+    },
+    {
+      "path": "scripts/validate-dragging.mjs",
+      "sha256": "af6274b1112c5238142095d6b3d9a4693eb04b654df7ebc85cf3999eb2a3317c",
+      "lines": 39,
+      "symbols": [
+        "api",
+        "projection",
+        "dragX",
+        "viewerApi"
+      ],
+      "test": false
+    },
+    {
+      "path": "scripts/validate-editor-4c.mjs",
+      "sha256": "2991754b5ddc47f17652af4b5c0f05bfa62053af312bcb9ea322a051e063a41e",
+      "lines": 114,
+      "symbols": [
+        "api",
+        "check",
+        "object",
+        "screen",
+        "dragWorld",
+        "save",
+        "drop",
+        "world",
+        "optimize"
+      ],
+      "test": false
+    },
+    {
+      "path": "scripts/validate-fullscreen-workspace.mjs",
+      "sha256": "f36caa557f938f180cd5b2d00568513ebe005495cec8034b62363f7af61bc6bc",
+      "lines": 94,
+      "symbols": [
+        "check",
+        "api",
+        "editor",
+        "sceneInfo",
+        "layout",
+        "drag"
+      ],
+      "test": false
+    },
+    {
+      "path": "scripts/validate-fullscreen.mjs",
+      "sha256": "6ddaa037693ac6259dbd939d02da38754075a637a9d616d3873cc5e2aa0704a2",
+      "lines": 2,
+      "symbols": [],
+      "test": false
+    },
+    {
+      "path": "scripts/validate-furniture.mjs",
+      "sha256": "95ecdf9de81865634c9505d04933a13a6ececf9a97dbbb59ac2921c6977d175c",
+      "lines": 43,
+      "symbols": [
+        "api",
+        "multipart",
+        "check",
+        "save",
+        "world2d",
+        "position",
+        "waitModels",
+        "packGlb",
+        "actualMeshPoint",
+        "optimize"
+      ],
+      "test": false
+    },
+    {
+      "path": "scripts/validate-gltf-import.mjs",
+      "sha256": "e63048ded3d62d9e4f27b14d2b2ca7311997ce820eb305bb69c9beb1ad060f3b",
+      "lines": 27,
+      "symbols": [
+        "api",
+        "check",
+        "screenshot",
+        "openImport",
+        "ready",
+        "saveAsset",
+        "addToRoom",
+        "parseGlb",
+        "optimize"
+      ],
+      "test": false
+    },
+    {
+      "path": "scripts/validate-identity.mjs",
+      "sha256": "63721127cd546391d4b9a7269fee3e7939d3b2b5fa66acc1248fc9ffad2052f8",
+      "lines": 78,
+      "symbols": [
+        "api",
+        "check",
+        "measure",
+        "frame"
+      ],
+      "test": false
+    },
+    {
+      "path": "scripts/validate-mixed-optimization.mjs",
+      "sha256": "0383512aece4e99359f8936fd7a647cc18629cfa6bcfe17e16f0435193bb8585",
+      "lines": 71,
+      "symbols": [
+        "api",
+        "check",
+        "object",
+        "optimize",
+        "get"
+      ],
+      "test": false
+    },
+    {
+      "path": "scripts/validate-optimization.mjs",
+      "sha256": "4e8fb46f7b28f3941af04f8a6f4909aac50e4ce2dca0f1c8abd0d4f80cc12e08",
+      "lines": 84,
+      "symbols": [
+        "check",
+        "get",
+        "add",
+        "optimize"
+      ],
+      "test": false
+    },
+    {
+      "path": "scripts/validate-reopen.mjs",
+      "sha256": "f00f2043917d6f14ec22839fa8cf1bfb01a5f6fc6a29492d3b586b06800171d0",
+      "lines": 46,
+      "symbols": [],
+      "test": false
+    },
+    {
+      "path": "scripts/validate-rotation-density.mjs",
+      "sha256": "cee3d6455bb3f7c3e3d563f1651feaec5d1eb05576d47e87049964ad6996a0d8",
+      "lines": 18,
+      "symbols": [
+        "api"
+      ],
+      "test": false
+    },
+    {
+      "path": "scripts/validate-rotation.mjs",
+      "sha256": "18fa13da85d6cc96607e5291d49aa76fd4b6368ba5818616e02fc683ec7b51f2",
+      "lines": 63,
+      "symbols": [
+        "api",
+        "multipart",
+        "check",
+        "save",
+        "world2d",
+        "position",
+        "waitModels",
+        "packGlb",
+        "actualMeshPoint",
+        "dragMouse",
+        "instance"
+      ],
+      "test": false
+    },
+    {
+      "path": "scripts/validate-saas.mjs",
+      "sha256": "b962ce141739c0e52cbddb75ddf1b3b082011ee6c9d3c19651d96046d5dae75f",
+      "lines": 92,
+      "symbols": [
+        "check",
+        "api",
+        "register",
+        "memberRole"
+      ],
+      "test": false
+    },
+    {
+      "path": "scripts/validate-scene.mjs",
+      "sha256": "bde772a5486165cce434b91bc31e5963bc4ac00d82d0b16c0c66dd9d7d373c91",
+      "lines": 63,
+      "symbols": [
+        "check",
+        "api"
+      ],
+      "test": false
+    },
+    {
+      "path": "scripts/validate-shape-selection.mjs",
+      "sha256": "7a723d12c253e2e0c6f0c5c34041b9c6f98c36cb4bc73de02897a09f068506cb",
+      "lines": 11,
+      "symbols": [],
+      "test": false
+    },
+    {
+      "path": "scripts/validate-shapes.mjs",
+      "sha256": "367b8b2f440d9349cc9c09aef3f2dac6749bdc5de8411e9bcfb19f73f68eaab2",
+      "lines": 88,
+      "symbols": [
+        "api",
+        "check",
+        "saveTemplate",
+        "point",
+        "clickPoint",
+        "addTemplate",
+        "saveProject"
+      ],
+      "test": false
+    },
+    {
+      "path": "scripts/validate-sketch-padding.mjs",
+      "sha256": "c52ecd11772090d1d1f1a8e743502cbf1c44d8553641edb8dceb128ae1ea7169",
+      "lines": 28,
+      "symbols": [
+        "api",
+        "check",
+        "coordinates",
+        "point",
+        "inside",
+        "drag"
+      ],
+      "test": false
+    },
+    {
+      "path": "scripts/validate-spaces.mjs",
+      "sha256": "41277713789347404da667d3cc727b05e081c322290ed0080e9191c0fe74988f",
+      "lines": 36,
+      "symbols": [
+        "api",
+        "check",
+        "xy",
+        "draw",
+        "save",
+        "drop",
+        "optimize"
+      ],
+      "test": false
+    },
+    {
+      "path": "scripts/verify-original-data.ps1",
+      "sha256": "44278191f719413516e7c2a8cb4ec3b8838e56c8beb9aee75ad8680f39f00be2",
+      "lines": 19,
+      "symbols": [],
+      "test": false
+    },
+    {
+      "path": "samples/optimization/container-input.json",
+      "sha256": "c7f7184cae375f01547bf2b47cf34d6ec19e424515f1ecc26bc207ac2a339c9a",
+      "lines": 145,
+      "symbols": [],
+      "test": false
+    },
+    {
+      "path": "samples/optimization/container-result.json",
+      "sha256": "dbb0c774760a9f9cbfb60ade05d9e4bb509bd26aae909a67d9ed1a1e7c6e8b45",
+      "lines": 171,
+      "symbols": [],
+      "test": false
+    },
+    {
+      "path": "samples/optimization/measurements.json",
+      "sha256": "6dab808ba64d04a9c8c71d3658ce325c6e909bbefc99027edb9bbdc6b014baca",
+      "lines": 47,
+      "symbols": [],
+      "test": false
+    },
+    {
+      "path": "samples/optimization/mixed-input.json",
+      "sha256": "9f203bf04e5372ac99c1322c7dadf22ecf2b546b031646c83e96a5c13d33ae93",
+      "lines": 310,
+      "symbols": [],
+      "test": false
+    },
+    {
+      "path": "samples/optimization/mixed-result.json",
+      "sha256": "914ada78c387615393e9e0d1aebe9797549f9453e46de26eeba7b3507fe0225d",
+      "lines": 340,
+      "symbols": [],
+      "test": false
+    },
+    {
+      "path": "samples/optimization/pallet-input.json",
+      "sha256": "3b6a15cbaa32a544f7b7d218175a8c5ad040e4d67cd09722987d4b5251251ac1",
+      "lines": 145,
+      "symbols": [],
+      "test": false
+    },
+    {
+      "path": "samples/optimization/pallet-result.json",
+      "sha256": "549e0c0c054e397ba708236bcc5ed2b71cac2508a7e12e83272840b5be478f58",
+      "lines": 176,
+      "symbols": [],
+      "test": false
+    },
+    {
+      "path": "samples/optimization/truck-input.json",
+      "sha256": "83758af99c0a738a3627faaccbbfd4c095d15aea421a28d71c996e504bf4e2b7",
+      "lines": 145,
+      "symbols": [],
+      "test": false
+    },
+    {
+      "path": "samples/optimization/truck-result.json",
+      "sha256": "3a7ac95165238afc8e3fcda1fbda70a82c973a4a2235fc6656b017954198a830",
+      "lines": 171,
+      "symbols": [],
+      "test": false
+    },
+    {
+      "path": "samples/truck-project.json",
+      "sha256": "762a3bec4f11961699a23a3cc9183001140773c09b731c1f4a750649aeb5ea17",
+      "lines": 339,
+      "symbols": [],
+      "test": false
+    },
+    {
+      "path": "README.md",
+      "sha256": "78719cba6b9918cfa8a6b7689e52d3b2c5eaf0892fd4222890ecf4778d7f8080",
+      "lines": 222
+    },
+    {
+      "path": "backend/pom.xml",
+      "sha256": "ff7da9fe4649371ae4a0f0ea075aff60079607e2a5616e8b04d98ef8303bacac",
+      "lines": 20
+    },
+    {
+      "path": "frontend/package.json",
+      "sha256": "5549947d3561be20a8392fc94e0ae18a2707ecc738f226f5264ea566ad2828f4",
+      "lines": 39
+    },
+    {
+      "path": "frontend/package-lock.json",
+      "sha256": "321670e319d756be46e76101cd6bc1e75c83b2699320baa90a6c333b8d7cb93a",
+      "lines": 4908
+    },
+    {
+      "path": "docker-compose.yml",
+      "sha256": "5c4fc4227994e9bac2eb9594e7017bd603e149c7fa1215bd8c6c870ba6a47d99",
+      "lines": 20
+    },
+    {
+      "path": "compose.validation.yml",
+      "sha256": "689d095dce9fbaf9555bd8e77c205993a11f577afff7eb645d1f019fce5c3e75",
+      "lines": 58
+    },
+    {
+      "path": "frontend/vite.config.ts",
+      "sha256": "958d0f136fb7af4c1a86a163a16720793ea2622e7bb96798f3c9351298acd8b5",
+      "lines": 4
+    }
+  ]
+}

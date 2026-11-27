@@ -1,0 +1,12 @@
+stateDiagram-v2
+  [*] --> Repos
+  Repos --> Apercu: début geste autorisé
+  Apercu --> Apercu: mouvement et validation
+  Apercu --> Repos: Escape / blur / annulation
+  Apercu --> Repos: relâchement invalide et retour
+  Apercu --> Action: relâchement valide
+  Action --> Brouillon: une entrée historique
+  Brouillon --> Repos: continuer
+  Brouillon --> Serveur: Save explicite
+  Serveur --> Repos: état accepté et historique vidé
+  Serveur --> Brouillon: refus et correction nécessaire

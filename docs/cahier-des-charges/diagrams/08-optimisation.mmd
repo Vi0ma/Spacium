@@ -1,0 +1,21 @@
+sequenceDiagram
+  actor E as Éditeur
+  participant UI as Preview React
+  participant API as OptimizationController
+  participant P as ExtremePointPacker
+  participant V as SolutionValidator
+  participant Projet as ProjectController
+  E->>UI: Optimize Space
+  UI->>API: POST /api/optimizations/preview
+  API->>API: Rôle, scénario, définitions et actifs
+  API->>P: expand puis pack(space, inventory)
+  P->>P: Verrous, tri, candidats et placement
+  P->>V: validate(input, placements, unplaced)
+  V-->>P: Conservation et validité
+  P-->>UI: Résultat, métriques et limites
+  alt Annuler
+    UI->>UI: Restituer le brouillon antérieur
+  else Accepter et sauvegarder
+    UI->>Projet: PUT /api/projects/{id}, version et inventaire
+    Note over UI,Projet: Validation et sauvegarde versionnée habituelles
+  end

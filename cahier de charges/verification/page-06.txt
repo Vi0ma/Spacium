@@ -1,0 +1,64 @@
+SPACIUM  /  PFA · DDSI 
+EMSI · Cahier des charges préliminaire     |     6 
+6. Besoins fonctionnels 
+Les besoins suivants définissent le parcours principal attendu à la livraison. Les possibilités de placement et 
+d’optimisation dépendent des règles du scénario et du type d’objet. 
+Référence 
+Fonctionnalité 
+Description 
+BF01 
+Comptes et accès 
+Créer un compte, se connecter et accéder aux données de son 
+organisation selon ses droits. 
+BF02 
+Gestion des projets 
+Créer, consulter, modifier, dupliquer et supprimer un projet dans son 
+espace de travail. 
+BF03 
+Création d’espaces 3D 
+Choisir un camion, une palette, un conteneur ou un espace 
+personnalisé. 
+BF04 
+Configuration de l’espace 
+Définir les dimensions et, selon le scénario, la charge utile, le contour, 
+les obstacles et les zones interdites. 
+BF05 
+Objets et mobilier 
+Ajouter des objets issus des bibliothèques, créer des formes et adapter 
+leurs dimensions et propriétés. 
+BF06 
+Import de modèles 3D 
+Importer des modèles statiques GLB ou glTF compatibles, les 
+prévisualiser et calibrer leur représentation de collision. 
+BF07 
+Manipulation des objets 
+Déplacer et orienter les objets à la souris ou par saisie ; verrouiller les 
+placements à conserver. 
+BF08 
+Visualisation interactive 
+Explorer la scène en 3D, en vue de dessus ou en vue partagée ; 
+sélectionner et inspecter les objets. 
+BF09 
+Validation spatiale 
+Signaler les collisions, sorties de l’espace et violations des règles de 
+charge, d’orientation ou de support applicables. 
+BF10 
+Optimisation spatiale 
+Calculer une proposition de disposition en respectant les contraintes 
+prises en charge et les objets verrouillés. 
+BF11 
+Analyse et décision 
+Visualiser la proposition, les indicateurs et les objets non placés, puis 
+accepter ou annuler la prévisualisation. 
+BF12 
+Sauvegarde et réouverture 
+Enregistrer une configuration validée et la retrouver avec ses objets, 
+leurs propriétés et leurs positions. 
+ 
+Parcours de référence 
+Créer un projet → définir l’espace → ajouter les objets → ajuster ou optimiser → examiner les résultats → 
+accepter et sauvegarder → rouvrir le projet. 
+La proposition calculée reste une aide à la décision. L’utilisateur garde la maîtrise de son acceptation ; les 
+objets non placés restent identifiés dans le projet. 
+ 
+ 

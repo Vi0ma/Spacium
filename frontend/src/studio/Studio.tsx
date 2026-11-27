@@ -9,11 +9,11 @@ import {SceneBudget} from '../furniture/SceneBudget';
 import {ModelStatus} from '../furniture/FurnitureVisual';
 import {useSpaceUI} from '../spaces/ui';
 import {StudioSpace} from '../spaces/StudioSpace';
-import { scopedKey, useSession, useCanEdit } from '../session';
+import { canEditOrganization, scopedKey, useSession, useCanEdit } from '../session';
 import { useEffect, useState, useRef } from 'react';
 import { Link, useBlocker, useParams, useSearchParams } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Save, Plus, CheckCircle2, Sparkles } from 'lucide-react';
+import { Save, Plus, CheckCircle2, Sparkles, FileSpreadsheet, Download } from 'lucide-react';
 import { api,useLibrary } from '../api';
 import { Empty,ErrorState,Loading } from '../components';
 import { useEditor } from '../store';
@@ -32,9 +32,13 @@ import {EditorToolbar} from './EditorToolbar';
 import {useTools} from './editorTools';
 import {StudioShapes} from '../shapes/StudioShapes';
 import {isBox,shapeBounds,type ShapeTemplate} from '../shapes/geometry';
+import {BulkImportDialog, downloadCsvTemplate} from './BulkImportDialog';
+import {buildImport, type previewImport} from './bulkImport';
 
 export function Studio(){
-  const {id}=useParams(),[params,setParams]=useSearchParams(),incoming=useRef(''),client=useQueryClient();useSession(s=>s.session?.activeOrganizationId);const canEdit=useCanEdit();
+  const {id}=useParams(),[params,setParams]=useSearchParams(),incoming=useRef(''),client=useQueryClient();
+  const organization=useSession(s=>s.session?.activeOrganizationId),canEdit=useCanEdit();
+  const [importTarget,setImportTarget]=useState<{projectId:string;organizationId:string}|null>(null);
   const query=useQuery({queryKey:scopedKey('project',id),queryFn:()=>api.project(id!),enabled:!!id&&!!useSession.getState().session?.activeOrganizationId,refetchOnWindowFocus:false});
   const immersion=useStudioImmersion();
   const library=useLibrary(),{project:draft,selected,dirty,load,patch,select,drag,notice}=useEditor();
@@ -70,8 +74,21 @@ export function Studio(){
 
   const project=model.project!;
   const readOnly=!canEdit||optimization.pending||!!optimization.preview||mutation.isPending;
+  const importOpen=!readOnly&&importTarget?.projectId===id&&importTarget?.organizationId===organization;
   const errors=model.errors,selectedBox=project.objects.find(b=>b.id===selected),visible=model.visible;
   const mixed=project.objects.some(b=>!isBox(b));
+  function confirmImport(preview: ReturnType<typeof previewImport>, filename: string, sheet: string) {
+    const editor = useEditor.getState();
+    const session = useSession.getState().session;
+    if (!importOpen || !canEditOrganization(session) || editor.drag || !editor.project ||
+        editor.project.id !== id || session?.activeOrganizationId !== organization || editor.scope !== organization) return false;
+    const boxes = buildImport(preview, editor.project.objects.length, filename, sheet);
+    if (!boxes.length) return false;
+    editor.patch({objects: [...editor.project.objects, ...boxes]});
+    select(boxes[0].id);
+    setSaved(false);
+    return true;
+  }
   function addFurniture(box:Box){const current=useEditor.getState().project;if(current&&current.objects.filter(b=>b.furniture).length>=100){useEditor.setState({notice:'A project supports at most 100 furniture instances.'});return;}if(!canEdit||!current||current.objects.length>=500||optimization.pending||optimization.preview||mutation.isPending)return;const placed=placeFurniture(current.space,box,current.objects);patch({objects:[...current.objects,placed]});select(placed.id);setTab('objects');setSaved(false);if(placed.unplaced)useEditor.setState({notice:'Furniture added unplaced; no valid position was found by the bounded Add helper. Drag from the catalog for precise placement or use Optimize Space.'});}
   function addShape(template:ShapeTemplate){
     const current=useEditor.getState().project;if(readOnly||!current||current.objects.length>=500)return;
@@ -90,7 +107,8 @@ export function Studio(){
   const clean=immersion.active&&immersion.clean;
   function resetCamera(){useEditor.setState({focusRequest:null});setReset(n=>n+1);}
   function cancel(){optimization.clear();select(null);resetCamera();}
-  return <div ref={immersion.ref} tabIndex={-1} aria-label="Studio workspace" className={'studio'+(immersion.active?' studio-fullscreen':'')} data-fullscreen-mode={immersion.mode}><EditorShortcuts disabled={readOnly}/>
+  return <div ref={immersion.ref} tabIndex={-1} aria-label="Studio workspace" className={'studio'+(immersion.active?' studio-fullscreen':'')} data-fullscreen-mode={immersion.mode}><EditorShortcuts disabled={readOnly||importOpen}/>
+    {importOpen&&<BulkImportDialog existing={draft.objects.length} onClose={()=>setImportTarget(null)} onConfirm={confirmImport}/>}
     <div className="studio-header"><div><div className="eyebrow">3D STUDIO / {project.scenario}</div>
       <input aria-label="Project name" className="project-title-input" value={project.name} disabled={readOnly||!!drag} maxLength={120} onChange={e=>patch({name:e.target.value})}/>
       <small>{drag||catalog.ghost?'Placement preview - not saved':optimization.preview?'Optimization preview — not saved':dirty?'Unsaved changes':saved?'Saved to database':'All changes saved'} · {visible.length} placed / {project.objects.length} inventory objects</small>
@@ -112,7 +130,10 @@ export function Studio(){
     <MeasurementPanel/>
     <div className="studio-workspace">
       <aside className="studio-left"><div className="tabs"><button className={tab==='objects'?'active':''} onClick={()=>setTab('objects')}>Objects ({project.objects.length})</button><button className={tab==='library'?'active':''} onClick={()=>setTab('library')}>Library</button><button className={tab==='furniture'?'active':''} onClick={()=>setTab('furniture')}>Furniture</button><button className={tab==='shapes'?'active':''} onClick={()=>setTab('shapes')}>Shapes</button></div>
-        {tab==='objects'?<><SceneExplorer boxes={project.objects}/><button className="add-object" disabled={readOnly} onClick={()=>setTab('library')}><Plus size={16}/> Add from library</button></>:
+        {tab==='objects'?<><div className="bulk-import-actions">
+          <button className="primary" disabled={readOnly||!!drag||!organization} onClick={()=>{if(organization)setImportTarget({projectId:id,organizationId:organization});}}><FileSpreadsheet size={15}/> Import Excel / CSV</button>
+          <button onClick={downloadCsvTemplate}><Download size={15}/> Download CSV Template</button>
+        </div><SceneExplorer boxes={project.objects}/><button className="add-object" disabled={readOnly} onClick={()=>setTab('library')}><Plus size={16}/> Add from library</button></>:
           tab==='furniture'?<FurnitureCatalog onAdd={addFurniture} readOnly={readOnly||project.objects.length>=500}/>:tab==='shapes'?<StudioShapes readOnly={readOnly||project.objects.length>=500} add={addShape}/>:<div className="studio-library">{library.isPending?<Loading/>:library.isError?<ErrorState error={library.error} retry={()=>library.refetch()}/>:library.data.map(({id,item})=><div className="library-mini" key={id} data-library-id={id} draggable={!readOnly&&project.objects.length<500} title="Drag one object into the viewport" onDragStart={e=>{if(readOnly||project.objects.length>=500){e.preventDefault();return;}useCatalogDrag.getState().start(itemTemplate(item));e.dataTransfer.setData('application/x-spacium-template','local');e.dataTransfer.effectAllowed='copy';}} onDragEnd={()=>useCatalogDrag.getState().clear()}><strong>{item.name}</strong><small>{item.size.width} × {item.size.height} × {item.size.depth} mm</small><button disabled={readOnly||project.objects.length+item.quantity>500} onClick={()=>add(item)}><Plus size={14}/> Add {item.quantity}</button></div>)}<p className="muted">New objects start at the origin. Move overlapping objects or use Optimize Space.</p><Link to="/library">Create a new object type ↗</Link></div>}
       </aside>
       <section className="viewport-panel"><div className="viewport-toolbar" aria-label="Studio toolbar"><EditorToolbar readOnly={readOnly} selected={selectedBox} labels={labels} setLabels={setLabels} grid={grid} setGrid={setGrid} axes={axes} setAxes={setAxes} reset={resetCamera}/><FullscreenButton active={immersion.active} disabled={!!drag||immersion.mode==='pending'} enter={immersion.enter} exit={immersion.exit}/><ImmersiveActions active={immersion.active} fallback={immersion.mode==='fallback'} clean={immersion.clean} setClean={immersion.setClean} save={saveProject} saveDisabled={saveDisabled}/></div><div className="viewport"><div className={'editor-views '+view}><div className="view-pane perspective-pane" hidden={view==='top'}><Viewport space={project.space} boxes={visible} invalidIds={model.invalidIds} grid={grid&&!clean} axes={axes&&!clean} move={!readOnly} labels={labels&&!clean} reset={reset} clean={clean} renderActive={view!=='top'}/></div><div className="view-pane top-pane" hidden={view==='perspective'}><TopView space={project.space} boxes={visible} invalidIds={model.invalidIds} readOnly={readOnly} labels={labels&&!clean} grid={grid&&!clean} reset={reset} clean={clean}/></div></div>{catalog.ghost&&<div className={'placement-feedback '+(catalog.errors.length?'invalid':'valid')} role="status">{catalog.errors[0]||'Valid floor placement - release to create an independent instance'}</div>}<div className="viewport-caption">{mode==='direct'?'Drag mesh to move; empty space to orbit; Esc cancels':mode==='measure'?'Click scene points to measure; Esc exits':mode==='xyz'?'Drag XYZ handles; drag empty space to orbit':'Click to select; double-click to inspect; drag empty space to orbit'}</div></div><div className="viewport-status"><span>{project.space.size.width} × {project.space.size.height} × {project.space.size.depth} mm</span><span>Y ↑ · Floor Y = 0</span></div></section>

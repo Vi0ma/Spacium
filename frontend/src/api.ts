@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import type { Project, ProjectWrite, Scenario, LibraryItem, Item, OptimizationResult } from './types';
+import type { Project, ProjectWrite, Scenario, LibraryItem, Item, OptimizationResult, OptimizationPreviewsRequest, OptimizationPreviewsResponse } from './types';
 import {request} from './http';
 import {useSession} from './session';
 import type {SavedShape,ShapeTemplate} from './shapes/geometry';
@@ -16,7 +16,9 @@ export const api={
   saveShape:(id:string|null,template:ShapeTemplate,version:number)=>request<SavedShape>(id?'/shapes/'+id:'/shapes',id?'PUT':'POST',{template,version}),
   duplicateShape:(id:string)=>request<SavedShape>('/shapes/'+id+'/duplicate','POST'),
   deleteShape:(id:string,version:number)=>request<void>('/shapes/'+id+'?version='+version,'DELETE'),
-  optimize:(data:ProjectWrite)=>request<OptimizationResult>('/optimizations/preview','POST',{scenario:data.scenario,space:data.space,objects:data.objects})
+  optimize:(data:ProjectWrite)=>request<OptimizationResult>('/optimizations/preview','POST',{scenario:data.scenario,space:data.space,objects:data.objects}),
+  optimizePreviews:({scenario,space,objects,batches,maxProposals}:OptimizationPreviewsRequest)=>
+    request<OptimizationPreviewsResponse>('/optimizations/previews','POST',{scenario,space,objects,batches,maxProposals}),
 };
 export const useProjects=()=>{const id=useSession(s=>s.session?.activeOrganizationId);return useQuery({queryKey:['organization',id,'projects'],queryFn:api.projects,enabled:!!id});};
 export const useScenarios=()=>{const id=useSession(s=>s.session?.activeOrganizationId);return useQuery({queryKey:['organization',id,'scenarios'],queryFn:api.scenarios,staleTime:Infinity,enabled:!!id});};

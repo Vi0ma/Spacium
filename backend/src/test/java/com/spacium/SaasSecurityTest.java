@@ -60,6 +60,31 @@ class SaasSecurityTest {
         perform(delete("/api/projects/"+id),viewer,orgA).andExpect(status().isForbidden());
         var body=json.readTree(projectBody());((com.fasterxml.jackson.databind.node.ObjectNode)body).remove(List.of("name","version"));
         perform(post("/api/optimizations/preview").contentType("application/json").content(body.toString()),viewer,orgA).andExpect(status().isForbidden());
+        perform(post("/api/optimizations/previews").contentType("application/json").content(body.toString()),viewer,orgA).andExpect(status().isForbidden());
+    }
+
+    @Test void pluralPreviewRequiresAnAuthenticatedSessionValidCsrfAndEditingMembership() throws Exception {
+        String path = "/api/optimizations/previews";
+        byte[] body = json.writeValueAsBytes(OptimizationApiTest.threeLayouts());
+        mvc.perform(post(path).with(csrf()).contentType("application/json").content(body))
+            .andExpect(status().isUnauthorized());
+        perform(post(path).contentType("application/json").content(body),b,orgA).andExpect(status().isForbidden());
+        perform(post(path).contentType("application/json").content(body),editor,orgA).andExpect(status().isOk());
+
+        var login = mvc.perform(post("/api/auth/login").with(csrf()).contentType("application/json")
+            .content(json.writeValueAsBytes(Map.of("email",emailA,"password","Security-test-password-123"))))
+            .andExpect(status().isOk()).andReturn();
+        var cookie = login.getResponse().getCookie("SPACIUM_SESSION");
+        assertThat(cookie).isNotNull();
+        mvc.perform(post(path).cookie(cookie).header("X-Organization-ID",orgA)
+            .contentType("application/json").content(body)).andExpect(status().isForbidden());
+        var token = json.readTree(mvc.perform(get("/api/auth/csrf").cookie(cookie))
+            .andExpect(status().isOk()).andReturn().getResponse().getContentAsByteArray());
+        String header = token.path("headerName").asText();
+        mvc.perform(post(path).cookie(cookie).header("X-Organization-ID",orgA).header(header,"invalid")
+            .contentType("application/json").content(body)).andExpect(status().isForbidden());
+        mvc.perform(post(path).cookie(cookie).header("X-Organization-ID",orgA).header(header,token.path("token").asText())
+            .contentType("application/json").content(body)).andExpect(status().isOk());
     }
     @Test void editorCannotManageMembersOwnerCanAndFinalOwnerIsProtected()throws Exception{
         String add="{\"email\":\""+b+"@example.test\",\"role\":\"VIEWER\"}";

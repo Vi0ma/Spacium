@@ -1,0 +1,557 @@
+﻿/* Spatial Blueprint pilot. The shell adopts this context only on the three pilot routes. */
+.spatial-blueprint {
+  --blueprint-graphite: #10131c;
+  --blueprint-porcelain: #f6f5f2;
+  --blueprint-cobalt: #3155e7;
+  --blueprint-ultraviolet: #7b61ff;
+  --blueprint-mint: #9be6d0;
+  --blueprint-grid: #8d9bd024;
+  --color-bg-app: var(--blueprint-porcelain);
+  --color-bg-sidebar: var(--blueprint-graphite);
+  --color-bg-surface: #fdfcf9;
+  --color-bg-raised: #eeede9;
+  --color-text-primary: #171a24;
+  --color-text-muted: #515665;
+  --color-border: #d5d5d8;
+  --color-control-border: #a7a8b4;
+  --color-focus-ring: var(--blueprint-cobalt);
+  --color-action-primary: var(--blueprint-cobalt);
+  --color-action-hover: #2543c1;
+  --color-action-active: #203797;
+  --color-hover: #e9ebf5;
+  --color-selection: #e6eaff;
+  --color-selected-text: #233eb7;
+  --radius-control: 4px;
+  --radius-panel: 5px;
+  --radius-dialog: 8px;
+  --font-technical: "JetBrains Mono", Consolas, monospace;
+  background: var(--color-bg-app);
+  color: var(--color-text-primary);
+}
+.spatial-blueprint .sidebar {
+  --color-focus-ring: #a8b5ff;
+  background: var(--blueprint-graphite);
+  border-right: 1px solid #343949;
+  padding-inline: 14px;
+}
+.spatial-blueprint .brand { padding: 4px 4px 14px; border-bottom: 1px solid #343949; font-size: 18px; }
+.spatial-blueprint .brand svg, .spatial-blueprint .brand-dot { color: var(--blueprint-mint); }
+.spatial-blueprint .sidebar .workspace-label { font: 11px var(--font-technical); text-transform: uppercase; letter-spacing: .09em; color: #a3adbe; }
+.spatial-blueprint .sidebar .nav-link { border-radius: 2px; }
+.spatial-blueprint .sidebar .nav-link:hover { background: #242a3a; }
+.spatial-blueprint .sidebar .nav-link.active { background: #262f53; box-shadow: inset 2px 0 #8495ff; }
+.spatial-blueprint .sidebar .nav-link.active svg { color: #bcc7ff; }
+.spatial-blueprint .organization-switcher { border-color: #343949; }
+.spatial-blueprint .organization-switcher select, .spatial-blueprint .organization-switcher button { background: #1c2233; border-color: #4b5469; }
+.spatial-blueprint .topbar { height: 44px; background: var(--color-bg-app); }
+.spatial-blueprint .breadcrumb { font: 12px var(--font-technical); }
+.spatial-blueprint :is(.blueprint-projects,.blueprint-creation) .page-title { border-bottom: 1px solid var(--color-border); padding-bottom: 18px; margin-bottom: 20px; }
+.spatial-blueprint :is(.blueprint-projects,.blueprint-creation) h1 { font-size: clamp(34px, 4vw, 58px); line-height: 1.04; letter-spacing: -.058em; }
+.blueprint-kicker, .spatial-blueprint .page-title .eyebrow, .blueprint-register-labels {
+  font: 11px/1.4 var(--font-technical);
+  letter-spacing: .075em;
+  text-transform: uppercase;
+}
+.blueprint-feature {
+  display: grid;
+  grid-template-columns: minmax(300px, .8fr) minmax(0, 1.2fr);
+  background: var(--blueprint-graphite);
+  color: #f5f6fc;
+  border: 1px solid #343b55;
+}
+.blueprint-feature-copy { padding: clamp(24px, 3vw, 46px); align-self: center; min-width: 0; }
+.blueprint-feature .blueprint-kicker { color: var(--blueprint-mint); }
+.blueprint-feature h2 { color: #fff; font-size: clamp(26px, 3vw, 42px); letter-spacing: -.045em; margin-top: 12px; overflow-wrap: anywhere; }
+.blueprint-feature p, .blueprint-feature small { color: #bec6db; }
+.blueprint-feature .primary { --color-action-primary: #3b5aef; }
+.blueprint-dimensions { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; margin: 16px 0 22px; }
+.blueprint-dimensions div { border-top: 1px solid var(--color-border); padding-top: 8px; min-width: 0; }
+.blueprint-feature .blueprint-dimensions div { border-color: #424963; }
+.blueprint-dimensions dt { font: 10px/1.4 var(--font-technical); text-transform: uppercase; }
+.blueprint-dimensions dd { margin: 4px 0 0; font: 14px/1.35 var(--font-technical); overflow-wrap: anywhere; }
+.blueprint-field, .blueprint-scenario-drawing {
+  background-image: linear-gradient(var(--blueprint-grid) 1px,transparent 1px),linear-gradient(90deg,var(--blueprint-grid) 1px,transparent 1px);
+  background-size: 24px 24px;
+}
+.blueprint-field { position: relative; margin: 0; display: grid; align-items: center; min-width: 0; }
+.blueprint-feature .blueprint-field { border-left: 1px solid #343b55; background-color: #1b2034; color: #d3dcff; }
+.blueprint-field figcaption { position: absolute; inset: auto 12px 10px auto; font: 11px var(--font-technical); }
+.space-drawing { display: block; width: 100%; }
+.drawing-floor { fill-opacity: .78; stroke: #8589d6; stroke-width: 1.5; }
+.drawing-wire { fill: none; stroke: #7e8ae4; stroke-width: 1.25; stroke-opacity: .85; }
+.drawing-object { stroke: #d3d6ff; stroke-width: .7; }
+.drawing-axes { fill: none; stroke: currentColor; stroke-width: 1; }
+.drawing-axes text { fill: currentColor; stroke: none; font: 12px var(--font-technical); letter-spacing: .06em; }
+.blueprint-register { margin-top: 28px; }
+.blueprint-register header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.blueprint-register header span { color: var(--color-text-muted); font: 12px var(--font-technical); }
+.blueprint-register-labels, .blueprint-record-main { display: grid; grid-template-columns: minmax(220px,2fr) minmax(145px,1fr) 120px 76px; align-items: center; gap: 10px; padding-inline: 10px; }
+.blueprint-register-labels { padding-block: 10px; border-block: 1px solid var(--color-border); color: var(--color-text-muted); }
+.blueprint-record.project-card { border: 0; border-bottom: 1px solid var(--color-border); border-radius: 0; background: transparent; overflow: visible; }
+.blueprint-record:hover { background: var(--color-bg-surface); }
+.blueprint-record-main { padding-block: 8px; }
+.blueprint-record-project { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.blueprint-record-project small { display: block; }
+.blueprint-record .project-name { display: flex; justify-content: flex-start; align-items: center; gap: 7px; font-size: 15px; }
+.blueprint-thumbnail { width: 70px; flex: 0 0 70px; background: #e8e9f3; border: 1px solid #d5d8e7; }
+.blueprint-record-dimensions, .blueprint-record time { font: 12px var(--font-technical); color: var(--color-text-muted); }
+.blueprint-record-actions { display: flex; }
+.blueprint-record-actions button:last-child:hover { color: var(--color-danger); background: var(--color-danger-bg); }
+.blueprint-record .confirm { padding: 12px; }
+.blueprint-setup { display: grid; grid-template-columns: minmax(0,1.4fr) minmax(270px,1fr); align-items: start; gap: 24px; }
+.blueprint-setup-fields { min-width: 0; }
+.blueprint-setup-section { border-bottom: 1px solid var(--color-border); padding-bottom: 16px; margin-bottom: 16px; }
+.blueprint-setup-section > h2 { margin-bottom: 12px; font-size: 17px; }
+.blueprint-setup-section:first-child .field { margin-top: 0; margin-bottom: 0; }
+.blueprint-scenarios { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+.blueprint-scenario { justify-content: flex-start; text-align: start; padding: 6px; min-height: 70px; }
+.blueprint-scenario-drawing { width: 76px; flex: 0 0 76px; background-color: #eef0fb; }
+.blueprint-scenario small { display: block; font-size: 11px; line-height: 1.35; margin-top: 4px; font-weight: 400; }
+.blueprint-sheet { position: sticky; top: 16px; border: 1px solid var(--color-border); background: var(--color-bg-surface); }
+.blueprint-sheet header { padding: 10px 12px; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.blueprint-sheet .blueprint-field { color: #384981; background-color: #eeeff8; border-block: 1px solid var(--color-border); }
+.blueprint-sheet .blueprint-dimensions { margin: 12px; }
+.blueprint-setup:has(.space-builder,.plan-import) { grid-template-columns: minmax(0,1fr); }
+.blueprint-setup:has(.space-builder,.plan-import) .blueprint-sheet { position: static; max-width: 520px; }
+
+.spatial-blueprint .studio {
+  --color-bg-studio: var(--blueprint-graphite);
+  --color-bg-surface: #181e2b;
+  --color-bg-raised: #222b3d;
+  --color-border: #373f54;
+  --color-control-border: #566079;
+  --color-text-primary: #f0f1f7;
+  --color-text-muted: #bfc7da;
+  --color-focus-ring: #a8b5ff;
+  --color-action-primary: var(--blueprint-cobalt);
+  --color-action-hover: #4766ed;
+  --color-action-active: #2641b5;
+  --color-hover: #29334b;
+  --color-selection: #293763;
+  --color-selected-text: #c5cfff;
+  --turquoise: var(--blueprint-mint);
+  border: 1px solid var(--color-border);
+  border-radius: 3px;
+}
+.spatial-blueprint .studio-header { border-bottom: 1px solid var(--color-border); padding-bottom: 8px; margin-bottom: 8px; }
+.spatial-blueprint .studio .eyebrow { font: 11px var(--font-technical); color: var(--blueprint-mint); }
+.spatial-blueprint .studio .project-title-input { font-size: clamp(17px,2vw,24px); letter-spacing: -.035em; }
+.spatial-blueprint .studio .studio-workspace { border-radius: 2px; }
+.spatial-blueprint .studio .viewport-toolbar { border-radius: 0; padding: 5px 8px; }
+.spatial-blueprint .studio .editor-toolbar > label, .spatial-blueprint .studio .viewport-status { font-family: var(--font-technical); }
+.spatial-blueprint .studio .viewport-toolbar button:not(.active):not(.fullscreen-toggle) { border-color: transparent; }
+.spatial-blueprint .studio-left > .tabs button { border-radius: 2px; }
+.spatial-blueprint .studio .studio-space { margin-bottom: 6px; }
+.spatial-blueprint .studio .studio-space > summary { padding: 8px 12px; }
+.spatial-blueprint .studio .furniture-planning-note { margin: 4px 0 8px; }
+.spatial-blueprint .studio .scene-resource-budget { margin-block: 4px; }
+.spatial-blueprint .studio-right .field { font-size: 12px; }
+.spatial-blueprint .studio-right .section-title { border-bottom: 1px solid var(--color-border); }
+.spatial-blueprint .studio .viewport-caption { border: 1px solid var(--color-border); }
+
+@media (max-width: 1100px) {
+  .blueprint-setup { grid-template-columns: minmax(0,1fr) minmax(230px,.68fr); gap: 14px; }
+  .blueprint-scenario-drawing { width: 51px; flex-basis: 51px; }
+}
+@media (max-width: 900px) {
+  .blueprint-setup, .blueprint-feature { grid-template-columns: minmax(0,1fr); }
+  .blueprint-sheet { position: static; }
+  .blueprint-sheet .space-drawing, .blueprint-feature .space-drawing { max-height: 280px; }
+  .blueprint-record-main { grid-template-columns: minmax(0,1fr) auto; }
+  .blueprint-register-labels, .blueprint-record-dimensions, .blueprint-record time { display: none; }
+}
+@media (max-width: 430px) {
+  .blueprint-scenarios { grid-template-columns: minmax(0,1fr); }
+}
+.spatial-blueprint .blueprint-creation .page-title { padding-bottom: 12px; margin-bottom: 14px; }
+.blueprint-setup-section { padding-bottom: 12px; margin-bottom: 12px; }
+.blueprint-setup-section .field { margin-block: 8px; }
+.blueprint-setup-section > .muted:last-child { margin-bottom: 2px; }
+.blueprint-setup-fields > .form-actions { margin-top: 8px; }
+.spatial-blueprint dialog.bulk-import, .spatial-blueprint .furniture-modal {
+  --color-action-primary: var(--blueprint-cobalt);
+  --color-action-hover: #2543c1;
+  --color-focus-ring: var(--blueprint-cobalt);
+  --color-bg-surface: #fdfcf9;
+}
+@media (min-width: 801px) {
+  .spatial-blueprint .studio:not(.studio-fullscreen) .space-visibility {
+    position: relative;
+    z-index: 1;
+    float: right;
+    min-height: 28px;
+    margin: 4px;
+    padding-block: 4px;
+  }
+  .spatial-blueprint .studio:not(.studio-fullscreen) .studio-space > summary { padding-inline-end: 120px; }
+  .spatial-blueprint .studio:not(.studio-fullscreen):has(.studio-space) .studio-workspace {
+    height: clamp(420px, calc(100dvh - 278px), 1000px);
+  }
+}
+@media (max-width: 900px) {
+  .blueprint-record-dimensions, .blueprint-record time { display: block; }
+  .blueprint-record-actions { grid-area: 1 / 2; }
+}
+.spatial-blueprint .studio .model-status { color: var(--color-info); background: var(--color-info-bg); border-color: var(--color-border); }
+.spatial-blueprint .studio .model-status.error { color: var(--color-danger); background: var(--color-danger-bg); }
+@media (max-height: 820px) and (min-width: 901px) {
+  .spatial-blueprint .content:has(.blueprint-creation) { padding-top: 20px; }
+  .spatial-blueprint .blueprint-creation h1 { font-size: 46px; }
+  .blueprint-scenario { min-height: 62px; }
+  .blueprint-setup-section { padding-bottom: 8px; margin-bottom: 8px; }
+}
+.blueprint-space-setup { scroll-margin-top: 16px; }
+
+/* Drawing sheet, scenario index and canvas share one calibrated grid. */
+.spatial-blueprint { --pilot-rail: 188px; --font-display: Bahnschrift, "Segoe UI", sans-serif; }
+.spatial-blueprint ::selection { color: var(--blueprint-graphite); background: var(--blueprint-mint); }
+.spatial-blueprint :is(button, .button) { touch-action: manipulation; }
+.spatial-blueprint .sidebar .workspace-label {
+  font-family: inherit;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: .025em;
+  text-transform: none;
+}
+.spatial-blueprint .sidebar .nav-link.active {
+  background: var(--blueprint-cobalt);
+  box-shadow: none;
+}
+.spatial-blueprint .sidebar .nav-link.active svg { color: white; }
+.spatial-blueprint .breadcrumb { font-family: inherit; }
+.spatial-blueprint .content:not(.studio-content) { padding-top: clamp(22px, 3vw, 40px); }
+.spatial-blueprint :is(.blueprint-projects,.blueprint-creation) h1,
+.blueprint-feature h2,
+.blueprint-sheet h2 {
+  font-family: var(--font-display);
+  line-height: 1.08;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.spatial-blueprint :is(.blueprint-projects,.blueprint-creation) .page-title {
+  align-items: center;
+  padding-bottom: 14px;
+}
+.blueprint-feature {
+  grid-template-columns: minmax(0, 1fr) minmax(300px, .72fr);
+  grid-template-areas: "drawing detail";
+  border: 0;
+}
+.blueprint-feature-copy { grid-area: detail; }
+.blueprint-feature h2 { margin-top: 0; }
+.blueprint-feature .blueprint-field,
+.blueprint-sheet .blueprint-field {
+  --blueprint-grid: #bbc6ff28;
+  grid-area: drawing;
+  color: #edf0ff;
+  background-color: #243fad;
+  background-image:
+    linear-gradient(var(--blueprint-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--blueprint-grid) 1px, transparent 1px),
+    radial-gradient(ellipse at 65% 80%, #7b61ff70, transparent 68%);
+  background-size: 24px 24px, 24px 24px, 100% 100%;
+  border: 0;
+}
+.blueprint-feature .space-drawing { max-height: 400px; }
+.blueprint-field figcaption { font-family: inherit; padding: 4px 6px; background: #172a79; }
+.blueprint-field .drawing-wire { stroke: #d0d8ff; }
+.blueprint-field .drawing-floor { fill-opacity: .94; stroke: #ced6ff; }
+.blueprint-field .drawing-object { stroke: #e3e7ff; }
+.blueprint-record-project > div:last-child { min-width: 0; }
+.blueprint-register { margin-top: 32px; }
+.blueprint-register-labels { background: #eeedf2; }
+.blueprint-setup { grid-template-columns: minmax(0, 1fr) minmax(280px, .94fr); gap: clamp(20px, 3vw, 42px); }
+.blueprint-scenarios { grid-template-columns: 1fr; gap: 0; border-top: 1px solid var(--color-border); }
+.blueprint-scenario {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr) 20px;
+  min-height: 53px;
+  border: 1px solid transparent;
+  border-bottom-color: var(--color-border);
+  border-radius: 0;
+  gap: 12px;
+  padding: 5px 10px;
+  background: transparent;
+}
+.blueprint-scenarios .blueprint-scenario[aria-pressed="true"] {
+  background: #e6eaff;
+  border-color: #aebbf5;
+}
+.blueprint-scenario-drawing { width: 58px; }
+.blueprint-scenario small { font-size: 12px; }
+.blueprint-sheet { border-color: #aeb6d9; }
+.blueprint-sheet header { padding: 16px; }
+.blueprint-sheet header span { color: var(--color-text-muted); }
+.blueprint-sheet .blueprint-dimensions { margin: 16px; }
+
+.spatial-blueprint .studio-content { padding: 0; }
+.spatial-blueprint .studio {
+  min-height: calc(100dvh - 44px);
+  border: 0;
+  border-radius: 0;
+  color-scheme: dark;
+}
+.spatial-blueprint .studio .studio-header { padding-inline: 8px; }
+.spatial-blueprint .studio .project-title-input { font-family: var(--font-display); }
+.spatial-blueprint .studio .viewport-toolbar { background: #252e4d; }
+.spatial-blueprint .studio .viewport-status { color: var(--blueprint-mint); }
+.spatial-blueprint .studio .scene-entry .object-row.active { box-shadow: none; }
+.spatial-blueprint .studio dialog { color-scheme: light; }
+
+@media (min-width: 801px) {
+  .spatial-blueprint .sidebar { width: var(--pilot-rail); }
+  .spatial-blueprint .main-shell { margin-inline-start: var(--pilot-rail); width: calc(100% - var(--pilot-rail)); }
+  .spatial-blueprint .studio:not(.studio-fullscreen) .studio-workspace {
+    grid-template-columns: clamp(180px, 15vw, 230px) minmax(0, 1fr) clamp(205px, 17vw, 276px);
+  }
+  .spatial-blueprint .studio:not(.studio-fullscreen):has(.studio-space) .studio-workspace {
+    height: clamp(420px, calc(100dvh - 184px), 1000px);
+  }
+}
+@media (max-width: 900px) {
+  .blueprint-feature { grid-template-columns: minmax(0,1fr); grid-template-areas: "drawing" "detail"; }
+  .blueprint-setup { grid-template-columns: minmax(0,1fr); gap: 14px; }
+  .blueprint-setup-fields { display: contents; }
+  .blueprint-setup-section { margin-bottom: 0; }
+  .blueprint-setup > .blueprint-sheet { order: 1; }
+  .blueprint-setup-fields > :is(.form-actions, [role="alert"]) { order: 2; }
+}
+@media (max-width: 520px) {
+  .spatial-blueprint .topbar { height: 54px; }
+  .spatial-blueprint .mobile-menu { min-height: 44px; width: 44px; }
+  .blueprint-feature-copy { padding: 20px; }
+  .blueprint-feature .blueprint-field { padding-bottom: 28px; }
+  .spatial-blueprint .studio .editor-toolbar { gap: 3px; }
+  .spatial-blueprint .studio .tool-group { padding-inline: 2px; }
+  .spatial-blueprint .studio .space-visibility { min-height: 28px; margin-bottom: 5px; }
+  .blueprint-record-main { gap: 6px; padding-inline: 0; }
+  .blueprint-record-project > .blueprint-thumbnail { display: none; }
+  .blueprint-record-actions .icon-button { width: 44px; min-height: 44px; }
+  .blueprint-sheet header { flex-wrap: wrap; }
+  .spatial-blueprint .studio .studio-workspace {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(300px, 52dvh) auto minmax(250px, auto) minmax(250px, auto);
+  }
+  .spatial-blueprint .studio .viewport { grid-area: 2 / 1; min-height: 0; }
+  .spatial-blueprint .studio .viewport-status { grid-area: 3 / 1; }
+  .spatial-blueprint .studio .studio-left { grid-area: 4 / 1; max-height: 420px; }
+  .spatial-blueprint .studio .studio-right { grid-area: 5 / 1; max-height: 480px; }
+  .spatial-blueprint .studio .viewport-toolbar button { min-height: 40px; }
+  .spatial-blueprint .studio .tool-options > div { inset-inline: auto 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spatial-blueprint .sidebar { transition: none; }
+}
+
+/* Spatial OS pilot. The register and configurator use the drawing as a working reference. */
+.spatial-blueprint { --os-paper: #fbfaf7; --os-rule: #d5d5d8; --os-control: #aeafba; }
+.spatial-blueprint .studio-rail-toggle { display: none; }
+.spatial-blueprint :is(.blueprint-projects,.blueprint-creation) .page-title { padding-bottom: 19px; margin-bottom: 24px; }
+.spatial-blueprint :is(.blueprint-projects,.blueprint-creation) h1 { font-size: clamp(36px, 4.7vw, 68px); }
+.project-index { display: grid; grid-template-columns: minmax(0, 1fr) minmax(310px, .52fr); gap: clamp(24px, 4vw, 62px); align-items: start; }
+.project-index .blueprint-register { grid-area: 1 / 1; margin-top: 0; min-width: 0; }
+.project-index .blueprint-feature {
+  grid-area: 1 / 2;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "detail" "drawing";
+  background: var(--os-paper);
+  color: var(--color-text-primary);
+  border-top: 3px solid var(--blueprint-cobalt);
+  border-bottom: 1px solid var(--os-rule);
+}
+.project-index .blueprint-feature-copy { padding: 22px clamp(16px, 2vw, 27px) 18px; }
+.project-index .blueprint-feature h2 { color: var(--color-text-muted); font-family: inherit; font-size: 14px; font-weight: 600; line-height: 1.4; letter-spacing: 0; }
+.project-index .blueprint-feature h3 { font: 650 clamp(25px, 2.6vw, 38px)/1.1 var(--font-display); letter-spacing: -.03em; margin-top: 10px; overflow-wrap: anywhere; text-wrap: balance; }
+.project-index .blueprint-feature :is(p,small) { color: var(--color-text-muted); }
+.project-index .blueprint-feature .blueprint-dimensions div { border-color: var(--os-rule); }
+.project-index .blueprint-feature .primary { --color-action-primary: var(--blueprint-cobalt); }
+.project-index .blueprint-feature .blueprint-field,
+.blueprint-creation .blueprint-sheet .blueprint-field {
+  --blueprint-grid: #6577bd17;
+  color: #324370;
+  background-color: #eef0f6;
+  background-image: linear-gradient(var(--blueprint-grid) 1px,transparent 1px),linear-gradient(90deg,var(--blueprint-grid) 1px,transparent 1px);
+  background-size: 22px 22px;
+}
+.project-index .blueprint-feature .blueprint-field { padding-bottom: 18px; }
+.project-index .blueprint-feature figcaption { font-size: 12px; color: #324370; background: #eef0f6; }
+.spatial-blueprint :is(.project-index,.blueprint-creation) .drawing-wire { stroke: #5368bb; }
+.spatial-blueprint :is(.project-index,.blueprint-creation) .drawing-floor { stroke: #6c7fc9; }
+.blueprint-register header { margin-bottom: 12px; }
+.blueprint-register header h2 { font: 650 24px/1.2 var(--font-display); letter-spacing: -.025em; }
+.blueprint-register header span { font-size: 13px; }
+.project-search { display: flex; align-items: center; gap: 10px; padding-inline-start: 12px; margin-bottom: 8px; background: var(--os-paper); border: 1px solid var(--os-rule); border-radius: 4px; color: var(--color-text-muted); }
+.project-search input { background: transparent; border: 0; min-width: 0; width: 100%; }
+.project-search svg { flex: none; }
+.project-index .blueprint-record-main { grid-template-columns: minmax(0, 1fr) minmax(125px, auto) auto; gap: 14px; padding: 10px 0; }
+.project-index .blueprint-record .project-name { font-size: 16px; }
+.project-index .blueprint-record-project small { font-size: 12px; }
+.project-index .blueprint-thumbnail { background: #ebeef5; border: 0; width: 58px; flex-basis: 58px; }
+.blueprint-record-measure { display: grid; justify-items: end; gap: 3px; }
+.blueprint-record-measure time { font-family: inherit; }
+.project-index .blueprint-record-actions .icon-button { width: 38px; min-height: 38px; }
+.blueprint-creation .blueprint-setup {
+  grid-template-columns: minmax(265px,.64fr) minmax(0,1fr);
+  grid-template-areas: "identity sheet" "scenario sheet" "scenario configure" ". feedback" ". actions";
+  grid-template-rows: auto auto 1fr auto auto;
+  gap: 0 clamp(28px, 5vw, 76px);
+}
+.blueprint-creation .blueprint-setup-fields { display: contents; }
+.blueprint-creation .setup-identity { grid-area: identity; padding-bottom: 20px; }
+.blueprint-creation .setup-scenario { grid-area: scenario; border-bottom: 0; }
+.blueprint-creation .blueprint-sheet { grid-area: sheet; position: static; order: 0; border: 0; background: var(--os-paper); max-width: none; }
+.blueprint-creation .blueprint-sheet header { border-top: 3px solid var(--blueprint-cobalt); padding: 16px 18px; justify-content: flex-start; align-items: baseline; }
+.blueprint-creation .blueprint-sheet header h2 { font-size: clamp(22px, 2.4vw, 32px); }
+.blueprint-creation .blueprint-sheet header span { margin-inline-start: auto; }
+.blueprint-creation .blueprint-sheet .space-drawing { max-height: 292px; }
+.blueprint-creation .blueprint-space-setup { grid-area: configure; margin-top: 18px; padding-bottom: 12px; }
+.blueprint-creation .blueprint-setup-fields > [role="alert"] { grid-area: feedback; }
+.blueprint-creation .form-actions { grid-area: actions; margin-top: 0; }
+.blueprint-creation .blueprint-scenario { min-height: 78px; padding: 10px; grid-template-columns: 60px minmax(0,1fr) 20px; }
+.blueprint-creation .blueprint-scenario strong { font-size: 15px; }
+.blueprint-creation .blueprint-scenario small { font-size: 13px; }
+.blueprint-creation .blueprint-space-setup .dimensions { gap: 12px; }
+.blueprint-creation .blueprint-space-setup .number-input input { font: 15px/1.2 var(--font-technical); min-height: 44px; padding-inline-end: 42px; }
+.blueprint-creation .blueprint-space-setup .number-input span { font: 12px var(--font-technical); }
+.blueprint-creation .blueprint-setup:has(.space-builder,.plan-import) {
+  grid-template-areas: "identity sheet" "scenario sheet" "configure configure" "feedback feedback" "actions actions";
+  grid-template-rows: auto auto auto auto auto;
+}
+
+/* Keep the scene dark. Use porcelain for high-frequency editing controls. */
+.spatial-blueprint .studio {
+  --color-bg-surface: #fbfaf7;
+  --color-bg-raised: #eeedf1;
+  --color-border: #d1d2dc;
+  --color-control-border: #a9adbc;
+  --color-text-primary: #1b2030;
+  --color-text-muted: #50586c;
+  --color-text-disabled: #62697a;
+  --color-focus-ring: #3155e7;
+  --color-hover: #eeeff7;
+  --color-selection: #e5eaff;
+  --color-selected-text: #263eab;
+  --color-success: #195a45;
+  --color-success-bg: #e4f3eb;
+  --color-warning: #795012;
+  --color-warning-bg: #f8eedb;
+  --color-danger: #98283d;
+  --color-danger-bg: #f9e8eb;
+  --color-info: #263e77;
+  --color-info-bg: #e9edf9;
+  color-scheme: light;
+  background: var(--blueprint-porcelain);
+}
+.spatial-blueprint .studio .studio-header { padding: 2px 4px 10px; }
+.spatial-blueprint .studio .project-title-input { font-size: clamp(20px, 2vw, 30px); }
+.spatial-blueprint .studio .optimize-button { background: transparent; color: var(--color-selected-text); border: 1px solid var(--color-control-border); }
+.spatial-blueprint .studio .optimize-button:hover { background: var(--color-selection); }
+.spatial-blueprint .studio .studio-workspace { border-color: var(--color-border); }
+.spatial-blueprint .studio .viewport-toolbar { background: var(--color-bg-surface); gap: 7px; padding: 8px; }
+.spatial-blueprint .studio .editor-toolbar { gap: 8px; flex-basis: auto; }
+.spatial-blueprint .studio .editor-toolbar > label { font-family: inherit; margin-inline-start: auto; }
+.spatial-blueprint .studio .viewport-toolbar button { min-width: 36px; min-height: 36px; }
+.spatial-blueprint .studio .viewport-toolbar button:not(.active):not(.fullscreen-toggle) { background: transparent; }
+.spatial-blueprint .studio .viewport-toolbar button:not(.active):hover { background: var(--color-hover); }
+.spatial-blueprint .studio .viewport-toolbar .tool-group { gap: 2px; background: transparent; }
+.spatial-blueprint .studio .viewport-toolbar .tool-group[aria-label="Viewport views"] { background: var(--color-bg-raised); border-radius: 4px; padding: 2px 4px; }
+.tool-caption { padding-inline: 4px; color: var(--color-text-muted); font-size: 12px; font-weight: 600; }
+.spatial-blueprint .studio .viewport { background: var(--blueprint-graphite); }
+.spatial-blueprint .studio .viewport-caption { color: #f5f6fc; border-color: #464d63; }
+.spatial-blueprint .studio .viewport-status { background: #1a2030; color: var(--blueprint-mint); border-color: #454e67; font-size: 12px; }
+.spatial-blueprint .studio .studio-left > .tabs { gap: 3px; padding: 7px; }
+.spatial-blueprint .studio .studio-left > .tabs button { min-height: 35px; border-color: transparent; background: transparent; }
+.spatial-blueprint .studio .studio-left > .tabs button[aria-pressed="true"] { background: var(--color-selection); color: var(--color-selected-text); }
+.spatial-blueprint .studio .scene-heading { min-height: 41px; background: transparent; border-color: transparent; font-size: 14px; }
+.spatial-blueprint .studio .scene-entry.selected { box-shadow: none; }
+.spatial-blueprint .studio .scene-entry .object-row { padding: 9px 4px; gap: 5px; align-items: flex-start; }
+.spatial-blueprint .studio .scene-entry .object-row > svg { margin-top: 2px; flex-shrink: 0; }
+.spatial-blueprint .studio .scene-entry .object-row strong { font-size: 13px; line-height: 1.3; }
+.spatial-blueprint .studio .scene-entry .object-row small { font-size: 12px; line-height: 1.35; }
+.spatial-blueprint .studio .scene-entry-actions .scene-icon { width: 32px; min-height: 32px; }
+.spatial-blueprint .studio .bulk-import-actions {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) 38px;
+  gap: 3px;
+}
+.spatial-blueprint .studio .bulk-import-actions button {
+  min-height: 38px;
+  padding: 4px;
+  background: transparent;
+  border-color: transparent;
+}
+.spatial-blueprint .studio .bulk-import-actions button:first-child { justify-content: flex-start; color: var(--color-selected-text); }
+.spatial-blueprint .studio .bulk-import-actions button:first-child:hover { background: var(--color-hover); }
+.spatial-blueprint .studio .bulk-import-actions button:last-child:hover { background: var(--color-hover); }
+.spatial-blueprint .studio .studio-right { padding-inline: 14px; }
+.spatial-blueprint .studio .studio-right h3 { font-size: 16px; }
+.spatial-blueprint .studio .studio-right .section-title { gap: 5px; }
+.spatial-blueprint .studio .studio-right .section-title h3 { margin-inline-end: auto; }
+.spatial-blueprint .studio .studio-right .section-title button { min-width: 34px; min-height: 34px; padding: 4px; border-color: transparent; }
+.spatial-blueprint .studio .studio-right .field { font-size: 13px; }
+.spatial-blueprint .studio .inspector-metadata { border-top: 1px solid var(--color-border); margin-top: 16px; }
+.spatial-blueprint .studio .inspector-identity { padding-bottom: 6px; border-bottom: 1px solid var(--color-border); margin-bottom: 10px; }
+.spatial-blueprint .studio :is(.editor-fieldset legend,.studio-right h4) { color: var(--color-text-primary); font-size: 13px; font-weight: 650; }
+.spatial-blueprint .studio .editor-fieldset input[type="number"] { font-family: var(--font-technical); font-variant-numeric: tabular-nums; }
+.spatial-blueprint .studio :is(input,textarea)::placeholder { color: var(--color-text-muted); }
+
+@media (min-width: 801px) {
+  .spatial-blueprint .studio-rail-toggle { display: inline-flex; flex: none; margin-top: 14px; color: #d8e0f2; }
+  .spatial-blueprint .studio-rail-toggle:hover { color: #fff; background: #242a3a; }
+  .compact-studio-rail { --pilot-rail: 64px; }
+  .compact-studio-rail .sidebar { padding-inline: 8px; }
+  .compact-studio-rail .sidebar .brand { justify-content: center; }
+  .compact-studio-rail .sidebar .nav-link { justify-content: center; min-height: 42px; padding-inline: 0; }
+  .compact-studio-rail .sidebar .nav-link svg { width: 20px; height: 20px; }
+  .compact-studio-rail .sidebar nav > div { border-bottom: 1px solid #343949; padding: 6px 0; }
+  .compact-studio-rail .sidebar :is(.brand > span,.nav-link > span,.workspace-label) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }
+  .compact-studio-rail .sidebar-account { display: none; }
+  .compact-studio-rail .studio-rail-toggle { margin-top: auto; min-height: 44px; }
+  .spatial-blueprint .studio:not(.studio-fullscreen) .studio-workspace {
+    grid-template-columns: clamp(190px, 15vw, 238px) minmax(0,1fr) clamp(218px, 18vw, 280px);
+  }
+}
+@media (max-width: 1000px) {
+  .project-index { grid-template-columns: minmax(0,1fr); gap: 28px; }
+  .project-index .blueprint-feature { grid-area: 1 / 1; grid-template-columns: minmax(0,1fr) minmax(0,.8fr); grid-template-areas: "detail drawing"; }
+  .project-index .blueprint-register { grid-area: 2 / 1; }
+  .tool-caption { display: none; }
+}
+@media (max-width: 700px) {
+  .blueprint-creation .blueprint-setup,
+  .blueprint-creation .blueprint-setup:has(.space-builder,.plan-import) {
+    grid-template-columns: minmax(0,1fr);
+    grid-template-areas: "identity" "scenario" "sheet" "configure" "feedback" "actions";
+    grid-template-rows: auto;
+  }
+  .blueprint-creation .blueprint-setup-fields > :is(.form-actions,[role="alert"]) { order: 0; }
+  .blueprint-creation .blueprint-scenario { min-height: 66px; }
+  .blueprint-creation .blueprint-space-setup .number-input input { padding-inline-end: 30px; font-size: 13px; }
+}
+@media (max-width: 520px) {
+  .project-index .blueprint-feature { grid-template-columns: minmax(0,1fr); grid-template-areas: "detail" "drawing"; }
+  .project-index .blueprint-record-main { grid-template-columns: minmax(0,1fr) auto; gap: 6px; }
+  .blueprint-record-measure { justify-items: start; grid-column: 1 / -1; grid-template-columns: 1fr auto; }
+  .project-index .blueprint-record-actions .icon-button { width: 44px; min-height: 44px; }
+  .spatial-blueprint .studio .viewport-toolbar button { min-height: 40px; }
+  .spatial-blueprint .studio .bulk-import-actions { grid-template-columns: minmax(0,1fr) 44px; }
+  .spatial-blueprint .studio .bulk-import-actions button { min-height: 44px; }
+}
+
+.spatial-blueprint .studio .position-unit { display: none; }
+@media (min-width: 1320px) {
+  .spatial-blueprint .studio .inspector-coordinates {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0,1fr));
+    gap: 6px;
+  }
+  .spatial-blueprint .studio .position-unit { display: inline; }
+  .spatial-blueprint .studio .inspector-coordinates input { padding-inline: 6px; appearance: textfield; }
+  .spatial-blueprint .studio .inspector-coordinates input::-webkit-inner-spin-button { appearance: none; }
+  .spatial-blueprint .studio .inspector-coordinates .number-input span { position: absolute; clip-path: inset(50%); }
+}
+@media (max-width: 520px) {
+  .spatial-blueprint .studio .viewport-toolbar .editor-toolbar { display: contents; }
+  .spatial-blueprint .studio .viewport-toolbar .editor-toolbar > label { margin-inline-start: 0; }
+  .spatial-blueprint .studio .viewport-toolbar .tool-group { border-inline-end: 0; }
+}

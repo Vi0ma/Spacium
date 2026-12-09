@@ -1,0 +1,93 @@
+.blueprint-projects .project-index .blueprint-record-main {
+  grid-template-columns: minmax(0,1fr) auto;
+  gap: 4px;
+  padding: 0;
+}
+.blueprint-projects .blueprint-record[data-selected="true"] {
+  background: #e9edfc;
+  box-shadow: inset 2px 0 #3155e7;
+}
+.blueprint-projects .project-select {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  padding: 6px 9px;
+  text-align: start;
+  border: 1px solid transparent;
+  background: transparent;
+  font-weight: 400;
+  color: var(--color-text-primary);
+}
+.blueprint-projects .project-select:hover { background: #dce3f75e; }
+.blueprint-projects .project-select:focus-visible { outline-offset: -3px; }
+.blueprint-projects .project-select[aria-pressed="true"] .project-name { color: #223d9a; font-weight: 700; }
+.blueprint-projects .project-row-identity { min-width: 0; }
+.blueprint-projects .project-index .blueprint-thumbnail {
+  display: block;
+  width: 82px;
+  flex-basis: 82px;
+  background: #edeff6;
+}
+.blueprint-projects .project-index .blueprint-feature .project-preview {
+  align-items: stretch;
+  padding-bottom: 0;
+}
+.blueprint-projects .project-preview figcaption {
+  position: static;
+  padding: 7px 12px;
+  text-align: end;
+  border-top: 1px solid #dfe3ef;
+  background: #f2f3f8;
+}
+.blueprint-projects .project-inspector-inventory {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+  align-items: center;
+  margin: -8px 0 18px;
+}
+.blueprint-projects .project-inspector-inventory span {
+  border-inline-start: 1px solid #c6cad8;
+  padding-inline-start: 12px;
+  color: #354b80;
+}
+.project-drawing { display: block; width: 100%; }
+.project-drawing-floor { fill: #d7deef; stroke: #7185b3; stroke-width: 1.4; }
+.project-drawing-wire {
+  fill: none;
+  stroke: #697fae;
+  stroke-opacity: .62;
+  stroke-width: 1.1;
+  stroke-linejoin: round;
+}
+.project-drawing-detail { stroke-opacity: .42; }
+.project-drawing-object, .project-drawing-structure {
+  stroke: #2b457e;
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+.project-face-top { fill: #c4d6fc; }
+.project-face-light { fill: #7898de; }
+.project-face-dark { fill: #4567b9; }
+.project-drawing-structure { opacity: .78; }
+.project-drawing-structure .project-face-top { fill: #d4dcea; }
+.project-drawing-structure .project-face-light { fill: #a2aec7; }
+.project-drawing-structure .project-face-dark { fill: #7b8aa8; }
+.blueprint-thumbnail .project-drawing-wire { stroke-opacity: .54; }
+
+@media (max-width: 900px) {
+  .blueprint-projects .project-index .blueprint-record-actions { grid-area: auto; }
+}
+@media (max-width: 560px) {
+  .blueprint-projects .project-select { grid-template-columns: minmax(0,1fr); gap: 5px; }
+  .blueprint-projects .project-select .blueprint-record-measure { grid-column: 1; justify-items: start; }
+  .blueprint-projects .project-index .blueprint-thumbnail { width: 54px; flex-basis: 54px; }
+  .blueprint-projects .blueprint-record-actions { flex-wrap: wrap; justify-content: end; max-width: 88px; }
+}
+
+@media (min-width: 1001px) and (min-height: 720px) {
+  .blueprint-projects .project-index .blueprint-feature { position: sticky; top: 16px; }
+}

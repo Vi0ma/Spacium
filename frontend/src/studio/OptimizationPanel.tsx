@@ -10,6 +10,7 @@ export function OptimizationPanel({preview,saving,onAccept,onCancel}:{preview:Pr
   const hasFurniture=source.objects.some(b=>b.furniture);
   const stats=[['Total inventory',String(source.objects.length)],['Inventory weight',(inventoryWeight/1000).toLocaleString()+' kg'],[hasFurniture?'Occupied proxy volume':'Inventory geometric volume',(inventoryVolume/1e9).toFixed(6)+' m³'],['Space utilization',m.utilizationPercent.toFixed(2)+' %'],['Objects placed',String(m.placedCount)],['Objects unplaced',String(m.unplacedCount)],['Loaded weight',(m.loadedWeightGrams/1000).toLocaleString()+' kg'],['Remaining capacity',(m.remainingWeightGrams/1000).toLocaleString()+' kg'],['Processing time',result.executionTimeMs.toFixed(2)+' ms']];
   return <section className="optimization-panel panel" aria-label="Optimization preview">
+    <div className="optimization-body" tabIndex={0}>
     <div className="optimization-heading"><div><div className="eyebrow">HEURISTIC RESULT / PREVIEW</div><h2>Proposed arrangement</h2><p>Inspect the 3D result. Your previous draft is preserved until you accept.</p></div><span className="validation-badge"><CheckCircle2 size={16}/> Server validation passed</span></div>
     {source.space.definition&&result.spaceMetrics&&<div className="notice"><strong>Custom space capacity</strong><p>Gross floor {(result.spaceMetrics.grossFloorAreaMm2/1e6).toFixed(3)} m^2 ? Usable floor {(result.spaceMetrics.usableFloorAreaMm2/1e6).toFixed(3)} m^2 ? Height {result.spaceMetrics.heightMm} mm</p><p>Gross volume {(result.spaceMetrics.grossVolumeMm3/1e9).toFixed(3)} m^3 ? Conservative usable-volume approximation {(result.spaceMetrics.usableVolumeApproxMm3/1e9).toFixed(3)} m^3</p><small>{result.spaceMetrics.approximation}. Utilization below uses gross geometric volume.</small></div>}
     <dl className="optimization-stats">{stats.map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
@@ -21,6 +22,7 @@ export function OptimizationPanel({preview,saving,onAccept,onCancel}:{preview:Pr
     {result.searchLimited&&<div className="notice"><AlertTriangle size={16}/> Search limit reached. This is a bounded heuristic result; unplaced objects may fit using a different search.</div>}
     {result.unplaced.length>0&&<div className="unplaced-list"><h3>Unplaced inventory — retained when you save</h3><ul>{result.unplaced.map(u=><li key={u.object.id}><strong>{u.object.name}</strong><span>{u.explanation}</span></li>)}</ul></div>}
     <details><summary>Enforced constraints and limitations</summary><ul>{result.validation.constraints.map(c=><li key={c}>{c}</li>)}</ul><ul>{result.validation.limitations.map(c=><li key={c}>{c}</li>)}</ul></details>
+    </div>
     <div className="form-actions"><button disabled={saving} onClick={onCancel}>Cancel preview</button><button className="primary" disabled={saving||!source.name.trim()} onClick={onAccept}>{saving?'Saving arrangement…':'Accept & save arrangement'}</button></div>
   </section>;
 }

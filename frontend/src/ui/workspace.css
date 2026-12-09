@@ -1,0 +1,127 @@
+﻿.sidebar {
+  --shell-width: 224px;
+  --color-focus-ring: var(--turquoise);
+  width: var(--shell-width);
+  padding: 24px 12px 16px;
+  background: var(--color-bg-sidebar);
+  color: #c5d4e5;
+}
+.main-shell { margin-inline-start: 224px; width: calc(100% - 224px); min-width: 0; }
+.topbar { height: 52px; padding-inline: clamp(16px, 3vw, 40px); border-color: var(--color-border); }
+.breadcrumb { font-size: 13px; color: var(--color-text-muted); }
+.breadcrumb strong { color: var(--color-text-primary); font-weight: 650; }
+.brand { padding: 0 8px; font-size: 20px; letter-spacing: .08em; }
+.brand:hover { color: white; }
+.brand svg, .brand-dot { color: var(--turquoise); }
+.sidebar .workspace-label { color: #9cb3ca; font-size: 11px; letter-spacing: .09em; margin: 20px 10px 6px; }
+.sidebar .nav-link { min-height: 38px; padding: 8px 10px; margin: 2px 0; gap: 10px; }
+.sidebar .nav-link:hover { background: #173552; color: white; }
+.sidebar .nav-link.active { background: #1c3f59; color: #edfdfb; box-shadow: inset 3px 0 var(--turquoise); font-weight: 650; }
+.sidebar .nav-link.active svg { color: #60e1d0; }
+.nav-link small { font-size: 10px; color: #b7cadc; }
+.nav-divider { background: #2a435e; }
+.sidebar-account { margin-top: auto; padding-top: 16px; }
+.organization-switcher { padding: 12px 8px 0; border-top: 1px solid #2a435e; font-size: 12px; }
+.organization-switcher label, .organization-switcher small { color: #c5d4e5; }
+.organization-switcher select, .organization-switcher button {
+  color: #edf5ff;
+  background: var(--steel);
+  border-color: #57718b;
+  font-size: 12px;
+}
+.organization-switcher button:hover { color: #fff; background: #244565; }
+.content { min-width: 0; padding: clamp(20px, 3vw, 40px); max-width: 1680px; margin: 0 auto; }
+main:focus { outline: none; }
+.skip-link { position: fixed; top: 8px; left: 8px; z-index: 100; transform: translateY(-200%); }
+.skip-link:focus { transform: none; }
+.page-title { margin-bottom: var(--space-6); }
+.page-title p { font-size: 14px; max-width: 64ch; }
+.eyebrow { font-size: 11px; color: var(--color-selected-text); letter-spacing: .08em; }
+.hero { min-height: 0; background: var(--navy); padding: var(--space-6); align-items: center; gap: var(--space-5); }
+.hero h2 { color: #edf5fd; font-size: 24px; margin: 0; }
+.hero p { font-size: 14px; color: #c5d4e5; margin: 8px 0 0; }
+.hero .button { flex-shrink: 0; font-size: 13px; }
+.stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.stat>span, .stat small, .stat svg { color: var(--color-text-muted); font-size: 13px; }
+.section-title { border-color: var(--color-border); }
+.project-preview { height: auto; min-height: 56px; justify-content: flex-start; gap: 12px; padding: 12px 16px; background: var(--color-bg-raised); color: var(--color-selected-text); }
+.project-preview .tag { position: static; background: var(--color-bg-surface); }
+.project-body { padding: 16px; }
+.project-name { font-size: 17px; overflow-wrap: anywhere; }
+.project-name svg { flex: none; }
+.project-body p { font-size: 13px; }
+.card-footer { border-color: var(--color-border); gap: 8px; padding-top: 12px; }
+.card-footer small { color: var(--color-text-muted); }
+.icon-button, .card-footer button { width: 36px; min-height: 36px; padding: 0; flex: none; }
+.card-footer button:last-child { color: var(--color-danger); }
+.creation { padding: clamp(16px, 3vw, 28px); }
+.creation h3 { margin-block: 20px 8px; }
+.scenario-option { color: var(--color-text-primary); background: var(--color-bg-surface); border-color: var(--color-control-border); }
+.scenario-option[aria-pressed="true"] { color: var(--color-selected-text); background: var(--color-selection); border-color: var(--color-selected-text); box-shadow: inset 0 0 0 1px currentColor; }
+.scenario-option small { color: var(--color-text-muted); font-size: 12px; }
+.scenario-card { padding: 20px; }
+.scenario-card > svg { color: var(--color-selected-text); }
+.auth-shell {
+  background: linear-gradient(90deg, var(--navy) 0 34%, var(--color-bg-app) 34%);
+}
+.auth-card { width: 460px; padding: clamp(24px, 5vw, 40px); box-shadow: 0 12px 40px #0b1f331a; }
+.auth-card h1 { font-size: 30px; }
+.auth-brand { color: var(--navy); margin-bottom: 28px; }
+.auth-brand svg { color: var(--teal); }
+.shape-studio { grid-template-columns: minmax(200px, 240px) minmax(0, 1fr); }
+.shape-editor-body { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.shape-preview, .sketch-grid { border-color: var(--color-control-border); background: var(--color-bg-raised); }
+.furniture-card { box-shadow: none; }
+.furniture-card:hover { transform: none; box-shadow: 0 4px 14px #0b1f3312; }
+.furniture-thumbnail { background: var(--color-bg-raised); }
+.furniture-card-actions { flex-wrap: wrap; }
+.furniture-card-actions button:last-child { background: var(--color-action-primary); color: var(--color-action-text); border-color: var(--color-action-primary); }
+.furniture-card-actions button:last-child:hover { background: var(--color-action-hover); }
+.plan-import, .space-builder { background: var(--color-bg-surface); border-color: var(--color-border); border-radius: var(--radius-panel); }
+.plan-import input[type=file], .model-file-drop { border: 1px dashed var(--color-control-border); background: var(--color-bg-raised); }
+.plan-import input[type=file] { padding: 12px; }
+.bulk-summary { color: var(--color-success); background: var(--color-success-bg); }
+.bulk-invalid { background: var(--color-danger-bg); }
+@media (max-width: 1250px) and (min-width: 801px) {
+  .sidebar { width: 200px; }
+  .main-shell { margin-inline-start: 200px; width: calc(100% - 200px); }
+}
+@media (max-width: 1180px) { .shape-editor-body { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 850px) { .shape-studio { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 800px) {
+  .main-shell { margin: 0; width: 100%; }
+  .sidebar:not(.open) { visibility: hidden; }
+  .mobile-menu { width: 38px; min-height: 38px; }
+  .mobile-scrim { position: fixed; inset: 0; z-index: 29; background: #0b1f3380; }
+  .sidebar-close { margin: 8px 8px 0 auto; }
+  .hero { align-items: flex-start; flex-direction: column; }
+  .auth-shell { background: var(--color-bg-app); }
+}
+@media (min-width: 801px) { .sidebar-close, .mobile-scrim { display: none; } }
+@media (max-width: 540px) { .project-grid, .scenario-grid, .library-grid { grid-template-columns: minmax(0, 1fr); } }
+.auth-shell { grid-template-columns: minmax(220px, 1fr) minmax(440px, 1.65fr); background: var(--color-bg-app); padding: 0; }
+.auth-context { display: flex; flex-direction: column; justify-content: center; align-self: stretch; width: 100%; padding: clamp(28px, 6vw, 100px); background: var(--navy); }
+.auth-context-brand { display: flex; align-items: center; gap: 10px; color: #f0f7ff; font-size: 21px; font-weight: 750; letter-spacing: .07em; }
+.auth-context-brand svg { color: var(--turquoise); }
+.auth-context p { font-size: clamp(25px, 3vw, 40px); font-weight: 650; line-height: 1.15; color: #f0f7ff; margin: 24px 0 12px; }
+.auth-context small { color: #c5d4e5; font-size: 14px; max-width: 34ch; }
+.auth-card { margin: 24px; }
+.auth-card .auth-brand { display: none; }
+.empty { border: 1px dashed var(--color-control-border); border-radius: var(--radius-panel); }
+.table-scroll :is(th,td) { font-size: 13px; }
+.section-title > a, .mix-row { font-size: 13px; }
+.scenario-options { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.scenario-card .scenario-number { margin-bottom: 12px; }
+.furniture-catalog-tools .field { margin: 0; }
+.furniture-catalog-tools button { min-height: 38px; }
+.furniture-thumbnail { border: 0; border-radius: 0; }
+.plan-help { max-width: 78ch; }
+.space-builder, .plan-import { border: 1px solid var(--color-border); }
+@media (max-width: 1024px) { .scenario-options { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 800px) {
+  .auth-shell { grid-template-columns: minmax(0, 1fr); padding: 16px; }
+  .auth-context { display: none; }
+  .auth-card { margin: 0; }
+  .auth-card .auth-brand { display: flex; }
+}
+@media (max-width: 540px) { .scenario-options { grid-template-columns: minmax(0, 1fr); } }

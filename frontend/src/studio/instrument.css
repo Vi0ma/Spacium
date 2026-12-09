@@ -1,0 +1,200 @@
+/* The instrument layout is mounted only by the live project Studio. */
+.instrument-studio {
+  --instrument-rule: #d3d6e0;
+  --instrument-ink: #20283c;
+  --instrument-paper: #f8f8f6;
+  --instrument-selected: #e7ecff;
+  --instrument-band: 62px;
+}
+.spatial-blueprint .instrument-studio { padding: 0; }
+.spatial-blueprint .instrument-studio .studio-header {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto auto;
+  grid-template-areas: "document space actions";
+  justify-content: stretch;
+  align-items: center;
+  gap: 8px 14px;
+  min-height: var(--instrument-band);
+  margin: 0;
+  padding: 6px 12px;
+  background: var(--instrument-paper);
+}
+.instrument-studio .studio-document { grid-area: document; min-width: 0; }
+.spatial-blueprint .instrument-studio .project-title-input {
+  width: min(100%, 640px);
+  min-height: 28px;
+  font-size: clamp(19px, 1.7vw, 26px);
+  line-height: 1.15;
+  letter-spacing: -.025em;
+}
+.instrument-studio .studio-save-state { display: block; padding-inline: 6px; line-height: 1.4; }
+.instrument-studio .studio-actions { grid-area: actions; justify-self: end; }
+.instrument-studio .studio-actions button { min-height: 38px; }
+.instrument-studio .studio-space-controls { grid-area: space; display: flex; align-items: center; gap: 4px; }
+.spatial-blueprint .instrument-studio .studio-space { min-width: 0; margin: 0; background: transparent; border: 0; }
+.spatial-blueprint .instrument-studio .studio-space-controls .studio-space > summary {
+  min-height: 38px;
+  padding: 9px 8px;
+  color: var(--instrument-ink);
+  border-radius: 4px;
+  font-size: 13px;
+}
+.instrument-studio .studio-space > summary:hover { background: var(--color-hover); }
+.spatial-blueprint .instrument-studio .studio-space-controls .space-visibility {
+  float: none;
+  min-height: 38px;
+  margin: 0;
+  padding: 6px 8px;
+  border-color: transparent;
+  color: var(--color-selected-text);
+  background: transparent;
+}
+.spatial-blueprint .instrument-studio .studio-space-controls .space-visibility:hover { background: var(--instrument-selected); }
+.spatial-blueprint .instrument-studio .studio-header:has(.studio-space[open]) {
+  grid-template-columns: minmax(0,1fr) auto;
+  grid-template-areas: "document actions" "space space";
+}
+.instrument-studio .studio-space-controls:has(.studio-space[open]) {
+  align-items: start;
+  padding: 6px;
+  border-top: 1px solid var(--instrument-rule);
+}
+.instrument-studio .studio-space[open] { flex: 1; }
+.instrument-studio.studio-fullscreen .studio-header { flex: none; }
+.instrument-studio.studio-fullscreen .studio-space[open] { max-height: 35dvh; overflow: auto; }
+
+.spatial-blueprint .instrument-studio .studio-workspace { border-radius: 0; border-width: 0 0 1px; }
+.spatial-blueprint .instrument-studio .viewport-toolbar { padding: 6px 10px; gap: 5px; background: #edeff5; }
+.spatial-blueprint .instrument-studio .editor-toolbar { gap: 5px; }
+.spatial-blueprint .instrument-studio .viewport-toolbar .tool-group { gap: 2px; padding-inline: 4px; border-color: #ccd2df; }
+.spatial-blueprint .instrument-studio .viewport-toolbar .tool-group[aria-label="Viewport views"] {
+  background: #dfe4f0;
+  padding: 2px 4px;
+}
+.instrument-studio .tool-caption { font-size: 12px; color: #404b63; }
+.spatial-blueprint .instrument-studio .viewport-toolbar button {
+  position: relative;
+  min-width: 36px;
+  min-height: 36px;
+  border-radius: 4px;
+}
+.spatial-blueprint .instrument-studio .viewport-toolbar button.active {
+  color: #233da9;
+  background: #dce5ff;
+  border-color: #8199ee;
+}
+.spatial-blueprint .instrument-studio .viewport-toolbar button:not(.active):hover { background: #dde3f2; }
+.instrument-studio [data-tool-tip]::after {
+  position: absolute;
+  z-index: 12;
+  inset: calc(100% + 6px) auto auto 0;
+  padding: 5px 7px;
+  border-radius: 3px;
+  background: #1d2539;
+  color: white;
+  font: 12px/1.3 system-ui,sans-serif;
+  white-space: nowrap;
+  pointer-events: none;
+  content: attr(data-tool-tip);
+  visibility: hidden;
+}
+.instrument-studio [data-tool-tip]:focus-visible::after { visibility: visible; }
+.instrument-studio .viewport-status { min-height: 32px; }
+.instrument-studio .viewport-status a { color: #ffced3; text-decoration: underline; text-underline-offset: 3px; }
+.instrument-studio .viewport-valid { color: #e1ecee; }
+.instrument-studio #studio-validation { scroll-margin-top: 12px; }
+
+.spatial-blueprint .instrument-studio :is(.studio-left,.studio-right) { background: var(--instrument-paper); }
+.spatial-blueprint .instrument-studio .studio-left > .tabs { gap: 3px 5px; padding: 9px; background: #eeeff3; }
+.spatial-blueprint .instrument-studio .studio-left > .tabs button {
+  min-height: 34px;
+  justify-content: flex-start;
+  padding-inline: 9px;
+  font-size: 13px;
+}
+.spatial-blueprint .instrument-studio .studio-left > .tabs button[aria-pressed="true"] { background: #fff; color: #253eaa; }
+.spatial-blueprint .instrument-studio .scene-heading {
+  justify-content: flex-start;
+  font: 650 15px/1.25 var(--font-display);
+  gap: 5px;
+}
+.instrument-studio .scene-heading small { color: #4b556d; font: 12px/1.4 system-ui,sans-serif; }
+.instrument-studio .scene-tools { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 6px; }
+.instrument-studio .scene-tools input[aria-label="Search objects"] { grid-column: 1 / -1; }
+.instrument-studio .scene-tools select { grid-area: 2 / 2; width: auto; max-width: 90px; }
+.instrument-studio .scene-tools label { grid-area: 2 / 1; align-self: center; line-height: 1.25; }
+.spatial-blueprint .instrument-studio .scene-entry { border-bottom: 1px solid var(--instrument-rule); }
+.spatial-blueprint .instrument-studio .scene-entry.selected { background: var(--instrument-selected); }
+.spatial-blueprint .studio.instrument-studio .scene-entry.selected .object-row { color: #253c9f; background: transparent; }
+.spatial-blueprint .instrument-studio .scene-entry .object-row { padding-block: 12px; gap: 7px; }
+.instrument-studio .scene-entry-actions { align-self: center; }
+.instrument-studio .scene-entry-actions button:hover { background: #dce4fa; }
+.instrument-studio .object-entry-copy { display: grid; min-width: 0; gap: 3px; }
+.instrument-studio .object-entry-copy strong { overflow-wrap: anywhere; }
+.instrument-studio .object-entry-type span { display: block; color: #596178; font-family: var(--font-technical); }
+.spatial-blueprint .instrument-studio .object-entry-status {
+  font-weight: 600;
+  color: #405377;
+}
+.spatial-blueprint .instrument-studio .object-entry-status[data-alert="true"] { color: var(--color-warning); }
+
+.spatial-blueprint .instrument-studio .studio-right { padding: 14px; }
+.spatial-blueprint .instrument-studio .studio-right .section-title { margin: 0 0 10px; padding-bottom: 8px; }
+.spatial-blueprint .instrument-studio .studio-right h3 { font-family: var(--font-display); font-size: 18px; }
+.spatial-blueprint .instrument-studio .inspector-identity { border: 0; padding: 0; margin-bottom: 12px; }
+.instrument-studio .inspector-object-id {
+  margin: 5px 0 0;
+  font: 12px/1.4 var(--font-technical);
+  color: #53617a;
+  overflow-wrap: anywhere;
+}
+.instrument-studio .inspector-placement {
+  padding: 10px;
+  background: #eef0f5;
+  border: 1px solid var(--instrument-rule);
+  border-radius: 5px;
+}
+.instrument-studio .inspector-placement h4 { margin: 12px 0 5px; }
+.instrument-studio .inspector-placement .inspector-coordinates { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 5px; }
+.instrument-studio .inspector-placement .inspector-coordinates .field { margin: 0; }
+.spatial-blueprint .instrument-studio .inspector-placement .position-unit { display: inline; }
+.spatial-blueprint .instrument-studio .inspector-coordinates .number-input input { padding-inline: 6px; appearance: textfield; }
+.spatial-blueprint .instrument-studio .inspector-coordinates .number-input input::-webkit-inner-spin-button { appearance: none; }
+.spatial-blueprint .instrument-studio .inspector-coordinates .number-input span { clip-path: inset(50%); }
+.instrument-studio .inspector-placement input:not([type="checkbox"]),
+.instrument-studio .inspector-placement select { background: #fff; }
+.instrument-studio .inspector-placement .inspector-orientation { padding: 0; margin-top: 14px; }
+.instrument-studio .inspector-orientation > .field { margin: 6px 0 8px; }
+.instrument-studio .inspector-orientation .tool-group { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 4px; padding: 0; }
+.instrument-studio .inspector-orientation .tool-group button { padding: 4px; min-height: 40px; line-height: 1.15; }
+.instrument-studio .rotation-precision { display: flex; align-items: end; justify-content: space-between; gap: 5px; margin-block: 6px; }
+.instrument-studio .rotation-precision > label:first-child { align-self: end; padding-bottom: 7px; }
+.instrument-studio .rotation-precision .field { margin: 0; }
+.instrument-studio .inspector-orientation output { font: 12px var(--font-technical); }
+.instrument-studio .inspector-placement p.muted { margin: 6px 0 0; line-height: 1.4; }
+
+@media (min-width: 801px) {
+  .spatial-blueprint .main-shell:has(.instrument-studio) > .topbar { display: none; }
+  .spatial-blueprint .studio.instrument-studio:not(.studio-fullscreen) .studio-workspace {
+    height: max(430px, calc(100dvh - var(--instrument-band)));
+    grid-template-columns: clamp(194px,15vw,242px) minmax(0,1fr) clamp(240px,19vw,300px);
+  }
+}
+@media (max-width: 1150px) {
+  .instrument-studio .tool-caption { display: none; }
+}
+@media (max-width: 800px) {
+  .spatial-blueprint .instrument-studio .studio-header {
+    grid-template-columns: minmax(0,1fr) auto;
+    grid-template-areas: "document document" "space actions";
+  }
+}
+@media (max-width: 580px) {
+  .spatial-blueprint .instrument-studio .studio-header,
+  .spatial-blueprint .instrument-studio .studio-header:has(.studio-space[open]) {
+    grid-template-columns: minmax(0,1fr);
+    grid-template-areas: "document" "actions" "space";
+  }
+  .instrument-studio .studio-actions { justify-self: start; }
+  .instrument-studio .studio-space-controls:has(.studio-space[open]) { flex-wrap: wrap; }
+}

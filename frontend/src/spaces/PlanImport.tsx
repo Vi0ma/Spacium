@@ -57,6 +57,7 @@ export function PlanImport({space,onConfirm,onCancel}:{onCancel:()=>void}&Import
   const error=failure&&failure.file===file?failure.message:undefined;
   return <section className="plan-import" aria-label="Import 2D Plan">
     <div className="space-builder-heading"><h2>Import 2D Plan</h2><button type="button" onClick={onCancel}>Cancel import</button></div>
+    <p className="plan-help">For a PDF, calibrate the scale with two points at a known distance, then trace the room boundary manually. For a DXF, select a supported closed contour and verify its scale.</p>
     <label className="field">PDF or DXF file<input type="file" accept=".pdf,.dxf" onChange={e=>{
       setLoaded(undefined);setFailure(undefined);setFile(e.currentTarget.files?.[0]);
     }}/></label>

@@ -7,6 +7,7 @@ import {cancelInteraction} from './interaction';
 export function EditorShortcuts({disabled}:{disabled:boolean}){
  useEffect(()=>{
   const key=(e:KeyboardEvent)=>{
+   if(e.target instanceof Element&&e.target.closest('dialog[open]'))return;
    if(e.key==='Escape'){cancelInteraction();useEditor.getState().endDrag(true);useCatalogDrag.getState().clear();if(useTools.getState().mode==='measure'){useMeasurement.getState().clear();useTools.getState().set({mode:'select'});}return;}
    if(disabled)return;
    const typing=e.target instanceof Element&&!!e.target.closest('input,textarea,select,[contenteditable="true"]');

@@ -1,6 +1,6 @@
 /* Complete existing Studio in the browser fullscreen top layer. */
-.studio.studio-fullscreen{position:fixed;inset:0;z-index:10000;display:flex;flex-direction:column;width:100vw;height:100dvh;min-height:0;overflow:hidden;background:#f5f7f8;isolation:isolate}
-.studio-fullscreen::backdrop{background:#f5f7f8}
+.studio.studio-fullscreen{position:fixed;inset:0;z-index:10000;display:flex;flex-direction:column;width:100vw;height:100dvh;min-height:0;overflow:hidden;background:var(--color-bg-studio);isolation:isolate}
+.studio-fullscreen::backdrop{background:var(--color-bg-studio)}
 .studio-fullscreen>.studio-header{flex-shrink:0;margin:0;padding:8px 16px;gap:12px}
 .studio-fullscreen .project-title-input{font-size:18px;width:clamp(140px,35vw,600px)}
 .studio-fullscreen>.space-visibility{align-self:flex-start;margin:0 12px 4px;padding:4px 8px;font-size:10px}
@@ -16,10 +16,10 @@
 .studio-fullscreen .studio-workspace{flex:1;min-height:0;min-width:0;display:grid;grid-template-columns:clamp(180px,18vw,300px) minmax(0,1fr) clamp(220px,21vw,340px);grid-template-rows:auto minmax(0,1fr) auto;border-radius:0;border-left:0;border-right:0;overflow:hidden}
 /* Layout only: toolbar, viewport and React scene keep their DOM identity. */
 .studio-fullscreen .viewport-panel{display:contents}
-.studio-fullscreen .viewport-toolbar{grid-column:1 / -1;grid-row:1;position:relative;z-index:10;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;padding:7px 12px;background:#fff}
+.studio-fullscreen .viewport-toolbar{grid-column:1 / -1;grid-row:1;position:relative;z-index:10;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;padding:7px 12px;background:var(--color-bg-surface)}
 .studio-fullscreen .editor-toolbar{display:flex;flex-wrap:wrap;gap:5px;min-width:0;width:auto;flex:1}
 .studio-fullscreen .studio-workspace>.studio-left{grid-column:1;grid-row:2 / 4;display:flex;flex-direction:column;min-height:0;max-height:none;overflow:hidden}
-.studio-fullscreen .studio-workspace>.studio-right{grid-column:3;grid-row:2 / 4;display:block;min-width:0;min-height:0;max-height:none;overflow:auto;border-left:1px solid #e2e8ea;border-top:0;background:#fff;padding:16px}
+.studio-fullscreen .studio-workspace>.studio-right{grid-column:3;grid-row:2 / 4;display:block;min-width:0;min-height:0;max-height:none;overflow:auto;border-left:1px solid var(--color-border);border-top:0;background:var(--color-bg-surface);padding:16px}
 .studio-fullscreen .studio-right .dimensions{display:flex;flex-direction:column;gap:0}
 .studio-fullscreen .viewport{grid-column:2;grid-row:2;position:relative;min-width:0;min-height:0!important;width:100%;height:100%}
 .studio-fullscreen .viewport-status{grid-column:2;grid-row:3;min-width:0;padding:5px 10px}
@@ -30,7 +30,7 @@
 .view-pane[hidden]{display:none!important}
 .studio-fullscreen .editor-views.split{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:1fr}
 .fullscreen-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
-.fullscreen-actions small{font-size:10px;color:#687f85}
+.fullscreen-actions small{font-size:10px;color:var(--color-text-muted)}
 /* Existing inline dialogs and Drei Html layers stay within this Studio root. */
 .studio-fullscreen .furniture-modal-backdrop{z-index:1000}
 @media(max-width:850px){.studio-fullscreen .studio-workspace{grid-template-columns:150px minmax(0,1fr) 200px}.studio-fullscreen .studio-workspace>.studio-left{max-height:none;border-bottom:0}.studio-fullscreen .viewport-status{flex-direction:row}.studio-fullscreen .editor-views.split{grid-template-columns:1fr;grid-template-rows:1fr 1fr}.studio-fullscreen>.studio-header{padding:6px 10px}.studio-fullscreen .studio-actions{gap:5px}.studio-fullscreen .studio-actions button{font-size:10px;padding:7px}.studio-fullscreen .studio-right{padding:10px}}

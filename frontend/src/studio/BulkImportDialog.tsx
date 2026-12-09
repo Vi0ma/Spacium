@@ -112,7 +112,7 @@ export function BulkImportDialog({existing, onClose, onConfirm}: Props) {
     {busy && <p role="status">Reading spreadsheet on this device…</p>}
     {error && <p role="alert" className="bulk-error">{error}</p>}
     {preview && <>
-      <p role="status" className="bulk-summary">{preview.rows.length} spreadsheet rows · {preview.packages} packages · {preview.totalGrams / 1000} kg total · {preview.validCount} valid rows · {preview.rows.length - preview.validCount} invalid rows</p>
+      <p role="status" className="bulk-summary"><strong>{preview.rows.length} spreadsheet rows</strong> · <strong>{preview.packages} packages</strong> · <strong>{preview.totalGrams / 1000} kg total</strong> · {preview.validCount} valid rows · {preview.rows.length - preview.validCount} invalid rows</p>
       {preview.limitError && <p role="alert" className="bulk-error">{preview.limitError}</p>}
       {preview.validCount !== preview.rows.length && <p className="bulk-error">Correct every invalid row and select the file again. Counts and weight cover the valid rows.</p>}
       <div className="bulk-table" tabIndex={0} role="region" aria-label="Package preview">

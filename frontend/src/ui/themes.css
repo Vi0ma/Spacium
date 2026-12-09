@@ -1,0 +1,231 @@
+/* The switch is shared. Light mode keeps the existing surface rules. */
+.theme-toggle {
+  justify-content: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 5px 10px;
+  white-space: nowrap;
+}
+.theme-toggle svg { color: var(--color-selected-text); }
+.theme-toggle-compact { width: 40px; padding: 4px; }
+.theme-toggle-compact span { display: none; }
+:is(.topbar,.studio-actions) > .theme-toggle {
+  flex: none;
+  min-width: 76px;
+}
+.topbar > .theme-toggle { margin-inline-start: auto; }
+.auth-shell > .theme-toggle { position: absolute; z-index: 1; inset: 14px 18px auto auto; }
+.bulk-import-header > .theme-toggle { margin-inline-start: auto; }
+.theme-dialog-tools { position: absolute; inset: 14px 14px auto auto; }
+.furniture-modal:has(.theme-dialog-tools) > header { padding-inline-end: 48px; }
+.furniture-modal:has(.theme-dialog-tools) > h2 { padding-inline-end: 48px; }
+
+/* Studio uses its existing command header on desktop and the shared one on mobile. */
+.main-shell:has(.studio-fullscreen) > .topbar > .theme-toggle,
+:root:has(dialog[open] .theme-toggle) :is(.topbar,.studio-actions,.fullscreen-actions) > .theme-toggle {
+  visibility: hidden;
+}
+@media (max-width: 1050px) {
+  .studio-actions > .theme-toggle { min-width: 38px; padding-inline: 6px; }
+  .studio-actions > .theme-toggle span { display: none; }
+}
+@media (max-width: 800px) {
+  .studio-actions > .theme-toggle { display: none; }
+  .topbar > .theme-toggle { min-width: 38px; padding-inline: 6px; }
+  .topbar > .theme-toggle span { display: none; }
+  .auth-shell > .theme-toggle { inset: 18px 14px auto auto; min-height: 40px; }
+}
+@media (pointer: coarse) {
+  .theme-toggle { min-height: 44px; min-width: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle { transition: none; }
+}
+
+/* Dark uses the same semantic contracts as foundation.css, including local
+   scopes that set their own palette in Light. The previews have a distinct drafting palette. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --theme-page: #10131c;
+  --theme-panel: #171c28;
+  --theme-elevated: #202737;
+  --theme-input: #232c3d;
+  --theme-rule: #343e51;
+  --theme-control: #61718b;
+  --theme-text: #f1f4fa;
+  --theme-muted: #aebacf;
+  --theme-accent: #3b5de8;
+  --theme-accent-hover: #4163e3;
+  --theme-focus: #a5baff;
+  --theme-selected: #28375e;
+  --theme-drawing: #1d2639;
+  --theme-drawing-grid: #9baede22;
+  --theme-drawing-line: #829acf;
+  --theme-drawing-plane: #364768;
+  --theme-drawing-edge: #a5bae6;
+  --theme-drawing-top: #c1d3f5;
+  --theme-drawing-lit: #7898d2;
+  --theme-drawing-side: #4664a3;
+}
+:root[data-theme="dark"],
+:root[data-theme="dark"] :is(.spatial-blueprint,.spatial-blueprint .studio,.spatial-blueprint dialog.bulk-import,dialog.bulk-import,.furniture-modal,.sidebar) {
+  color-scheme: dark;
+  --color-bg-app: var(--theme-page);
+  --color-bg-surface: var(--theme-panel);
+  --color-bg-raised: var(--theme-elevated);
+  --color-bg-sidebar: #121722;
+  --color-text-primary: var(--theme-text);
+  --color-text-muted: var(--theme-muted);
+  --color-text-disabled: #96a4ba;
+  --color-border: var(--theme-rule);
+  --color-control-border: var(--theme-control);
+  --color-action-primary: var(--theme-accent);
+  --color-action-hover: var(--theme-accent-hover);
+  --color-action-active: #2e4cc8;
+  --color-action-text: #fff;
+  --color-focus-ring: var(--theme-focus);
+  --color-hover: #2b354b;
+  --color-selection: var(--theme-selected);
+  --color-selected-text: #becdff;
+  --color-success: #a2e5cb;
+  --color-success-bg: #1c352f;
+  --color-warning: #ffd79b;
+  --color-warning-bg: #3b3022;
+  --color-danger: #ffbac4;
+  --color-danger-bg: #402531;
+  --color-info: #bdcff9;
+  --color-info-bg: #24314b;
+  --color-unsaved: var(--color-warning);
+  --os-paper: var(--theme-panel);
+  --os-rule: var(--theme-rule);
+  --rollout-rule: var(--theme-rule);
+  --rollout-sheet: var(--theme-panel);
+}
+[data-theme="dark"] :is(.session-overlay,.spatial-blueprint .studio) { background: var(--theme-page); }
+[data-theme="dark"] .spatial-blueprint .sidebar { background: var(--color-bg-sidebar); }
+[data-theme="dark"] .spatial-blueprint .sidebar .nav-link.active { background: var(--theme-selected); box-shadow: inset 2px 0 var(--theme-focus); }
+[data-theme="dark"] .spatial-blueprint .breadcrumb strong { color: var(--theme-text); }
+[data-theme="dark"] .spatial-blueprint .auth-brand { color: var(--theme-text); }
+[data-theme="dark"] .spatial-blueprint .auth-brand svg { color: var(--blueprint-mint); }
+[data-theme="dark"] .auth-shell.spatial-rollout .auth-context { background: #171e2e; }
+[data-theme="dark"] .spatial-blueprint .hero { background: var(--theme-panel); border: 1px solid var(--theme-rule); }
+[data-theme="dark"] .spatial-rollout .hero .button { background: var(--theme-accent); border-color: var(--theme-accent); }
+[data-theme="dark"] .spatial-rollout table th,
+[data-theme="dark"] .spatial-rollout .member-status[data-active="false"],
+[data-theme="dark"] .spatial-rollout .coordinate-reference div,
+[data-theme="dark"] .spatial-rollout .shape-catalog { background: var(--theme-elevated); }
+[data-theme="dark"] .spatial-rollout .furniture-source a { color: var(--color-selected-text); }
+[data-theme="dark"] .spatial-blueprint :where(.field) :is(input:not([type=checkbox],[type=radio],[type=range],[type=color]),select,textarea),
+[data-theme="dark"] .spatial-blueprint :is(.shape-catalog,.scene-tools) :is(input:not([type=checkbox]),select) {
+  background-color: var(--theme-input);
+}
+[data-theme="dark"] :is(.spatial-blueprint,.furniture-modal,.bulk-import) :where(input,select,textarea) { accent-color: var(--theme-focus); }
+[data-theme="dark"] :is(.spatial-blueprint,.furniture-modal,.bulk-import) :where(input[type=file])::file-selector-button {
+  background: var(--theme-elevated);
+  color: var(--theme-text);
+  border-color: var(--theme-control);
+}
+
+[data-theme="dark"] .blueprint-projects .blueprint-record[data-selected="true"] {
+  background: var(--theme-selected);
+  box-shadow: inset 2px 0 var(--theme-focus);
+}
+[data-theme="dark"] .blueprint-projects .project-select:hover { background: #a7beff18; }
+[data-theme="dark"] .blueprint-projects .project-select[aria-pressed="true"] .project-name,
+[data-theme="dark"] .blueprint-projects .project-inspector-inventory span { color: var(--color-selected-text); }
+[data-theme="dark"] .blueprint-projects .project-inspector-inventory span { border-color: var(--theme-control); }
+[data-theme="dark"] .spatial-blueprint :is(.blueprint-projects,.blueprint-creation) .blueprint-field {
+  --blueprint-grid: var(--theme-drawing-grid);
+  background-color: var(--theme-drawing);
+  color: var(--theme-drawing-edge);
+}
+[data-theme="dark"] .blueprint-projects .project-preview figcaption {
+  background: var(--theme-elevated);
+  border-color: var(--theme-rule);
+  color: var(--theme-muted);
+}
+[data-theme="dark"] .blueprint-projects .project-index .blueprint-thumbnail,
+[data-theme="dark"] .spatial-blueprint :is(.blueprint-scenario-drawing,.scenario-record-drawing,.object-library-drawing) {
+  background-color: var(--theme-drawing);
+}
+[data-theme="dark"] .spatial-blueprint .blueprint-scenarios .blueprint-scenario[aria-pressed="true"] {
+  background: var(--theme-selected);
+  border-color: #718acc;
+}
+[data-theme="dark"] .project-drawing-floor { fill: var(--theme-drawing-plane); stroke: var(--theme-drawing-line); }
+[data-theme="dark"] .project-drawing-wire { stroke: var(--theme-drawing-line); }
+[data-theme="dark"] :is(.project-drawing-object,.project-drawing-structure) { stroke: var(--theme-drawing-edge); }
+[data-theme="dark"] .project-drawing-object .project-face-top { fill: var(--theme-drawing-top); }
+[data-theme="dark"] .project-drawing-object .project-face-light { fill: var(--theme-drawing-lit); }
+[data-theme="dark"] .project-drawing-object .project-face-dark { fill: var(--theme-drawing-side); }
+[data-theme="dark"] .spatial-blueprint :is(.blueprint-creation,.scenario-register) .drawing-floor {
+  fill: var(--theme-drawing-plane);
+  stroke: var(--theme-drawing-line);
+}
+[data-theme="dark"] .spatial-blueprint :is(.blueprint-creation,.scenario-register) .drawing-wire { stroke: var(--theme-drawing-edge); }
+
+[data-theme="dark"] .instrument-studio {
+  --instrument-paper: var(--theme-panel);
+  --instrument-ink: var(--theme-text);
+  --instrument-rule: var(--theme-rule);
+  --instrument-selected: var(--theme-selected);
+}
+[data-theme="dark"] .spatial-blueprint .instrument-studio :is(.viewport-toolbar,.studio-left > .tabs) { background: var(--theme-elevated); }
+[data-theme="dark"] .spatial-blueprint .instrument-studio .viewport-toolbar .tool-group { border-color: var(--theme-rule); }
+[data-theme="dark"] .spatial-blueprint .instrument-studio .viewport-toolbar .tool-group[aria-label="Viewport views"] { background: #141a26; }
+[data-theme="dark"] .spatial-blueprint .instrument-studio :is(.viewport-toolbar button.active,.studio-left > .tabs button[aria-pressed="true"]) {
+  background: var(--theme-selected);
+  border-color: #718acc;
+  color: var(--color-selected-text);
+}
+[data-theme="dark"] .spatial-blueprint .instrument-studio .viewport-toolbar button:not(.active):hover,
+[data-theme="dark"] .instrument-studio .scene-entry-actions button:hover { background: var(--color-hover); }
+[data-theme="dark"] .instrument-studio :is(.tool-caption,.scene-heading small,.object-entry-type span,.inspector-object-id) {
+  color: var(--theme-muted);
+}
+[data-theme="dark"] .spatial-blueprint .instrument-studio .object-entry-status { color: var(--color-success); }
+[data-theme="dark"] .spatial-blueprint .instrument-studio .object-entry-status[data-alert="true"] { color: var(--color-warning); }
+[data-theme="dark"] .spatial-blueprint .studio.instrument-studio .scene-entry.selected .object-row { color: var(--color-selected-text); }
+[data-theme="dark"] .instrument-studio .inspector-placement { background: var(--theme-elevated); }
+[data-theme="dark"] .instrument-studio .inspector-placement :is(input:not([type="checkbox"]),select) { background: var(--theme-input); }
+[data-theme="dark"] .spatial-blueprint .studio dialog { color-scheme: dark; }
+[data-theme="dark"] .studio .top-view { background: var(--theme-drawing); }
+[data-theme="dark"] .top-view pattern path { stroke: var(--theme-drawing-line); opacity: .42; }
+[data-theme="dark"] .top-view svg > :is(polygon,rect)[fill="#f6fafa"] { fill: var(--theme-drawing-plane); }
+[data-theme="dark"] .top-view svg > :is(polygon,rect)[stroke="#6d969a"] { stroke: var(--theme-drawing-line); }
+[data-theme="dark"] .top-view text[fill="#086d70"] { fill: var(--color-success); }
+[data-theme="dark"] .top-view text[fill="#783181"] { fill: #f0b8f2; }
+
+[data-theme="dark"] .spatial-blueprint .sketch-grid { background: var(--theme-drawing); }
+[data-theme="dark"] .sketch-grid pattern path { stroke: var(--theme-drawing-line); opacity: .45; }
+[data-theme="dark"] .sketch-grid text[data-vertex-label] { fill: var(--theme-text); paint-order: stroke; stroke: var(--theme-drawing); stroke-width: 2px; }
+[data-theme="dark"] .sketch-grid :is(polygon,polyline)[stroke="#12897f"] { stroke: #8edac8; }
+[data-theme="dark"] .sketch-grid polygon[fill="#18a69b22"] { fill: #53b5a435; }
+[data-theme="dark"] .plan-import .sketch-grid :is(polygon,polyline)[stroke="#12897f"] { stroke: #4c7aea; }
+[data-theme="dark"] :is(dialog.bulk-import,.furniture-modal) { background: var(--theme-panel); border-color: var(--theme-rule); color: var(--theme-text); }
+[data-theme="dark"] :is(dialog.bulk-import,.furniture-modal)::backdrop { background: #080c16bf; }
+[data-theme="dark"] :is(.model-file-drop,.bulk-table th) { background: var(--theme-elevated); }
+[data-theme="dark"] :is(.furniture-modal .model-facts,.shape-metrics) :is(dt,dd) { color: var(--theme-muted); }
+[data-theme="dark"] .shape-preview.invalid { color: var(--color-danger); background: var(--color-danger-bg); }
+
+
+[data-theme="dark"] .spatial-blueprint .shape-preview > span { color: var(--theme-text); }
+[data-theme="dark"] .spatial-blueprint .field input[type=color] { background-color: var(--theme-input); border-color: var(--theme-control); }
+[data-theme="dark"] .spatial-blueprint .primary:disabled {
+  background: var(--theme-elevated);
+  border-color: var(--theme-rule);
+  color: var(--color-text-disabled);
+  opacity: 1;
+}
+[data-theme="dark"] .blueprint-scenario-drawing :is(.drawing-wire polyline,.drawing-wire polygon,.drawing-floor),
+[data-theme="dark"] .scenario-record-drawing :is(.drawing-wire polyline,.drawing-wire polygon,.drawing-floor) {
+  vector-effect: non-scaling-stroke;
+  stroke-width: .55px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .spatial-blueprint :is(.topbar,.blueprint-feature-copy,.studio-header,.viewport-toolbar),
+  :is(.furniture-modal,dialog.bulk-import) {
+    transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+  }
+}

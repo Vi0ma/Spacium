@@ -1,3 +1,4 @@
+import { ThemeToggle } from '../ui/theme';
 import {useEffect, useRef, useState} from 'react';
 import {columns, dimensions, fileLimit, previewImport, rowLimit, weights, type Sheet} from './bulkImport';
 import './bulkImport.css';
@@ -89,7 +90,7 @@ export function BulkImportDialog({existing, onClose, onConfirm}: Props) {
 
   return <dialog ref={dialog} className="bulk-import" aria-labelledby="bulk-import-heading"
     onCancel={event => {event.preventDefault(); onClose();}} onKeyDown={event => event.stopPropagation()}>
-    <h2 id="bulk-import-heading">Import Excel / CSV</h2>
+    <header className="bulk-import-header"><h2 id="bulk-import-heading">Import Excel / CSV</h2><span>.xlsx / .csv</span><ThemeToggle compact/></header>
     <p>Each quantity creates that many independent packages. The weight applies to each package.</p>
     <div className="bulk-import-fields">
       <label className="field">Spreadsheet<input type="file" accept=".csv,.xlsx" onChange={event => {
@@ -112,7 +113,12 @@ export function BulkImportDialog({existing, onClose, onConfirm}: Props) {
     {busy && <p role="status">Reading spreadsheet on this device…</p>}
     {error && <p role="alert" className="bulk-error">{error}</p>}
     {preview && <>
-      <p role="status" className="bulk-summary"><strong>{preview.rows.length} spreadsheet rows</strong> · <strong>{preview.packages} packages</strong> · <strong>{preview.totalGrams / 1000} kg total</strong> · {preview.validCount} valid rows · {preview.rows.length - preview.validCount} invalid rows</p>
+      <div role="status" className="bulk-summary">
+        <span><strong>{preview.rows.length}</strong> spreadsheet rows</span>
+        <span><strong>{preview.packages}</strong> package instances</span>
+        <span><strong>{preview.totalGrams / 1000} kg</strong> total weight</span>
+        <span>{preview.validCount} valid / {preview.rows.length - preview.validCount} invalid rows</span>
+      </div>
       {preview.limitError && <p role="alert" className="bulk-error">{preview.limitError}</p>}
       {preview.validCount !== preview.rows.length && <p className="bulk-error">Correct every invalid row and select the file again. Counts and weight cover the valid rows.</p>}
       <div className="bulk-table" tabIndex={0} role="region" aria-label="Package preview">

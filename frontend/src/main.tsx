@@ -9,6 +9,9 @@ import { Library } from './pages/Library';
 import { Loading } from './components';
 import './product.css';
 import './ui/blueprint.css';
+import './ui/rollout.css';
+import './ui/themes.css';
+import { ThemeProvider } from './ui/theme';
 import {SessionGate} from './auth';
 import {Organizations} from './pages/Organizations';
 const FurnitureLibrary=lazy(()=>import('./furniture/FurnitureLibrary').then(m=>({default:m.FurnitureLibrary})));
@@ -16,5 +19,5 @@ const ShapeStudio=lazy(()=>import('./shapes/ShapeStudio').then(m=>({default:m.Sh
 const Studio=lazy(()=>import('./studio/Studio').then(m=>({default:m.Studio})));
 const client=new QueryClient({defaultOptions:{queries:{retry:1,staleTime:15000}}});
 const studio=<Suspense fallback={<Loading/>}><Studio/></Suspense>;
-const router=createBrowserRouter([{element:<SessionGate><App/></SessionGate>,children:[{index:true,element:<Dashboard/>},{path:'projects',element:<ProjectList/>},{path:'projects/new',element:<CreateProject/>},{path:'scenarios',element:<Scenarios/>},{path:'library',element:<Library/>},{path:'furniture',element:<Suspense fallback={<Loading/>}><FurnitureLibrary/></Suspense>},{path:'shapes',element:<Suspense fallback={<Loading/>}><ShapeStudio/></Suspense>},{path:'studio',element:studio},{path:'studio/:id',element:studio},{path:'settings',element:<SettingsPage/>},{path:'organization',element:<Organizations/>},{path:'*',element:<p>Page not found. Choose a page from the navigation.</p>}]}]);
-ReactDOM.createRoot(document.getElementById('root')!).render(<React.StrictMode><QueryClientProvider client={client}><RouterProvider router={router}/></QueryClientProvider></React.StrictMode>);
+const router=createBrowserRouter([{element:<SessionGate><App/></SessionGate>,children:[{index:true,element:<Dashboard/>},{path:'projects',element:<ProjectList/>},{path:'projects/new',element:<CreateProject/>},{path:'scenarios',element:<Scenarios/>},{path:'library',element:<Library/>},{path:'furniture',element:<Suspense fallback={<Loading/>}><FurnitureLibrary/></Suspense>},{path:'shapes',element:<Suspense fallback={<Loading/>}><ShapeStudio/></Suspense>},{path:'studio',element:studio},{path:'studio/:id',element:studio},{path:'settings',element:<SettingsPage/>},{path:'organization',element:<Organizations/>},{path:'*',element:<section className="route-missing"><h1>Page not found</h1><p>Use the workspace navigation to return to an available screen.</p></section>}]}]);
+ReactDOM.createRoot(document.getElementById('root')!).render(<React.StrictMode><QueryClientProvider client={client}><ThemeProvider><RouterProvider router={router}/></ThemeProvider></QueryClientProvider></React.StrictMode>);

@@ -1,3 +1,4 @@
+import { ThemeToggle } from './theme';
 ﻿import { useLayoutEffect, useRef, type ReactNode } from 'react';
 
 export function Modal({ label, onClose, children, className = '' }: {
@@ -16,5 +17,5 @@ export function Modal({ label, onClose, children, className = '' }: {
   return <dialog ref={ref} className={`furniture-modal ${className}`} aria-label={label} onCancel={event => {
     event.preventDefault();
     onClose();
-  }}>{children}</dialog>;
+  }}><div className="theme-dialog-tools"><ThemeToggle compact/></div>{children}</dialog>;
 }

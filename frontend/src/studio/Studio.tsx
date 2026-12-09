@@ -1,5 +1,6 @@
 import './fullscreen.css';
 import './instrument.css';
+import {ThemeToggle} from '../ui/theme';
 import {useStudioImmersion} from './useStudioImmersion';
 import {FullscreenButton,ImmersiveActions} from './ImmersiveActions';
 import {FurnitureCatalog} from '../furniture/FurnitureLibrary';
@@ -118,6 +119,7 @@ export function Studio(){
     <div className="studio-actions">
       <button className="optimize-button" disabled={readOnly||!!drag} onClick={()=>optimization.optimize(draft)}><Sparkles size={17}/>{optimization.pending?'Optimizing…':'Optimize Space'}</button>
       <button className="primary save-project" disabled={saveDisabled||mutation.isPending} onClick={()=>mutation.mutate({submitted:draft,source:draft})}><Save size={17}/>{mutation.isPending?'Saving…':'Save project'}</button>
+      {!immersion.active&&<ThemeToggle/>}
     </div></header>
     {blocker.state==='blocked'&&<div className="notice" role="alert"><strong>You have unsaved changes.</strong><p>Leave this project and discard your edits or preview?</p><button disabled={mutation.isPending} onClick={()=>blocker.proceed()}>Discard & leave</button><button className="primary" onClick={()=>blocker.reset()}>Keep editing</button></div>}
     {mutation.isError&&<ErrorState error={mutation.error}/>}

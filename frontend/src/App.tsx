@@ -1,3 +1,4 @@
+import { ThemeToggle } from './ui/theme';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { Box, LayoutDashboard, FolderOpen, Cuboid, Layers3, Package, FlaskConical, Armchair, Settings, Menu, X, Building2, PanelLeftOpen, PanelLeftClose } from 'lucide-react';
 import { useState } from 'react';
@@ -33,7 +34,7 @@ export function App() {
   const page = groups.flatMap(group => group.links).find(({ to }) =>
     pathname === to || (to !== '/' && pathname.startsWith(to + '/'))
   );
-  return <div className={blueprint ? 'app-shell spatial-blueprint' + (workspace && !railExpanded ? ' compact-studio-rail' : '') : 'app-shell'} onKeyDown={event => {
+  return <div className={blueprint ? 'app-shell spatial-blueprint' + (workspace && !railExpanded ? ' compact-studio-rail' : '') : 'app-shell spatial-blueprint spatial-rollout'} onKeyDown={event => {
     if (open && event.key === 'Escape') {
       setOpen(false);
       document.getElementById('navigation-toggle')?.focus();
@@ -77,6 +78,7 @@ export function App() {
             if (!open) requestAnimationFrame(() => document.querySelector<HTMLElement>('.sidebar-close')?.focus());
           }}><Menu size={20} /></button>
         <div className="breadcrumb">Workspace <span aria-hidden="true">/</span> <strong>{page?.label ?? 'Overview'}</strong></div>
+        <ThemeToggle/>
       </header>
       <main id="workspace-content" tabIndex={-1} className={workspace ? 'content studio-content' : 'content'}>
         {hasOrganization || pathname === '/organization' ? <Outlet /> : <div className="empty">
@@ -89,4 +91,16 @@ export function App() {
   </div>;
 }
 
-export function SettingsPage(){return <><PageTitle eyebrow="WORKSPACE" title="Settings" description="Local development configuration and geometric conventions."/><section className="panel creation"><h2>Units & coordinates</h2><p>Dimensions and positions use integer millimeters. Weights use integer grams.</p><p>X = width, Y = vertical height, Z = depth. The floor is Y = 0. Positions identify minimum corners of the derived object envelopes.</p><h2>Local connection</h2><p>The frontend calls /api through the Vite development proxy to 127.0.0.1:8080. Configure database credentials through backend environment variables. See README.md for exact PowerShell commands.</p><h2>Milestone scope</h2><p>One working arrangement per project. Optimization uses a deterministic heuristic with full-footprint support, weight and orientation constraints. Organization memberships, session authentication and role permissions protect each workspace. Physical stability and report generation are not implemented.</p></section></>}
+export function SettingsPage() {
+  return <>
+    <PageTitle eyebrow="" title="Settings" description="Local development configuration and geometric conventions."/>
+    <div className="settings-register">
+      <section><h2>Units &amp; coordinates</h2><div>
+        <dl className="coordinate-reference"><div><dt>X</dt><dd>Width</dd></div><div><dt>Y</dt><dd>Vertical height</dd></div><div><dt>Z</dt><dd>Depth</dd></div></dl>
+        <p>Dimensions and positions use integer millimeters. Weights use integer grams. The floor is Y = 0. Positions identify minimum corners of the derived object envelopes.</p>
+      </div></section>
+      <section><h2>Local connection</h2><div><p>The frontend calls <code>/api</code> through the Vite development proxy to <code>127.0.0.1:8080</code>. Configure database credentials through backend environment variables. See README.md for the PowerShell commands.</p></div></section>
+      <section><h2>Milestone scope</h2><div><p>One working arrangement per project. Optimization uses a deterministic heuristic with full-footprint support, weight and orientation constraints. Organization memberships, session authentication and role permissions protect each workspace. Physical stability and report generation are not implemented.</p></div></section>
+    </div>
+  </>;
+}

@@ -58,7 +58,7 @@ export function PlanImport({space,onConfirm,onCancel}:{onCancel:()=>void}&Import
   return <section className="plan-import" aria-label="Import 2D Plan">
     <div className="space-builder-heading"><h2>Import 2D Plan</h2><button type="button" onClick={onCancel}>Cancel import</button></div>
     <p className="plan-help">For a PDF, calibrate the scale with two points at a known distance, then trace the room boundary manually. For a DXF, select a supported closed contour and verify its scale.</p>
-    <label className="field">PDF or DXF file<input type="file" accept=".pdf,.dxf" onChange={e=>{
+    <label className="field plan-file">1. Select a PDF or DXF file<input type="file" accept=".pdf,.dxf" onChange={e=>{
       setLoaded(undefined);setFailure(undefined);setFile(e.currentTarget.files?.[0]);
     }}/></label>
     {file&&!plan&&!error&&<p role="status">Opening plan…</p>}
@@ -79,6 +79,7 @@ function DxfBoundary({drawing,space,onConfirm}:{drawing:Drawing}&ImportProps) {
   const path=[...drawing.paths,...outline].map(points=>'M'+points.map(p=>`${p.x-x},${p.z-z}`).join(' L')).join(' ');
   const scale=Number(distance)*unitMm(unit);
   return <>
+    <h3 className="plan-stage">2. Choose a contour and verify scale</h3>
     <div className="plan-controls">
       <label className="field">Room boundary<select value={index} onChange={e=>setIndex(Number(e.target.value))}>
         {drawing.contours.map((c,i)=><option key={i} value={i}>Contour {i+1} · {c.layer} · {c.vertices.length} vertices</option>)}
@@ -144,6 +145,7 @@ function PdfPage({document,page,space,onConfirm}:{document:PDFDocumentProxy;page
   if(error)return <p role="alert" className="notice error">{error}</p>;
   if(!image)return <p role="status">Rendering PDF page…</p>;
   return <>
+    <ol className="plan-stages" start={2}><li aria-current={picking?'step':undefined}>Calibrate scale</li><li aria-current={!picking?'step':undefined}>Trace boundary</li></ol>
     <div className="plan-controls">
       <DistanceField label="Measured distance" distance={distance} setDistance={setDistance} unit={unit} setUnit={setUnit}/>
       <label className="field">Plan opacity<input type="range" min=".1" max="1" step=".05" value={opacity} onChange={e=>setOpacity(Number(e.target.value))}/></label>
@@ -180,7 +182,7 @@ function Confirmation({space,points,scale,onConfirm}:{points:Vertex[];scale?:num
   const result=points.length?importedSpace(space,points,scale??0):undefined;
   const confirmed=result?.space;
   const errors=result?.errors??[];
-  return <div className="plan-confirm">
+  return <div className="plan-confirm"><h3>Confirm floorplan</h3>
     {confirmed&&!errors.length&&<p role="status"><strong>{confirmed.size.width/1000} m × {confirmed.size.depth/1000} m · {(floorArea(confirmed)/1e6).toFixed(3)} m²</strong></p>}
     {errors.length>0&&<p className="notice error" role="alert">{errors.join(' ')}</p>}
     <button type="button" className="primary" disabled={!confirmed||errors.length>0} onClick={()=>confirmed&&onConfirm(confirmed)}>Use this floorplan</button>

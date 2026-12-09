@@ -24,6 +24,8 @@
 .comparison-card label { display: flex; gap: .4rem; align-items: center; font-weight: 650; cursor: pointer; }
 .comparison-card input { accent-color: #087b86; }
 .comparison-card p { font-size: .82rem; margin: 0; }
+.comparison-card h3 { font-weight: 650; }
+.comparison-card[data-invalid="true"] .comparison-object { fill-opacity: .62; }
 .comparison-plan { display: block; width: 100%; height: clamp(8rem, 21vh, 14rem); }
 .comparison-floor { fill: #fff; stroke: #6d969a; stroke-width: 1.5; }
 .comparison-zone { fill: #fce1af; stroke: #a86110; stroke-dasharray: 5 3; stroke-width: 1; }
@@ -34,4 +36,4 @@
 .proposal-comparison caption { text-align: start; font-weight: 650; padding-bottom: .35rem; }
 .proposal-comparison th, .proposal-comparison td { border-bottom: 1px solid #dce5e8; text-align: start; padding: .45rem .6rem; }
 .proposal-comparison th[data-selected="true"], .proposal-comparison td[data-selected="true"] { background: #edf7f7; }
-.proposal-comparison-actions { display: flex; justify-content: end; margin-top: .8rem; padding: 0; }
+.proposal-comparison-actions { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: end; margin-top: .8rem; padding: 0; }

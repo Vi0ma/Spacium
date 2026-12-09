@@ -25,6 +25,7 @@ import { SceneExplorer } from './SceneExplorer';
 import { ObjectProperties } from './ObjectProperties';
 import { OptimizationPanel } from './OptimizationPanel';
 import { useOptimizationPreview } from './useOptimizationPreview';
+import {inspectionProject,type InspectionSide} from './comparison/beforeAfterModel';
 import {useCatalogDrag,itemTemplate} from './catalogDrag';
 import {MeasurementPanel} from './MeasurementOverlay';
 import {TopView} from './TopView';
@@ -47,6 +48,9 @@ export function Studio(){
   const library=useLibrary(),{project:draft,selected,dirty,load,patch,select,drag,notice}=useEditor();
   const catalog=useCatalogDrag(),view=useTools(s=>s.view),mode=useTools(s=>s.mode);
   const optimization=useOptimizationPreview(id,organization);
+  const [inspection,setInspection]=useState<{source:Project;side:InspectionSide}|null>(null);
+  const inspectionSide=inspection&&inspection.source===optimization.preview?.source?inspection.side:null;
+  useEffect(()=>{if(inspection&&!inspectionSide)setInspection(null);},[inspection,inspectionSide]);
   const [labels,setLabels]=useState(false),[grid,setGrid]=useState(true),[axes,setAxes]=useState(false),[reset,setReset]=useState(0),[tab,setTab]=useState<'objects'|'library'|'shapes'|'furniture'>('objects'),[saved,setSaved]=useState(false);
   const mutation=useMutation({
     mutationFn:({submitted}:{submitted:Project;source:Project;organizationId:string})=>api.save(submitted.id,submitted),
@@ -71,7 +75,7 @@ export function Studio(){
   useEffect(()=>()=>{useEditor.getState().endDrag(true);useCatalogDrag.getState().clear();useEditor.getState().clear();},[]);
   useEffect(()=>{useSpaceUI.getState().reset();setLabels(false);useTools.getState().reset();useCatalogDrag.getState().clear();},[id,organization]);
   useEffect(()=>{const assetId=params.get('furniture');if(!assetId||!canEdit||draft?.id!==id||incoming.current===id+assetId)return;incoming.current=id+assetId;const scope=useSession.getState().session?.activeOrganizationId;setParams({}, {replace:true});void furnitureApi.get(assetId).then(a=>{if(useEditor.getState().project?.id===id&&scope===useSession.getState().session?.activeOrganizationId)addFurniture(furnitureInstance(a));}).catch(e=>useEditor.setState({notice:(e as Error).message}));},[draft?.id,id,params,canEdit]);
-  const sourceProject=optimization.selected?.proposed||draft;
+  const sourceProject=inspectionSide&&optimization.preview?inspectionProject(optimization.preview,inspectionSide):optimization.selected?.proposed||draft;
   const model=usePlacementModel(sourceProject,drag);
   if(!id)return <Empty><h2>Choose a project for the studio</h2><p>Open an existing space or create a new project.</p><Link className="button primary" to="/projects">Browse projects</Link></Empty>;
   if(switching||query.isPending||(!draft&&!query.isError))return <Loading/>;
@@ -112,8 +116,12 @@ export function Studio(){
   const saveDisabled=readOnly||!!drag||!!errors.length||!project.name.trim();
   const clean=immersion.active&&immersion.clean;
   function resetCamera(){useEditor.setState({focusRequest:null});setReset(n=>n+1);}
-  function cancel(){optimization.clear();mutation.reset();}
-  function inspectProposal(){
+  function cancel(){setInspection(null);optimization.clear();mutation.reset();}
+  function showInspection(side?:InspectionSide){
+    setInspection(side&&optimization.preview?{source:optimization.preview.source,side}:null);
+  }
+  function inspectProposal(side?:InspectionSide){
+    showInspection(side);
     useTools.getState().set({view:'perspective',mode:'select',guides:[]});
     requestAnimationFrame(()=>viewport.current?.focus());
   }
@@ -135,7 +143,13 @@ export function Studio(){
     {mixed&&<div className="notice" role="status">Mixed-shape optimization uses actual polygon footprints and conservative 64-sided cylinder footprints. Custom shapes stay upright on the floor and cannot support cargo.</div>}
     {optimization.error&&<ErrorState error={optimization.error}/>}
     {optimization.pending&&<div className="notice" role="status">Calculating supported placements using the current editor inventory. The saved project is unchanged.</div>}
-    {optimization.preview&&optimization.selected&&<OptimizationPanel key={optimization.preview.context.requestId} preview={optimization.preview} selected={optimization.selected} saving={saving} onSelect={optimization.select} onCancel={cancel} onInspect={inspectProposal} onAccept={()=>{const selection=optimization.acceptance();if(selection&&!saving)mutation.mutate(selection);}}/>}
+    {optimization.preview&&optimization.selected&&<OptimizationPanel key={optimization.preview.context.requestId} preview={optimization.preview} selected={optimization.selected} saving={saving} inspectingBefore={inspectionSide==='before'} onSelect={optimization.select} onCancel={cancel} onInspect={inspectProposal} onAccept={()=>{const selection=optimization.acceptance();if(selection&&!saving)mutation.mutate(selection);}}/>}
+    {inspectionSide&&<div className="notice optimization-inspection" role="group" aria-label="Before / After inspection">
+      <p role="status">{inspectionSide==='before'?'Viewing Before · read-only draft snapshot':'Viewing After · selected optimized arrangement'}</p>
+      <button aria-pressed={inspectionSide==='before'} onClick={()=>showInspection('before')}>Show Before</button>{' '}
+      <button aria-pressed={inspectionSide==='after'} onClick={()=>showInspection('after')}>Show After</button>{' '}
+      <button onClick={()=>showInspection()}>End inspection</button>
+    </div>}
 
     {project.space.definition&&<StudioSpace space={project.space} readOnly={readOnly||!!drag}/>}
     <ModelStatus/><SceneBudget boxes={draft.objects}/>

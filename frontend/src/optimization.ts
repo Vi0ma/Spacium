@@ -46,8 +46,8 @@ export function previewProject(original:Project,result:OptimizationResult,batche
   const objects=known.map(box=>{const proposed=byId.get(box.id)!;byId.delete(box.id);return mergePose(box,proposed);});
   return {...original,objects:[...objects,...[...byId.values()].sort((a,b)=>a.id.localeCompare(b.id))]};
 }
-export function beforeMetrics(project:Project):OptimizationMetrics|null {
-  if(validate(project.space,project.objects).length)return null;
+export function beforeMetrics(project:Project,errors=validate(project.space,project.objects)):OptimizationMetrics|null {
+  if(errors.length)return null;
   const placed=project.objects.filter(b=>!b.unplaced);
   const available=floorVolume(project.space),used=placed.reduce((sum,b)=>sum+shapeVolume(definitionFor(b)),0);
   const weight=placed.reduce((sum,b)=>sum+b.weightGrams,0);

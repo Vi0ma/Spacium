@@ -8,8 +8,9 @@ const require=createRequire(new URL('../.local/browser/package.json',import.meta
 const {chromium,expect:playwrightExpect}=require('@playwright/test');
 const expect=playwrightExpect.configure({timeout:20000});
 const base=process.env.BASE_URL ?? 'http://127.0.0.1:15117';
-const compare=process.argv.includes('--compare');
-const evidence=new URL(compare?'../.local/p1.2/evidence/':'../.local/p1.1/frontend-evidence/',import.meta.url);
+const beforeAfter=process.argv.includes('--before-after');
+const compare=beforeAfter||process.argv.includes('--compare');
+const evidence=new URL(beforeAfter?'../.local/p1.3/evidence/':compare?'../.local/p1.2/evidence/':'../.local/p1.1/frontend-evidence/',import.meta.url);
 const artifact=name=>fileURLToPath(new URL(name,evidence));
 const scenarioFixture=JSON.parse(await readFile(new URL('../samples/optimization/previews-three-input.json',import.meta.url),'utf8'));
 await mkdir(evidence,{recursive:true});
@@ -55,7 +56,38 @@ async function capture(page,name) {
   diagnostics.screenshots.push(name);
 }
 const comparisonDialog=page=>page.getByRole('dialog',{name:'Compare arrangements'});
+const beforeAfterDialog=page=>page.getByRole('dialog',{name:'Before / After',exact:true});
 const afterPaint=page=>page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
+async function changedPixels(page,first,second) {
+  return page.evaluate(async images=>{
+    const [a,b]=await Promise.all(images.map(async base64=>createImageBitmap(await (await fetch('data:image/png;base64,'+base64)).blob())));
+    if(a.width!==b.width||a.height!==b.height)return 1;
+    const context=new OffscreenCanvas(a.width,a.height).getContext('2d',{willReadFrequently:true});
+    context.drawImage(a,0,0);
+    const original=context.getImageData(0,0,a.width,a.height).data;
+    context.drawImage(b,0,0);
+    const actual=context.getImageData(0,0,a.width,a.height).data;
+    let different=0;
+    for(let index=0;index<original.length;index+=4) {
+      if(Math.max(Math.abs(original[index]-actual[index]),Math.abs(original[index+1]-actual[index+1]),
+        Math.abs(original[index+2]-actual[index+2]))>12)different++;
+    }
+    return different/(a.width*a.height);
+  },[first.toString('base64'),second.toString('base64')]);
+}
+async function openBeforeAfter(page,workload,trigger=button(page,'Before / After')) {
+  const start=performance.now();
+  await trigger.click();
+  const dialog=beforeAfterDialog(page);
+  await expect(dialog.getByRole('img',{name:'Before top view'})).toBeVisible();
+  await expect(dialog.getByRole('img',{name:'After top view'})).toBeVisible();
+  await afterPaint(page);
+  diagnostics.comparison.push({workload,action:'before / after open and paint',ms:performance.now()-start,
+    footprints:await dialog.locator('[data-comparison-object]').count()});
+  const frames=await dialog.locator('.comparison-plan').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('viewBox')));
+  assert.equal(new Set(frames).size,1);
+  return dialog;
+}
 async function openComparison(page,workload,count) {
   const start=performance.now();
   await button(page,'Compare arrangements').click();
@@ -181,14 +213,63 @@ try {
   if(compare) {
     await openComparison(page,'TRUCK · 3 objects',3);
     await compareSelection(page,'TRUCK · 3 objects',3);
-    await button(page,'Inspect selected in 3D').click();
+    if(beforeAfter) {
+      const dialog=await openBeforeAfter(page,'TRUCK · 3 objects',comparisonDialog(page).getByRole('button',{name:'Before / After',exact:true}));
+      await expect(dialog.getByLabel('Arrangement proposal')).toHaveValue('proposal-3');
+      const beforeSvg=dialog.getByRole('img',{name:'Before top view'});
+      const afterSvg=dialog.getByRole('img',{name:'After top view'});
+      const original=await beforeSvg.innerHTML(), third=await afterSvg.innerHTML();
+      await dialog.getByLabel('Arrangement proposal').selectOption('proposal-2');
+      assert.equal(await beforeSvg.innerHTML(),original);
+      assert.notEqual(await afterSvg.innerHTML(),third);
+      await dialog.getByLabel('Arrangement proposal').selectOption('proposal-3');
+      await expect(dialog.getByRole('row',{name:/Gross volume utilization/})).toContainText('+13.33 pp');
+      await capture(page,'before-after-truck-2d.png');
+      await button(page,'Inspect Before in 3D').click();
+      const inspection=page.getByRole('group',{name:'Before / After inspection'});
+      await expect(inspection.getByRole('status')).toContainText('Viewing Before');
+      const canvas=page.locator('canvas');
+      await canvas.scrollIntoViewIfNeeded();
+      const originalCanvas=await canvas.elementHandle();
+      const area=await canvas.boundingBox();
+      const defaultCamera=await canvas.screenshot();
+      await page.mouse.move(area.x+area.width*0.55,area.y+area.height*0.45);
+      await page.mouse.down({button:'left'});
+      await page.mouse.move(area.x+area.width*0.68,area.y+area.height*0.51,{steps:10});
+      await page.mouse.up({button:'left'});
+      await expect.poll(async()=>{
+        const first=await canvas.screenshot();
+        await afterPaint(page);
+        return (await canvas.screenshot()).equals(first);
+      }).toBe(true);
+      const beforeImage=await canvas.screenshot();
+      const orbitDifference=await changedPixels(page,defaultCamera,beforeImage);
+      assert.ok(orbitDifference>0.02,'The test must move the camera before checking preservation');
+      await capture(page,'before-truck-3d.png');
+      const started=performance.now();
+      await inspection.getByRole('button',{name:'Show After'}).click();
+      await expect(inspection.getByRole('status')).toContainText('Viewing After');
+      await afterPaint(page);
+      diagnostics.comparison.push({workload:'TRUCK · 3 objects',action:'toggle 3D and paint',ms:performance.now()-started});
+      await expect(canvas).toHaveCount(1);
+      assert.ok(await originalCanvas.evaluate(node=>node.isConnected));
+      await capture(page,'after-truck-3d.png');
+      await inspection.getByRole('button',{name:'Show Before'}).click();
+      let restoredDifference;
+      await expect.poll(async()=>{
+        restoredDifference=await changedPixels(page,beforeImage,await canvas.screenshot());
+        return restoredDifference;
+      }).toBeLessThan(0.01);
+      diagnostics.cameraCheck={orbitDifference,restoredDifference};
+      await expect(selector(page)).toHaveValue('proposal-3');
+    } else await button(page,'Inspect selected in 3D').click();
     await expect(comparisonDialog(page)).toHaveCount(0);
     await expect(button(page,'3D Perspective')).toHaveAttribute('aria-pressed','true');
-    await expect(page.getByLabel('Arrangement viewport')).toBeFocused();
+    if(!beforeAfter)await expect(page.getByLabel('Arrangement viewport')).toBeFocused();
     await expect(selector(page)).toHaveValue('proposal-3');
   } else await selector(page).selectOption('proposal-3');
   const save=saveResponse(page,truck);
-  await button(page,'Accept & save arrangement').click();
+  await button(page,beforeAfter?'Accept & save optimized arrangement':'Accept & save arrangement').click();
   const packed=await json(await save);
   const selected=acceptedPreview.proposals[2].result;
   assert.equal(packed.version,truck.version+1);
@@ -198,6 +279,28 @@ try {
   await expect(page.locator('.object-row.unplaced')).toHaveCount(0);
   assert.deepEqual(await json(await api(page,'/projects/'+packed.id)),packed);
   diagnostics.checks.push('Only the selected proposal is saved and reopened with the updated version');
+  if(beforeAfter) {
+    const invalid=await create(page,'TRUCK',truck.space,initial.proposals[0].result.placements);
+    await open(page,invalid);
+    await page.locator(`.scene-branch[data-object-id="${invalid.objects[1].id}"] > .scene-entry > .object-row`).click();
+    const positionX=page.locator('.editor-fieldset input[type="number"]').first();
+    await expect(positionX).toHaveValue(String(invalid.objects[1].position.x));
+    await positionX.fill('0');
+    await expect(page.getByText(/validation issue/)).toBeVisible();
+    await optimize(page,invalid,3);
+    const dialog=await openBeforeAfter(page,'TRUCK · invalid starting placement');
+    await expect(dialog.getByText(/Before is invalid/)).toBeVisible();
+    await expect(dialog.getByRole('row',{name:/Gross volume utilization/})).toContainText('Unavailable');
+    await expect(dialog.getByRole('img',{name:'Before top view'}).locator('[data-comparison-object]')).toHaveCount(3);
+    await dialog.getByText(/Original placement issues/).click();
+    await capture(page,'before-after-invalid.png');
+    await button(page,'Inspect Before in 3D').click();
+    await expect(page.getByRole('group',{name:'Before / After inspection'}).getByRole('status')).toContainText('Viewing Before');
+    await capture(page,'before-invalid-3d.png');
+    await button(page,'Cancel preview').click();
+    await expect(positionX).toHaveValue('0');
+    assert.deepEqual(await json(await api(page,'/projects/'+invalid.id)),invalid);
+  }
 
   const pallet=await create(page,'PALLET',{size:{width:40,height:40,depth:40},maxWeightGrams:1000},
     [{...scenarioFixture.objects[0],geometry:{type:'BOX',width:40,height:40,depth:40},size:{width:40,height:40,depth:40}}]);
@@ -215,6 +318,11 @@ try {
     diagnostics.fullscreen=fullscreen;
     await capture(page,'comparison-pallet-fullscreen.png');
     await button(page,'Back to Studio').click();
+    if(beforeAfter) {
+      await openBeforeAfter(page,'PALLET · fullscreen');
+      await capture(page,'before-after-fullscreen.png');
+      await button(page,'Back to Studio').click();
+    }
     await expect(page.getByLabel('Studio workspace')).toHaveAttribute('data-fullscreen-mode',fullscreen);
     await button(page,'Exit Fullscreen').click();
   }
@@ -234,6 +342,12 @@ try {
     await capture(page,'comparison-container-responsive.png');
     await button(page,'Back to Studio').click();
     await expect(selector(page)).toHaveValue('proposal-2');
+    if(beforeAfter) {
+      const narrow=await openBeforeAfter(page,'CONTAINER · 390 px');
+      assert.ok(await narrow.locator('.proposal-comparison-plans').evaluate(node=>node.scrollWidth>node.clientWidth));
+      await capture(page,'before-after-responsive.png');
+      await button(page,'Back to Studio').click();
+    }
     await page.setViewportSize({width:1500,height:1050});
   } else await selector(page).selectOption('proposal-2');
   await capture(page,'container-two-proposals.png');
@@ -323,6 +437,16 @@ try {
     await expect(dialog.getByRole('row',{name:/Estimated usable room volume/})).toBeVisible();
     await capture(page,'comparison-custom-geometry.png');
     await button(page,'Back to Studio').click();
+    if(beforeAfter) {
+      const pair=await openBeforeAfter(page,'CUSTOM · imported furniture');
+      const locked=pair.locator(`[data-comparison-object="${furniture.id}"][data-locked="true"]`);
+      await expect(locked).toHaveCount(2);
+      assert.equal(new Set(await locked.evaluateAll(nodes=>nodes.map(n=>n.getAttribute('points')))).size,1);
+      await expect(pair.locator('[data-comparison-obstacle]')).toHaveCount(2);
+      await expect(pair.locator('[data-comparison-zone]')).toHaveCount(2);
+      await capture(page,'before-after-furniture.png');
+      await button(page,'Back to Studio').click();
+    }
   }
   await button(page,'Cancel preview').click();
   diagnostics.checks.push('Concave CUSTOM has an obstacle, forbidden zone, cylinder and genuinely imported GLB with preserved locked manual yaw');
@@ -372,6 +496,14 @@ try {
     await expect(dialog.locator(`[data-comparison-object="${floor.id}"]`)).toHaveCount(0);
     await capture(page,'comparison-pallet-stack-level.png');
     await button(page,'Back to Studio').click();
+    if(beforeAfter) {
+      const pair=await openBeforeAfter(page,'PALLET · stacked load');
+      await pair.getByLabel('Object base level').selectOption('40');
+      await expect(pair.getByRole('img',{name:'After top view'}).locator(`[data-comparison-object="${raised.id}"]`)).toBeVisible();
+      await expect(pair.getByRole('img',{name:'Before top view'}).locator('[data-comparison-object]')).toHaveCount(0);
+      await capture(page,'before-after-stack.png');
+      await button(page,'Back to Studio').click();
+    }
     await button(page,'Cancel preview').click();
 
     const medium=await create(page,'CONTAINER',{size:{width:1600,height:600,depth:2600},maxWeightGrams:20000},
@@ -407,6 +539,13 @@ try {
     await expect(dialog.getByRole('status')).toContainText('shared search budget');
     await capture(page,'comparison-pallet-500.png');
     await button(page,'Back to Studio').click();
+    if(beforeAfter) {
+      const pair=await openBeforeAfter(page,'PALLET · 500 objects');
+      await expect(pair.getByRole('img',{name:'After top view'}).locator('[data-comparison-object]')).toHaveCount(500);
+      await expect(pair.getByRole('status').filter({hasText:'shared search budget'})).toBeVisible();
+      await capture(page,'before-after-pallet-500.png');
+      await button(page,'Back to Studio').click();
+    }
   }
   await button(page,'Cancel preview').click();
   diagnostics.checks.push('The real 500-instance contact cap is shown as a search status and the valid reference remains available');
@@ -420,10 +559,12 @@ try {
   await expect(button(viewer,'Optimize Space')).toBeDisabled();
   await expect(button(viewer,'Save project')).toBeDisabled();
   await expect(button(viewer,'Compare arrangements')).toHaveCount(0);
+  await expect(button(viewer,'Before / After')).toHaveCount(0);
   assert.equal((await api(viewer,'/optimizations/previews','POST',{scenario:custom.scenario,space:custom.space,objects:custom.objects})).status(),403);
   await capture(viewer,'viewer-read-only.png');
   diagnostics.checks.push('The isolated organization and VIEWER guard both UI and HTTP');
   if(compare) diagnostics.checks.push('Comparison preserves scale, object colors, stacked levels, keyboard selection, fullscreen and narrow layout');
+  if(beforeAfter) diagnostics.checks.push('Before / After preserves the original draft, switches a single camera, handles invalid layouts and saves only the selected After');
   assert.equal(diagnostics.console.filter(e=>e.type==='pageerror').length,0,JSON.stringify(diagnostics.console));
   assert.deepEqual(diagnostics.network.filter(r=>r.status>=500),[]);
   diagnostics.passed=true;

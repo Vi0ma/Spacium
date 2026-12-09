@@ -17,6 +17,26 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 @SpringBootTest @ActiveProfiles("test") @AutoConfigureMockMvc
 class FurnitureApiTest extends TenantTestSupport {
+ @Test void pluralPreviewPreservesImportedFurnitureAndRejectsItInAnotherOrganization() throws Exception {
+  var imported=upload();
+  var size=template().dimensions();
+  var ref=new Furniture.Reference(UUID.fromString(imported.path("id").asText()),size);
+  var chair=new Box(UUID.randomUUID(),"Rotated bed","BED",size,50000,Set.of(Orientation.XYZ,Orientation.ZYX),
+      false,false,Orientation.ZYX,new Position(1500,0,1500),true,false,"BED-01","",template().proxy(),null,ref,37.5);
+  var room=new Space(new Size(6000,3000,6000),1000000);
+  var payload=json.writeValueAsBytes(Map.of("scenario","TRUCK","space",room,"objects",List.of(chair)));
+  String path="/api/optimizations/previews";
+  mvc.perform(post(path).contentType("application/json").content(payload)).andExpect(status().isOk())
+      .andExpect(jsonPath("$.returnedProposals").value(1))
+      .andExpect(jsonPath("$.proposals[0].result.placements[0].furniture.assetId").value(ref.assetId().toString()))
+      .andExpect(jsonPath("$.proposals[0].result.placements[0].orientation").value("ZYX"))
+      .andExpect(jsonPath("$.proposals[0].result.placements[0].rotationYDegrees").value(37.5));
+  var other=json.readTree(mvc.perform(post("/api/organizations").contentType("application/json")
+      .content("{\"name\":\"Another P1 validation organization\"}")).andExpect(status().isCreated())
+      .andReturn().getResponse().getContentAsByteArray());
+  mvc.perform(post(path).header("X-Organization-ID",other.path("id").asText()).contentType("application/json").content(payload))
+      .andExpect(status().isNotFound());
+ }
  @Test void yawPersistsThroughSaveDuplicateAndLockedPlacementValidation()throws Exception{
   var asset=upload();var size=template().dimensions();var id=UUID.randomUUID();var ref=new Furniture.Reference(UUID.fromString(asset.path("id").asText()),size);
   var b=new Box(id,"Rotated bed","ROT",size,1000,Set.of(Orientation.XYZ,Orientation.ZYX),false,false,Orientation.XYZ,new Position(1500,0,1500),true,false,"","",template().proxy(),null,ref,37.5);

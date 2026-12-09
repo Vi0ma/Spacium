@@ -48,10 +48,10 @@ function assertIdentity(objects, expected) {
   for (const box of objects) assert.match(box.id, /^[0-9a-f-]{36}$/);
 }
 async function optimize() {
-  const pending = page.waitForResponse(r => r.url().endsWith('/api/optimizations/preview') && r.request().method() === 'POST');
+  const pending = page.waitForResponse(r => r.url().endsWith('/api/optimizations/previews') && r.request().method() === 'POST');
   await button('Optimize Space').click();
   const response = await pending;
-  const result = await json(response);
+  const result = (await json(response)).proposals[0].result;
   assert.equal(result.validation.valid, true);
   await expect(page.getByRole('region', {name: 'Optimization preview'})).toBeVisible();
   return {result, input: response.request().postDataJSON()};

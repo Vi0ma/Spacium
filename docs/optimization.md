@@ -56,6 +56,16 @@ java -jar backend\target\spacium-0.1.0-SNAPSHOT.jar --spacium.optimization.max-c
 
 Budgets are bounded and validated at startup. The heuristic does not backtrack, rearrange locked supports, or search every combination of box-face coordinates.
 
+### Multiple proposals (P1.1)
+
+`POST /api/optimizations/previews` uses the same reference construction as `/preview` and returns it first. Up to four additional strategies reuse the packer with deterministic changes to the ordering of objects, candidate positions and allowed orientations. The search stops as soon as it finds the requested number of distinct layouts. Every completed layout goes through the independent solution validator. A furniture instance with manual yaw keeps its yaw and orientation permutation.
+
+The signature includes the physical poses and unplaced inventory. Equal metrics can describe different layouts. The engine can disregard permutations of inventory items only when they have matching definitions and metadata and lack individual tracking references. Whole-scene symmetries must preserve fixed footprints and locks. For furniture, the model heading is part of the pose and mirror transformations are excluded.
+
+The reference has its historical candidate and evaluation limits. All alternative attempts share a separate evaluation budget equal to the configured reference limit and a fixed budget of 1,000,000 contact operations. The candidate cap applies to each pool in each strategy. Contact work includes wall and envelope placements, detailed vertex pairs and polygon preparations. An interrupted attempt consumes its measured budget and contributes no result. The per-layout timing covers each returned packing and validation run. Total route latency also includes transport-layer work, signature evaluation and any duplicate or abandoned attempts. See [response and budget fields](api.md#multiple-optimization-previews-p11).
+
+Run `mvn -B -ntp -Dtest=OptimizationPreviewBenchmark test` with the configured test PostgreSQL instance and bundled GLBs to measure both routes through MockMvc. The benchmark warms each endpoint, alternates three timed requests per workload and exports wall times, per-result engine timings, proposal counts, evaluation counts and budget flags. The fixtures include a concave custom room and a 500-object row. Measurements exclude socket and client-network latency.
+
 ## Testing and examples
 
 `PackingTest` covers exact fits, collisions, payload, all orientation permutations and symmetry, deterministic ties, locked geometry, floating/partial/bridged support, fragility, quantity expansion, ID conservation, invalid dimensions, budgets, large-volume arithmetic, empty inventories and 20 seeded mixed datasets. Parameterized datasets of 5, 20, 50 and 100 objects print measured timings; see `verification.md` for recorded numbers and environment.

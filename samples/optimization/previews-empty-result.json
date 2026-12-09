@@ -1,0 +1,51 @@
+{
+  "requestedProposals" : 3,
+  "returnedProposals" : 1,
+  "proposals" : [ {
+    "id" : "proposal-1",
+    "result" : {
+      "algorithm" : "EXTREME_POINT_MIXED_FOOTPRINT_V2",
+      "placements" : [ ],
+      "unplaced" : [ ],
+      "metrics" : {
+        "placedCount" : 0,
+        "unplacedCount" : 0,
+        "usedVolumeMm3" : 0.0,
+        "availableVolumeMm3" : 1800000.0,
+        "remainingVolumeMm3" : 1800000.0,
+        "utilizationPercent" : 0.0,
+        "loadedWeightGrams" : 0,
+        "remainingWeightGrams" : 1000
+      },
+      "executionTimeMs" : 0.132061,
+      "evaluatedCandidates" : 0,
+      "generatedCandidates" : 0,
+      "collisionChecks" : 0,
+      "searchLimited" : false,
+      "validation" : {
+        "valid" : true,
+        "errors" : [ ],
+        "constraints" : [ "Positive integer dimensions", "Bounds", "No overlap (face contact allowed)", "Payload capacity", "Allowed orientations", "Locked placements unchanged", "Full footprint supported by one object or floor", "Non-stackable/fragile objects cannot support cargo", "Fragile objects on floor" ],
+        "limitations" : [ "Heuristic; no global optimality guarantee", "Cylinders use a conservative circumscribed 64-gon; polygon footprints use JTS intersection with 0.000001 mm² area tolerance", "Custom shapes are upright, floor-only and cannot support cargo", "No bridging across multiple supports", "No load-bearing strength, center of gravity, axle loads or physical stability model" ]
+      },
+      "spaceMetrics" : {
+        "grossFloorAreaMm2" : 45000.0,
+        "usableFloorAreaMm2" : 45000.0,
+        "heightMm" : 40,
+        "grossVolumeMm3" : 1800000.0,
+        "usableVolumeApproxMm3" : 1800000.0,
+        "approximation" : "Rectangular envelope"
+      }
+    }
+  } ],
+  "search" : {
+    "maxCandidatePoints" : 4096,
+    "maxReferenceEvaluations" : 2000000,
+    "maxAlternativeEvaluations" : 2000000,
+    "maxAlternativeContactOperations" : 1000000,
+    "alternativeAttempts" : 0,
+    "alternativeEvaluations" : 0,
+    "alternativeContactOperations" : 0,
+    "alternativeBudgetExhausted" : false
+  }
+}

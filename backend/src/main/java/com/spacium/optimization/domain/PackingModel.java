@@ -16,4 +16,12 @@ public final class PackingModel {
     public record Result(String algorithm, List<Box> placements, List<Unplaced> unplaced,
                          Metrics metrics, double executionTimeMs, long evaluatedCandidates, long generatedCandidates, long collisionChecks,
                          boolean searchLimited, Validation validation, com.spacium.geometry.SpaceGeometry.Metrics spaceMetrics) {}
+
+    /** Alternative search counters exclude the historical reference run and include abandoned attempts. */
+    public record Proposals(List<Result> proposals, int alternativeAttempts, long alternativeEvaluations,
+                            long alternativeContactOperations, boolean alternativeBudgetExhausted) {
+        public Proposals {
+            proposals = List.copyOf(proposals);
+        }
+    }
 }

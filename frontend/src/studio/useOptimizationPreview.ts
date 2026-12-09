@@ -1,23 +1,32 @@
-import { useState } from 'react';
-import { useMutation } from '@tanstack/react-query';
-import { api } from '../api';
-import { useEditor } from '../store';
-import { previewProject } from '../optimization';
-import type { OptimizationResult, Project } from '../types';
+import {useEffect,useMemo} from 'react';
+import {useStore} from 'zustand';
+import {api} from '../api';
+import {canEditOrganization,useSession} from '../session';
+import {useEditor} from '../store';
+import {createOptimizationPreviewState,selectedProposal} from './optimizationPreviewState';
 
-export interface Preview {source:Project; proposed:Project; result:OptimizationResult}
-export function useOptimizationPreview() {
-  const [preview,setPreview]=useState<Preview|null>(null);
-  const [error,setError]=useState<Error|null>(null);
-  const mutation=useMutation({
-    mutationFn:(submitted:Project)=>api.optimize(submitted),
-    onSuccess:(result,submitted)=>{
-      if(useEditor.getState().project!==submitted){setError(new Error('The editor changed during calculation. Optimize the current draft again.'));return;}
-      try {setPreview({source:submitted,proposed:previewProject(submitted,result),result});}
-      catch(e){setError(e instanceof Error?e:new Error('Invalid optimization response'));}
+export function useOptimizationPreview(projectId?:string,organizationId?:string|null) {
+  const state=useMemo(()=>createOptimizationPreviewState(
+    {projectId:projectId??'',organizationId:organizationId??''},
+    ()=>{
+      const editor=useEditor.getState(), session=useSession.getState().session;
+      return organizationId && editor.scope===organizationId && session?.activeOrganizationId===organizationId
+        && canEditOrganization(session) && editor.project?.id===projectId ? editor.project : null;
     },
-  });
-  return {preview,error:error||mutation.error,pending:mutation.isPending,
-    optimize:(project:Project)=>{setError(null);mutation.mutate(project);},
-    clear:()=>{setPreview(null);setError(null);mutation.reset();}};
+    api.optimizePreviews,
+  ),[projectId,organizationId]);
+  useEffect(()=>{
+    const unsubscribeEditor=useEditor.subscribe(state.invalidate);
+    const unsubscribeSession=useSession.subscribe(state.invalidate);
+    state.invalidate();
+    return ()=>{unsubscribeEditor();unsubscribeSession();state.clear();};
+  },[state]);
+
+  const snapshot=useStore(state.store);
+  const preview=snapshot.status==='ready'?snapshot.preview:null;
+  return {
+    preview, selected:preview?selectedProposal(preview):null,
+    error:snapshot.status==='error'?snapshot.error:null, pending:snapshot.status==='pending',
+    optimize:state.optimize, select:state.select, acceptance:state.acceptance, clear:state.clear,
+  };
 }

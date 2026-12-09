@@ -15,6 +15,7 @@ import { Link, useBlocker, useParams, useSearchParams } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Save, Plus, CheckCircle2, Sparkles, FileSpreadsheet, Download } from 'lucide-react';
 import { api,useLibrary } from '../api';
+import {HttpError} from '../http';
 import { Empty,ErrorState,Loading } from '../components';
 import { useEditor } from '../store';
 import {usePlacementModel} from './placementModel';
@@ -38,42 +39,46 @@ import {buildImport, type previewImport} from './bulkImport';
 export function Studio(){
   const {id}=useParams(),[params,setParams]=useSearchParams(),incoming=useRef(''),client=useQueryClient();
   const organization=useSession(s=>s.session?.activeOrganizationId),canEdit=useCanEdit();
+  const switching=useSession(s=>s.switching);
   const [importTarget,setImportTarget]=useState<{projectId:string;organizationId:string}|null>(null);
-  const query=useQuery({queryKey:scopedKey('project',id),queryFn:()=>api.project(id!),enabled:!!id&&!!useSession.getState().session?.activeOrganizationId,refetchOnWindowFocus:false});
+  const query=useQuery({queryKey:scopedKey('project',id),queryFn:()=>api.project(id!),enabled:!!id&&!!organization&&!switching,refetchOnWindowFocus:false});
   const immersion=useStudioImmersion();
   const library=useLibrary(),{project:draft,selected,dirty,load,patch,select,drag,notice}=useEditor();
   const catalog=useCatalogDrag(),view=useTools(s=>s.view),mode=useTools(s=>s.mode);
-  const optimization=useOptimizationPreview();
+  const optimization=useOptimizationPreview(id,organization);
   const [labels,setLabels]=useState(false),[grid,setGrid]=useState(true),[axes,setAxes]=useState(false),[reset,setReset]=useState(0),[tab,setTab]=useState<'objects'|'library'|'shapes'|'furniture'>('objects'),[saved,setSaved]=useState(false);
   const mutation=useMutation({
-    mutationFn:({submitted}:{submitted:Project;source:Project})=>api.save(submitted.id,submitted),
-    onSuccess:(p,{source})=>{
-      const current=useEditor.getState().project;
-      if(current===source){load(p);setSaved(true);}else if(current?.id===p.id){useEditor.getState().rebaseVersion(p.version);setSaved(false);}
+    mutationFn:({submitted}:{submitted:Project;source:Project;organizationId:string})=>api.save(submitted.id,submitted),
+    onSuccess:(p,{source,organizationId})=>{
+      const {project:current,scope}=useEditor.getState();
+      if(useSession.getState().session?.activeOrganizationId!==organizationId||scope!==organizationId||current?.id!==p.id)return;
+      if(current===source){load(p);setSaved(true);}else if(p.version>current.version){useEditor.getState().rebaseVersion(p.version);setSaved(false);}
       optimization.clear();client.setQueryData(scopedKey('project',p.id),p);client.invalidateQueries({queryKey:scopedKey('projects')});
     },
   });
-  const blocker=useBlocker(dirty||!!optimization.preview||optimization.pending||mutation.isPending);
+  const saveInScope=mutation.variables?.submitted.id===id&&mutation.variables?.organizationId===organization;
+  const saving=saveInScope&&mutation.isPending;
+  const blocker=useBlocker(dirty||!!optimization.preview||optimization.pending||saving);
   useEffect(()=>{
     const state=useEditor.getState();
-    if(query.data&&(!state.project||state.project.id!==id||!state.dirty))load(query.data);
-  },[query.data,id,load]);
+    if(!switching&&query.data&&(!state.project||state.project.id!==id||!state.dirty))load(query.data);
+  },[switching,query.data,id,load]);
   useEffect(()=>{
     const before=(e:BeforeUnloadEvent)=>{if(dirty||optimization.preview||optimization.pending){e.preventDefault();e.returnValue='';}};
     window.addEventListener('beforeunload',before);return()=>window.removeEventListener('beforeunload',before);
   },[dirty,optimization.preview,optimization.pending]);
   useEffect(()=>()=>{useEditor.getState().endDrag(true);useCatalogDrag.getState().clear();useEditor.getState().clear();},[]);
-  useEffect(()=>{useSpaceUI.getState().reset();optimization.clear();setLabels(false);useTools.getState().reset();useCatalogDrag.getState().clear();},[id]);
+  useEffect(()=>{useSpaceUI.getState().reset();setLabels(false);useTools.getState().reset();useCatalogDrag.getState().clear();},[id,organization]);
   useEffect(()=>{const assetId=params.get('furniture');if(!assetId||!canEdit||draft?.id!==id||incoming.current===id+assetId)return;incoming.current=id+assetId;const scope=useSession.getState().session?.activeOrganizationId;setParams({}, {replace:true});void furnitureApi.get(assetId).then(a=>{if(useEditor.getState().project?.id===id&&scope===useSession.getState().session?.activeOrganizationId)addFurniture(furnitureInstance(a));}).catch(e=>useEditor.setState({notice:(e as Error).message}));},[draft?.id,id,params,canEdit]);
-  const sourceProject=optimization.preview?.proposed||draft;
+  const sourceProject=optimization.selected?.proposed||draft;
   const model=usePlacementModel(sourceProject,drag);
   if(!id)return <Empty><h2>Choose a project for the studio</h2><p>Open an existing space or create a new project.</p><Link className="button primary" to="/projects">Browse projects</Link></Empty>;
-  if(query.isPending||(!draft&&!query.isError))return <Loading/>;
+  if(switching||query.isPending||(!draft&&!query.isError))return <Loading/>;
   if(query.isError)return <ErrorState error={query.error} retry={()=>query.refetch()}/>;
   if(!draft||draft.id!==id)return <Loading/>;
 
   const project=model.project!;
-  const readOnly=!canEdit||optimization.pending||!!optimization.preview||mutation.isPending;
+  const readOnly=!canEdit||optimization.pending||!!optimization.preview||saving;
   const importOpen=!readOnly&&importTarget?.projectId===id&&importTarget?.organizationId===organization;
   const errors=model.errors,selectedBox=project.objects.find(b=>b.id===selected),visible=model.visible;
   const mixed=project.objects.some(b=>!isBox(b));
@@ -89,7 +94,7 @@ export function Studio(){
     setSaved(false);
     return true;
   }
-  function addFurniture(box:Box){const current=useEditor.getState().project;if(current&&current.objects.filter(b=>b.furniture).length>=100){useEditor.setState({notice:'A project supports at most 100 furniture instances.'});return;}if(!canEdit||!current||current.objects.length>=500||optimization.pending||optimization.preview||mutation.isPending)return;const placed=placeFurniture(current.space,box,current.objects);patch({objects:[...current.objects,placed]});select(placed.id);setTab('objects');setSaved(false);if(placed.unplaced)useEditor.setState({notice:'Furniture added unplaced; no valid position was found by the bounded Add helper. Drag from the catalog for precise placement or use Optimize Space.'});}
+  function addFurniture(box:Box){const current=useEditor.getState().project;if(current&&current.objects.filter(b=>b.furniture).length>=100){useEditor.setState({notice:'A project supports at most 100 furniture instances.'});return;}if(!current||current.objects.length>=500||readOnly)return;const placed=placeFurniture(current.space,box,current.objects);patch({objects:[...current.objects,placed]});select(placed.id);setTab('objects');setSaved(false);if(placed.unplaced)useEditor.setState({notice:'Furniture added unplaced; no valid position was found by the bounded Add helper. Drag from the catalog for precise placement or use Optimize Space.'});}
   function addShape(template:ShapeTemplate){
     const current=useEditor.getState().project;if(readOnly||!current||current.objects.length>=500)return;
     const object={...structuredClone(template),id:crypto.randomUUID(),size:shapeBounds(template.geometry),instanceReference:'',orientation:template.allowedOrientations.includes('XYZ')?'XYZ' as const:template.allowedOrientations[0],position:{x:0,y:0,z:0},locked:false,unplaced:false};
@@ -102,27 +107,30 @@ export function Studio(){
     const boxes=Array.from({length:count},(_,i)=>({id:crypto.randomUUID(),name:item.name+(count>1?' '+(i+1):''),sku:item.sku,size:{...item.size},weightGrams:item.weightGrams,allowedOrientations:[...item.allowedOrientations],stackable:item.stackable,fragile:item.fragile,orientation:item.allowedOrientations.includes('XYZ')?'XYZ' as const:item.allowedOrientations[0],position:{x:0,y:0,z:0},locked:false,unplaced:false,instanceReference:'',description:'',geometry:{type:'BOX' as const,...item.size},appearance:{color:'#dba968',finish:'MATTE' as const}}));
     patch({objects:[...current.objects,...boxes]});select(boxes[0]?.id||null);setTab('objects');setSaved(false);
   }
-  const saveProject=()=>mutation.mutate({submitted:draft,source:draft});
+  const saveProject=()=>{if(organization)mutation.mutate({submitted:draft,source:draft,organizationId:organization});};
   const saveDisabled=readOnly||!!drag||!!errors.length||!project.name.trim();
   const clean=immersion.active&&immersion.clean;
   function resetCamera(){useEditor.setState({focusRequest:null});setReset(n=>n+1);}
-  function cancel(){optimization.clear();select(null);resetCamera();}
+  function cancel(){optimization.clear();mutation.reset();}
+  const saveError=saveInScope&&optimization.preview&&mutation.error instanceof HttpError&&mutation.error.status===409
+    ? new Error('This project was changed elsewhere. Your selected arrangement is still available. Discard the preview and reload the latest version before saving.')
+    : saveInScope?mutation.error:null;
   return <div ref={immersion.ref} tabIndex={-1} aria-label="Studio workspace" className={'studio'+(immersion.active?' studio-fullscreen':'')} data-fullscreen-mode={immersion.mode}><EditorShortcuts disabled={readOnly||importOpen}/>
     {importOpen&&<BulkImportDialog existing={draft.objects.length} onClose={()=>setImportTarget(null)} onConfirm={confirmImport}/>}
     <div className="studio-header"><div><div className="eyebrow">3D STUDIO / {project.scenario}</div>
       <input aria-label="Project name" className="project-title-input" value={project.name} disabled={readOnly||!!drag} maxLength={120} onChange={e=>patch({name:e.target.value})}/>
       <small>{drag||catalog.ghost?'Placement preview - not saved':optimization.preview?'Optimization preview — not saved':dirty?'Unsaved changes':saved?'Saved to database':'All changes saved'} · {visible.length} placed / {project.objects.length} inventory objects</small>
     </div><div className="studio-actions">
-      <button className="optimize-button" disabled={readOnly||!!drag} onClick={()=>optimization.optimize(draft)}><Sparkles size={17}/>{optimization.pending?'Optimizing…':'Optimize Space'}</button>
-      <button className="primary" disabled={readOnly||!!drag||!!errors.length||!project.name.trim()} onClick={()=>mutation.mutate({submitted:draft,source:draft})}><Save size={17}/>{mutation.isPending?'Saving…':'Save project'}</button>
+      <button className="optimize-button" disabled={readOnly||!!drag} onClick={()=>{mutation.reset();void optimization.optimize(draft);}}><Sparkles size={17}/>{optimization.pending?'Optimizing…':'Optimize Space'}</button>
+      <button className="primary" disabled={saveDisabled} onClick={saveProject}><Save size={17}/>{saving?'Saving…':'Save project'}</button>
     </div></div>
-    {blocker.state==='blocked'&&<div className="notice" role="alert"><strong>You have unsaved changes.</strong><p>Leave this project and discard your edits or preview?</p><button disabled={mutation.isPending} onClick={()=>blocker.proceed()}>Discard & leave</button><button className="primary" onClick={()=>blocker.reset()}>Keep editing</button></div>}
-    {mutation.isError&&<ErrorState error={mutation.error}/>}
+    {blocker.state==='blocked'&&<div className="notice" role="alert"><strong>You have unsaved changes.</strong><p>Leave this project and discard your edits or preview?</p><button disabled={saving} onClick={()=>blocker.proceed()}>Discard & leave</button><button className="primary" onClick={()=>blocker.reset()}>Keep editing</button></div>}
+    {saveError&&<ErrorState error={saveError}/>}
     {notice&&<div className="notice" role="alert">{notice}</div>}
     {mixed&&<div className="notice" role="status">Mixed-shape optimization uses actual polygon footprints and conservative 64-sided cylinder footprints. Custom shapes stay upright on the floor and cannot support cargo.</div>}
     {optimization.error&&<ErrorState error={optimization.error}/>}
     {optimization.pending&&<div className="notice" role="status">Calculating supported placements using the current editor inventory. The saved project is unchanged.</div>}
-    {optimization.preview&&<OptimizationPanel preview={optimization.preview} saving={mutation.isPending} onCancel={cancel} onAccept={()=>{const p=optimization.preview;if(p)mutation.mutate({submitted:p.proposed,source:p.source});}}/>}
+    {optimization.preview&&optimization.selected&&<OptimizationPanel preview={optimization.preview} selected={optimization.selected} saving={saving} onSelect={optimization.select} onCancel={cancel} onAccept={()=>{const selection=optimization.acceptance();if(selection&&!saving)mutation.mutate(selection);}}/>}
 
     {project.space.definition&&<StudioSpace space={project.space} readOnly={readOnly||!!drag}/>}
     <ModelStatus/><SceneBudget boxes={draft.objects}/>

@@ -1,0 +1,13 @@
+{
+  "scenario" : "TRUCK",
+  "space" : {
+    "size" : {
+      "width" : 250,
+      "height" : 40,
+      "depth" : 180
+    },
+    "maxWeightGrams" : 1000
+  },
+  "objects" : [ ],
+  "batches" : null
+}

@@ -35,7 +35,12 @@ export function OrganizationSwitcher(){
   async function switchTo(id:string){
     if((useEditor.getState().project||useShapeDraft.getState().dirty)&&!window.confirm('Switch organization? Any open draft or preview will close.'))return;
     setError(null);useSession.setState({switching:true});
-    try{await client.cancelQueries();await auth.select(id);const next=await auth.me();client.clear();flushSync(()=>{useEditor.getState().clear();useSession.setState({session:next,switching:false});client.setQueryData(['session'],next);});navigate('/',{replace:true});}
+    try{
+      await client.cancelQueries();await auth.select(id);const next=await auth.me();client.clear();
+      flushSync(()=>{useEditor.getState().clear();useSession.getState().setSession(next);client.setQueryData(['session'],next);});
+      await navigate('/',{replace:true,flushSync:true});
+      useSession.setState({switching:false});
+    }
     catch(e){useSession.setState({switching:false});setError(e as Error);}
   }
   async function logout(){

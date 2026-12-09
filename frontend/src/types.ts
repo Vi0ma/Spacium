@@ -16,3 +16,26 @@ export interface OptimizationResult {
   metrics:OptimizationMetrics; executionTimeMs:number; evaluatedCandidates:number; generatedCandidates?:number; collisionChecks?:number; searchLimited:boolean;
   validation:{valid:boolean;errors:string[];constraints:string[];limitations:string[]};
 }
+export type ProposalCount = 1 | 2 | 3;
+export interface OptimizationBatch { object: Box; quantity: number }
+export type OptimizationPreviewsRequest = Pick<ProjectWrite,'scenario'|'space'|'objects'> & {
+  batches?: OptimizationBatch[] | null;
+  maxProposals?: ProposalCount | null;
+};
+export interface OptimizationProposal { id: string; result: OptimizationResult }
+export interface OptimizationPreviewSearch {
+  maxCandidatePoints: number;
+  maxReferenceEvaluations: number;
+  maxAlternativeEvaluations: number;
+  maxAlternativeContactOperations: number;
+  alternativeAttempts: number;
+  alternativeEvaluations: number;
+  alternativeContactOperations: number;
+  alternativeBudgetExhausted: boolean;
+}
+export interface OptimizationPreviewsResponse {
+  requestedProposals: ProposalCount;
+  returnedProposals: ProposalCount;
+  proposals: OptimizationProposal[];
+  search: OptimizationPreviewSearch;
+}

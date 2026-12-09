@@ -9,12 +9,22 @@ import {useEditor} from './store';
 import {useShapeDraft} from './shapes/draftState';
 import {Loading,ErrorState} from './components';
 export const auth={me:()=>request<Session>('/auth/me'),select:(id:string)=>request<void>('/organizations/'+id+'/select','POST')};
+export type SessionGateMode='loading'|'authentication'|'application';
+export function sessionGateMode(isPending:boolean,initialCheckResolved:boolean,session:Session|null):SessionGateMode{
+  if(isPending&&!initialCheckResolved)return 'loading';
+  return session?'application':'authentication';
+}
 export function SessionGate({children}:{children:ReactNode}){
   const session=useSession(s=>s.session),switching=useSession(s=>s.switching);
+  const [initialCheckResolved,setInitialCheckResolved]=useState(false);
   const query=useQuery({queryKey:['session'],queryFn:auth.me,retry:false,refetchInterval:60000});
-  useEffect(()=>{if(query.data)useSession.getState().setSession(query.data);},[query.data]);
-  if(query.isPending)return <Loading/>;
-  if(query.isError||!session)return <AuthPage/>;
+  useEffect(()=>{
+    if(!query.isPending)setInitialCheckResolved(true);
+    if(query.data)useSession.getState().setSession(query.data);
+  },[query.data,query.isPending]);
+  const mode=sessionGateMode(query.isPending,initialCheckResolved,session);
+  if(mode==='loading')return <Loading/>;
+  if(mode==='authentication'||!session)return <AuthPage/>;
   return <><div key={session.userId+':'+session.activeOrganizationId} style={switching?{visibility:'hidden',pointerEvents:'none'}:undefined}>{children}</div>{switching&&<div className="session-overlay"><Loading/></div>}</>;
 }
 function AuthPage(){

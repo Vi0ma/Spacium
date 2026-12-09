@@ -1,13 +1,20 @@
 import { CheckCircle2, AlertTriangle } from 'lucide-react';
-import {useMemo} from 'react';
+import {useMemo,useRef,useState} from 'react';
 import { beforeMetrics } from '../optimization';
 import {definitionFor,shapeVolume} from '../shapes/geometry';
 import type { Preview,ReconstructedProposal } from './optimizationPreviewState';
 import {ProposalSelector} from './ProposalSelector';
+import {ProposalComparison} from './comparison/ProposalComparison';
 
-export function OptimizationPanel({preview,selected,saving,onSelect,onAccept,onCancel}:{
-  preview:Preview;selected:ReconstructedProposal;saving:boolean;onSelect:(id:string)=>void;onAccept:()=>void;onCancel:()=>void;
+export function OptimizationPanel({preview,selected,saving,onSelect,onAccept,onCancel,onInspect}:{
+  preview:Preview;selected:ReconstructedProposal;saving:boolean;onSelect:(id:string)=>void;onAccept:()=>void;onCancel:()=>void;onInspect:()=>void;
 }) {
+  const [comparing,setComparing]=useState(false);
+  const compareButton=useRef<HTMLButtonElement>(null);
+  function closeComparison() {
+    setComparing(false);
+    requestAnimationFrame(()=>compareButton.current?.focus());
+  }
   const {source,search}=preview,{result,proposed}=selected,m=result.metrics,before=useMemo(()=>beforeMetrics(source),[source]);
   const inventoryVolume=proposed.objects.reduce((sum,b)=>sum+shapeVolume(definitionFor(b)),0),inventoryWeight=proposed.objects.reduce((sum,b)=>sum+b.weightGrams,0);
   const originalById=useMemo(()=>new Map(source.objects.map(box=>[box.id,box])),[source]);
@@ -17,6 +24,10 @@ export function OptimizationPanel({preview,selected,saving,onSelect,onAccept,onC
   return <section className="optimization-panel panel" aria-label="Optimization preview">
     <div className="optimization-heading"><div><h2>Proposed arrangement</h2><p>Inspect the selected arrangement in the Studio. Accept to save it.</p></div><span className="validation-badge"><CheckCircle2 size={16}/> Server validation passed</span></div>
     <ProposalSelector proposals={preview.proposals} requested={preview.requestedProposals} selectedId={preview.selectedId} disabled={saving} onSelect={onSelect}/>
+    <button ref={compareButton} disabled={saving} onClick={()=>setComparing(true)}>Compare arrangements</button>
+    {comparing&&<ProposalComparison proposals={preview.proposals} selectedId={preview.selectedId}
+      alternativeBudgetExhausted={search.alternativeBudgetExhausted} onSelect={onSelect} onClose={closeComparison}
+      onInspect={()=>{setComparing(false);onInspect();}}/>}
     {source.space.definition&&result.spaceMetrics&&<div className="notice"><strong>Custom space capacity</strong><p>Gross floor {(result.spaceMetrics.grossFloorAreaMm2/1e6).toFixed(3)} m^2 ? Usable floor {(result.spaceMetrics.usableFloorAreaMm2/1e6).toFixed(3)} m^2 ? Height {result.spaceMetrics.heightMm} mm</p><p>Gross volume {(result.spaceMetrics.grossVolumeMm3/1e9).toFixed(3)} m^3 ? Conservative usable-volume approximation {(result.spaceMetrics.usableVolumeApproxMm3/1e9).toFixed(3)} m^3</p><small>{result.spaceMetrics.approximation}. Utilization below uses gross geometric volume.</small></div>}
     <dl className="optimization-stats">{stats.map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
     <p>{moved} objects change placement or orientation. {hasFurniture?'Placed collision-proxy volume:':'Actual placed geometric volume:'} {(m.usedVolumeMm3/1e9).toFixed(6)} m³. Space volume: {(m.availableVolumeMm3/1e9).toFixed(6)} m³.</p>

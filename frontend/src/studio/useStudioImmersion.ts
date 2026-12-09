@@ -20,7 +20,7 @@ export function useStudioImmersion(){
  },[active,root]);
  useEffect(()=>{const key=(e:KeyboardEvent)=>{
   if(e.altKey&&e.shiftKey&&e.code==='KeyF'){e.preventDefault();if(active)exit();else enter();}
-  else if(active&&e.key==='Escape')exit();
- };window.addEventListener('keydown',key,true);return()=>window.removeEventListener('keydown',key,true);},[active,exit,enter]);
+  else if(active&&e.key==='Escape'&&!root?.querySelector('dialog[open]'))exit();
+ };window.addEventListener('keydown',key,true);return()=>window.removeEventListener('keydown',key,true);},[active,exit,enter,root]);
  return {root,ref:setRoot,mode,active,clean,setClean,enter,exit};
 }

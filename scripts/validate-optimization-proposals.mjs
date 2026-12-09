@@ -8,12 +8,13 @@ const require=createRequire(new URL('../.local/browser/package.json',import.meta
 const {chromium,expect:playwrightExpect}=require('@playwright/test');
 const expect=playwrightExpect.configure({timeout:20000});
 const base=process.env.BASE_URL ?? 'http://127.0.0.1:15117';
-const evidence=new URL('../.local/p1.1/frontend-evidence/',import.meta.url);
+const compare=process.argv.includes('--compare');
+const evidence=new URL(compare?'../.local/p1.2/evidence/':'../.local/p1.1/frontend-evidence/',import.meta.url);
 const artifact=name=>fileURLToPath(new URL(name,evidence));
 const scenarioFixture=JSON.parse(await readFile(new URL('../samples/optimization/previews-three-input.json',import.meta.url),'utf8'));
 await mkdir(evidence,{recursive:true});
 const browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL??'msedge',args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']});
-const diagnostics={scenarios:[],console:[],network:[],checks:[],screenshots:[]};
+const diagnostics={scenarios:[],comparison:[],console:[],network:[],checks:[],screenshots:[]};
 const tracking=[];
 
 async function pageFor(role) {
@@ -52,6 +53,30 @@ const write=({name,scenario,space,objects,version})=>({name,scenario,space,objec
 async function capture(page,name) {
   await page.screenshot({path:artifact(name),animations:'disabled',fullPage:true});
   diagnostics.screenshots.push(name);
+}
+const comparisonDialog=page=>page.getByRole('dialog',{name:'Compare arrangements'});
+const afterPaint=page=>page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
+async function openComparison(page,workload,count) {
+  const start=performance.now();
+  await button(page,'Compare arrangements').click();
+  const dialog=comparisonDialog(page), plans=dialog.locator('.comparison-plan');
+  await expect(dialog).toBeVisible();
+  await expect(plans).toHaveCount(count);
+  await afterPaint(page);
+  diagnostics.comparison.push({workload,action:'open and paint',ms:performance.now()-start,plans:count,
+    footprints:await dialog.locator('[data-comparison-object]').count()});
+  const frames=await plans.evaluateAll(elements=>elements.map(element=>element.getAttribute('viewBox')));
+  assert.equal(new Set(frames).size,1);
+  assert.ok(await page.locator('canvas').count()<=1);
+  return dialog;
+}
+async function compareSelection(page,workload,number) {
+  const radio=comparisonDialog(page).getByRole('radio',{name:`Proposal ${number}`,exact:true});
+  const start=performance.now();
+  await radio.check();
+  await expect(radio).toBeChecked();
+  await afterPaint(page);
+  diagnostics.comparison.push({workload,action:'select and paint',ms:performance.now()-start});
 }
 async function create(page,scenario,space,objects) {
   return json(await api(page,'/projects','POST',{name:`P1.1 ${scenario}`,scenario,space,objects,version:0}),201);
@@ -108,6 +133,26 @@ try {
   const initial=await optimize(page,truck,3);
   await expect(selector(page)).toHaveValue('proposal-1');
   await expect(selector(page).locator('option')).toHaveCount(3);
+  if(compare) {
+    const dialog=await openComparison(page,'TRUCK · 3 objects',3);
+    const ref=dialog.getByRole('radio',{name:'Proposal 1 (reference)'});
+    await expect(ref).toBeChecked();
+    await ref.focus();
+    await page.keyboard.press('ArrowRight');
+    await expect(dialog.getByRole('radio',{name:'Proposal 2',exact:true})).toBeChecked();
+    const objects=dialog.locator(`[data-comparison-object="${scenarioFixture.objects[1].id}"]`);
+    assert.equal(new Set(await objects.evaluateAll(nodes=>nodes.map(n=>n.getAttribute('fill')))).size,1);
+    assert.equal(new Set(await objects.evaluateAll(nodes=>nodes.map(n=>n.getAttribute('points')))).size,3);
+    const utilization=dialog.getByRole('row',{name:/Gross volume utilization/});
+    const values=await utilization.getByRole('cell').allTextContents();
+    assert.equal(new Set(values).size,1);
+    await capture(page,'comparison-truck-three.png');
+    await page.keyboard.press('Escape');
+    await expect(dialog).toHaveCount(0);
+    await expect(button(page,'Compare arrangements')).toBeFocused();
+    await expect(selector(page)).toHaveValue('proposal-2');
+    assert.deepEqual(await json(await api(page,'/projects/'+truck.id)),truck);
+  }
   await button(page,'2D Top View').click();
   await expect(page.getByRole('img',{name:'Top view spatial editor'})).toBeVisible();
   const polygons=[];
@@ -133,7 +178,15 @@ try {
   diagnostics.checks.push('Three distinct SVG renders, default reference, real WebGL2, cancel keeps draft and Undo/Redo');
 
   const acceptedPreview=await optimize(page,truck,3);
-  await selector(page).selectOption('proposal-3');
+  if(compare) {
+    await openComparison(page,'TRUCK · 3 objects',3);
+    await compareSelection(page,'TRUCK · 3 objects',3);
+    await button(page,'Inspect selected in 3D').click();
+    await expect(comparisonDialog(page)).toHaveCount(0);
+    await expect(button(page,'3D Perspective')).toHaveAttribute('aria-pressed','true');
+    await expect(page.getByLabel('Arrangement viewport')).toBeFocused();
+    await expect(selector(page)).toHaveValue('proposal-3');
+  } else await selector(page).selectOption('proposal-3');
   const save=saveResponse(page,truck);
   await button(page,'Accept & save arrangement').click();
   const packed=await json(await save);
@@ -153,13 +206,36 @@ try {
   await expect(selector(page)).toHaveCount(0);
   await expect(panel(page).getByText('1 proposal found out of 3 requested.')).toBeVisible();
   await capture(page,'pallet-single-proposal.png');
+  if(compare) {
+    await button(page,'Fullscreen').click();
+    await expect(page.getByLabel('Studio workspace')).toHaveAttribute('data-fullscreen-mode',/native|fallback/);
+    const dialog=await openComparison(page,'PALLET · 1 object in fullscreen',1);
+    await expect(dialog.getByText(/no distinct alternative/)).toBeVisible();
+    const fullscreen=await page.getByLabel('Studio workspace').getAttribute('data-fullscreen-mode');
+    diagnostics.fullscreen=fullscreen;
+    await capture(page,'comparison-pallet-fullscreen.png');
+    await button(page,'Back to Studio').click();
+    await expect(page.getByLabel('Studio workspace')).toHaveAttribute('data-fullscreen-mode',fullscreen);
+    await button(page,'Exit Fullscreen').click();
+  }
   await button(page,'Cancel preview').click();
 
   const container=await create(page,'CONTAINER',scenarioFixture.space,[{...scenarioFixture.objects[0],allowedOrientations:['XYZ','ZYX']}]);
   await open(page,container);
   await optimize(page,container,2);
   await expect(selector(page).locator('option')).toHaveCount(2);
-  await selector(page).selectOption('proposal-2');
+  if(compare) {
+    await page.setViewportSize({width:390,height:844});
+    const dialog=await openComparison(page,'CONTAINER · 1 object on narrow viewport',2);
+    const bounds=await dialog.boundingBox();
+    assert.ok(bounds.x>=0&&bounds.x+bounds.width<=390);
+    assert.ok(await dialog.locator('.proposal-comparison-plans').evaluate(node=>node.scrollWidth>node.clientWidth));
+    await compareSelection(page,'CONTAINER · 1 object on narrow viewport',2);
+    await capture(page,'comparison-container-responsive.png');
+    await button(page,'Back to Studio').click();
+    await expect(selector(page)).toHaveValue('proposal-2');
+    await page.setViewportSize({width:1500,height:1050});
+  } else await selector(page).selectOption('proposal-2');
   await capture(page,'container-two-proposals.png');
   const competitor=await json(await api(page,'/projects/'+container.id,'PUT',{...write(container),name:'Concurrent update'}));
   const conflict=saveResponse(page,container);
@@ -235,6 +311,19 @@ try {
   await expect(page.locator('.model-status')).not.toContainText('Loading');
   await expect(page.locator('.model-status')).not.toHaveClass(/error/);
   await capture(page,'custom-locked-imported-yaw-split.png');
+  if(compare) {
+    const editorGeometry=await shape(page,furniture.id).getAttribute('points');
+    const dialog=await openComparison(page,'CUSTOM · mixed geometry and imported furniture',customPreview.returnedProposals);
+    const locked=dialog.locator(`[data-comparison-object="${furniture.id}"][data-locked="true"]`);
+    await expect(locked).toHaveCount(customPreview.returnedProposals);
+    assert.ok((await locked.evaluateAll(nodes=>nodes.map(n=>n.getAttribute('points')))).every(points=>points===editorGeometry));
+    await expect(dialog.locator('[data-comparison-floor]')).toHaveCount(customPreview.returnedProposals);
+    await expect(dialog.locator('[data-comparison-obstacle]')).toHaveCount(customPreview.returnedProposals);
+    await expect(dialog.locator('[data-comparison-zone]')).toHaveCount(customPreview.returnedProposals);
+    await expect(dialog.getByRole('row',{name:/Estimated usable room volume/})).toBeVisible();
+    await capture(page,'comparison-custom-geometry.png');
+    await button(page,'Back to Studio').click();
+  }
   await button(page,'Cancel preview').click();
   diagnostics.checks.push('Concave CUSTOM has an obstacle, forbidden zone, cylinder and genuinely imported GLB with preserved locked manual yaw');
 
@@ -266,6 +355,39 @@ try {
   diagnostics.checks.push('Real late responses are discarded on project navigation and organization change');
 
   const limitSize={width:40,height:40,depth:40};
+  if(compare) {
+    const stacked=await create(page,'PALLET',{size:{...limitSize,height:80},maxWeightGrams:1000},[1,2].map(()=>({
+      ...scenarioFixture.objects[0],id:randomUUID(),size:limitSize,geometry:{type:'BOX',...limitSize},unplaced:true,
+    })));
+    await open(page,stacked);
+    const arrangements=await optimize(page,stacked,1);
+    const dialog=await openComparison(page,'PALLET · vertical stack',1);
+    const floor=arrangements.proposals[0].result.placements.find(box=>box.position.y===0);
+    const raised=arrangements.proposals[0].result.placements.find(box=>box.position.y===40);
+    assert.ok(floor&&raised);
+    await expect(dialog.locator('[data-comparison-object]')).toHaveCount(1);
+    await expect(dialog.locator(`[data-comparison-object="${floor.id}"]`)).toHaveCount(1);
+    await dialog.getByLabel('Object base level').selectOption('40');
+    await expect(dialog.locator(`[data-comparison-object="${raised.id}"]`)).toHaveCount(1);
+    await expect(dialog.locator(`[data-comparison-object="${floor.id}"]`)).toHaveCount(0);
+    await capture(page,'comparison-pallet-stack-level.png');
+    await button(page,'Back to Studio').click();
+    await button(page,'Cancel preview').click();
+
+    const medium=await create(page,'CONTAINER',{size:{width:1600,height:600,depth:2600},maxWeightGrams:20000},
+      Array.from({length:100},(_,i)=>{
+        const size={width:30+20*(i%8),height:40,depth:40};
+        return {...scenarioFixture.objects[0],id:randomUUID(),size,geometry:{type:'BOX',...size},unplaced:true};
+      }));
+    await open(page,medium);
+    await button(page,'2D Top View').click();
+    await optimize(page,medium,3);
+    await openComparison(page,'CONTAINER · 100 objects per proposal',3);
+    await compareSelection(page,'CONTAINER · 100 objects per proposal',2);
+    await capture(page,'comparison-container-100.png');
+    await button(page,'Back to Studio').click();
+    await button(page,'Cancel preview').click();
+  }
   const limitInventory=Array.from({length:500},()=>({
     ...scenarioFixture.objects[0],id:randomUUID(),size:limitSize,geometry:{type:'BOX',...limitSize},unplaced:true,
   }));
@@ -279,6 +401,13 @@ try {
   await expect(panel(page).getByText('The search budget for alternatives was reached.',{exact:false})).toBeVisible();
   await expect(page.getByRole('alert')).toHaveCount(0);
   await capture(page,'pallet-contact-budget.png');
+  if(compare) {
+    const dialog=await openComparison(page,'PALLET · 500 objects',1);
+    await expect(dialog.locator('[data-comparison-object]')).toHaveCount(500);
+    await expect(dialog.getByRole('status')).toContainText('shared search budget');
+    await capture(page,'comparison-pallet-500.png');
+    await button(page,'Back to Studio').click();
+  }
   await button(page,'Cancel preview').click();
   diagnostics.checks.push('The real 500-instance contact cap is shown as a search status and the valid reference remains available');
 
@@ -290,9 +419,11 @@ try {
   await open(viewer,custom);
   await expect(button(viewer,'Optimize Space')).toBeDisabled();
   await expect(button(viewer,'Save project')).toBeDisabled();
+  await expect(button(viewer,'Compare arrangements')).toHaveCount(0);
   assert.equal((await api(viewer,'/optimizations/previews','POST',{scenario:custom.scenario,space:custom.space,objects:custom.objects})).status(),403);
   await capture(viewer,'viewer-read-only.png');
   diagnostics.checks.push('The isolated organization and VIEWER guard both UI and HTTP');
+  if(compare) diagnostics.checks.push('Comparison preserves scale, object colors, stacked levels, keyboard selection, fullscreen and narrow layout');
   assert.equal(diagnostics.console.filter(e=>e.type==='pageerror').length,0,JSON.stringify(diagnostics.console));
   assert.deepEqual(diagnostics.network.filter(r=>r.status>=500),[]);
   diagnostics.passed=true;

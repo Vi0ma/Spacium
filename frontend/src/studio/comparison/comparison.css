@@ -1,0 +1,37 @@
+.proposal-comparison {
+  width: min(74rem, calc(100% - 1.5rem));
+  max-width: none;
+  max-height: calc(100dvh - 1.5rem);
+  margin: auto;
+  overflow: auto;
+  padding: clamp(.75rem, 2vw, 1.4rem);
+  background: white;
+  color: #20343b;
+  border: 1px solid #dce5e8;
+  border-radius: .7rem;
+}
+.proposal-comparison::backdrop { background: rgb(15 32 40 / .45); }
+.proposal-comparison h2 { font-size: 1.3rem; font-weight: 700; }
+.proposal-comparison p { margin: .25rem 0 .55rem; }
+.proposal-comparison-header { display: flex; align-items: start; justify-content: space-between; gap: .75rem; flex-wrap: wrap; }
+.proposal-comparison-level { margin-block: .65rem; }
+.proposal-comparison-level select { margin-inline: .4rem; }
+.proposal-comparison-plans, .proposal-comparison-metrics { min-width: 0; overflow-x: auto; margin: .65rem 0; }
+.proposal-comparison legend { font-weight: 650; margin-bottom: .4rem; }
+.comparison-plan-grid { display: grid; gap: .65rem; }
+.comparison-card { background: #f5f8f9; border: 1px solid #dce5e8; border-radius: .5rem; padding: .55rem; min-width: 0; }
+.comparison-card[data-selected="true"] { border-color: #087b86; background: #edf7f7; }
+.comparison-card label { display: flex; gap: .4rem; align-items: center; font-weight: 650; cursor: pointer; }
+.comparison-card input { accent-color: #087b86; }
+.comparison-card p { font-size: .82rem; margin: 0; }
+.comparison-plan { display: block; width: 100%; height: clamp(8rem, 21vh, 14rem); }
+.comparison-floor { fill: #fff; stroke: #6d969a; stroke-width: 1.5; }
+.comparison-zone { fill: #fce1af; stroke: #a86110; stroke-dasharray: 5 3; stroke-width: 1; }
+.comparison-obstacle { fill: #87999d; stroke: #455f66; stroke-width: 1; }
+.comparison-object { stroke: #42585d; stroke-width: .9; }
+.comparison-object[data-locked="true"] { stroke: #182e35; stroke-width: 2; stroke-dasharray: 4 2; }
+.proposal-comparison table { width: 100%; min-width: max-content; border-collapse: collapse; font-size: .85rem; }
+.proposal-comparison caption { text-align: start; font-weight: 650; padding-bottom: .35rem; }
+.proposal-comparison th, .proposal-comparison td { border-bottom: 1px solid #dce5e8; text-align: start; padding: .45rem .6rem; }
+.proposal-comparison th[data-selected="true"], .proposal-comparison td[data-selected="true"] { background: #edf7f7; }
+.proposal-comparison-actions { display: flex; justify-content: end; margin-top: .8rem; padding: 0; }

@@ -2,13 +2,16 @@ import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
 import {createRequire} from 'node:module';
 import {mkdir, readFile, writeFile} from 'node:fs/promises';
-import {fileURLToPath} from 'node:url';
+import {fileURLToPath,pathToFileURL} from 'node:url';
+import {resolve,sep} from 'node:path';
 
 const require = createRequire(new URL('../.local/browser/package.json', import.meta.url));
 const {chromium, expect: playwrightExpect} = require('@playwright/test');
 const expect = playwrightExpect.configure({timeout: 25000});
 const base = process.env.BASE_URL || 'http://127.0.0.1:5173';
-const output = new URL('../.local/bulk-import/', import.meta.url);
+const output = process.env.BULK_IMPORT_EVIDENCE_DIR
+  ? pathToFileURL(resolve(process.env.BULK_IMPORT_EVIDENCE_DIR)+sep)
+  : new URL('../.local/bulk-import/', import.meta.url);
 const artifact = name => fileURLToPath(new URL(name, output));
 const sample = name => fileURLToPath(new URL('../samples/bulk-import/' + name, import.meta.url));
 const reopening = process.argv.includes('--reopen');
@@ -200,7 +203,7 @@ try {
     assert.deepEqual((await json(await api(page, '/projects/' + id))).objects, objects);
     assert.deepEqual(errors, []);
     console.log('PASS VIEWER cannot import or write inventory through the existing API');
-    await page.context().storageState({path: artifact('browser-state.json')});
+    if(process.env.BULK_IMPORT_KEEP_SESSION!=='0') await page.context().storageState({path: artifact('browser-state.json')});
     await writeFile(artifact('results.json'), JSON.stringify({id, snapshot, metrics: second.result.metrics}, null, 2));
   }
 } catch (error) {

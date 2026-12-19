@@ -3,6 +3,8 @@ dist/
 target/
 .env
 .env.local
+.env.production*
+*.production.env
 .local/
 *.log
 .idea/

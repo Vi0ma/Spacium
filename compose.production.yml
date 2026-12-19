@@ -1,0 +1,138 @@
+name: spacium-production
+
+x-postgres: &postgres postgres:17-alpine@sha256:b0f9560a2de083e2cc7382e75f808c7381a32852a7ec49117deedb300e552b24
+x-api: &api spacium-api:${RELEASE:?set RELEASE}
+x-url: &url jdbc:postgresql://db:5432/spacium_public
+x-logs: &logs
+  driver: local
+  options:
+    max-size: 10m
+    max-file: "3"
+
+services:
+  db:
+    image: *postgres
+    environment:
+      POSTGRES_DB: spacium_public
+      POSTGRES_USER: spacium_operator
+      POSTGRES_PASSWORD: ${OPERATOR_SECRET:?set OPERATOR_SECRET}
+      POSTGRES_INITDB_ARGS: "--auth-host=scram-sha-256"
+    networks: [database]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: [CMD, pg_isready, -h, 127.0.0.1, -U, spacium_operator, -d, spacium_public]
+      interval: 5s
+      timeout: 4s
+      retries: 15
+    restart: unless-stopped
+    stop_grace_period: 1m
+    mem_limit: 1g
+    logging: *logs
+
+  provision:
+    profiles: [ops]
+    image: *postgres
+    networks: [database]
+    environment:
+      PGHOST: db
+      PGUSER: spacium_operator
+      PGDATABASE: spacium_public
+      PGPASSWORD: ${OPERATOR_SECRET:?set OPERATOR_SECRET}
+      MIGRATION_DB_PASSWORD: ${MIGRATOR_SECRET:?set MIGRATOR_SECRET}
+      RUNTIME_DB_PASSWORD: ${RUNTIME_SECRET:?set RUNTIME_SECRET}
+    volumes:
+      - ./scripts/db/provision-roles.sql:/init.sql:ro
+    command: [psql, -X, -f, /init.sql]
+
+  verify:
+    profiles: [ops]
+    image: *postgres
+    networks: [database]
+    environment:
+      PGHOST: db
+      PGUSER: spacium_runtime
+      PGDATABASE: spacium_public
+      PGPASSWORD: ${RUNTIME_SECRET:?set RUNTIME_SECRET}
+    volumes:
+      - ./deploy/verify.sql:/verify.sql:ro
+    command: [psql, -X, -f, /verify.sql]
+
+  migrate:
+    profiles: [ops]
+    image: *api
+    networks: [database]
+    environment:
+      DB_URL: *url
+      MIGRATION_DB_PASSWORD: ${MIGRATOR_SECRET:?set MIGRATOR_SECRET}
+    command: [-Xmx384m, -Dloader.main=com.spacium.deployment.Migrate, -cp, /app/service.jar, org.springframework.boot.loader.launch.PropertiesLauncher]
+
+  api:
+    image: *api
+    build:
+      context: .
+      target: api
+    networks: [proxy, database]
+    depends_on:
+      db: {condition: service_healthy}
+    environment:
+      SPRING_PROFILES_ACTIVE: production
+      DB_URL: *url
+      DB_USER: spacium_runtime
+      DB_PASSWORD: ${RUNTIME_SECRET:?set RUNTIME_SECRET}
+      SERVER_ADDRESS: 0.0.0.0
+      SERVER_PORT: 8080
+      COOKIE_SECURE: "true"
+      FLYWAY_ENABLED: "false"
+      ASSET_UPLOAD_ROOT: /var/lib/spacium
+      JAVA_TOOL_OPTIONS: "-Xms128m -Xmx1024m -XX:ActiveProcessorCount=2 -XX:+ExitOnOutOfMemoryError"
+    volumes: [furniture:/var/lib/spacium]
+    read_only: true
+    tmpfs: ["/tmp:size=384m,mode=1777"]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 2g
+    healthcheck:
+      test: [CMD, curl, -fsS, --max-time, "7", http://127.0.0.1:8080/internal/ready]
+      start_period: 80s
+      interval: 15s
+      timeout: 8s
+      retries: 4
+    stop_grace_period: 35s
+    restart: unless-stopped
+    logging: *logs
+
+  web:
+    image: spacium-web:${RELEASE:?set RELEASE}
+    build:
+      context: .
+      target: web
+    environment:
+      PUBLIC_HOST: ${PUBLIC_HOST:?set PUBLIC_HOST}
+      DEMO_HASH: ${DEMO_HASH:?generate a demo access hash}
+    ports:
+      - "${BIND_IP:-127.0.0.1}:${HTTP_PORT:-18080}:80"
+      - "${BIND_IP:-127.0.0.1}:${HTTPS_PORT:-18443}:443"
+    networks: [edge, proxy]
+    depends_on:
+      api: {condition: service_healthy}
+    volumes:
+      - certificates:/data
+      - config:/config
+    restart: unless-stopped
+    logging: *logs
+    mem_limit: 384m
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, http://127.0.0.1:9090/health]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+
+networks:
+  edge: {}
+  proxy: {internal: true}
+  database: {internal: true}
+volumes:
+  pgdata: {}
+  furniture: {}
+  certificates: {}
+  config: {}

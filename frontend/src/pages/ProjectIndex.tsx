@@ -35,7 +35,7 @@ export function SelectedProject({project}: {project?: Project}) {
       </>}
     </div>
     {project && <figure className="blueprint-field project-preview">
-      <ProjectDrawing project={project}/>
+      <ProjectDrawing project={project} fitBounds/>
       <figcaption>{placedCount === 0 ? 'Empty envelope' :
         project.objects.some(object=>object.furniture&&!object.unplaced) ? 'Furniture shown as placement bounds' : 'Envelope and placed objects'}</figcaption>
     </figure>}
@@ -79,7 +79,7 @@ function OrganizationProjects({organizationId}: {organizationId: string | null})
   return <div className="blueprint-projects">
     <header className="page-title">
       <h1>Projects</h1>
-      {canEdit && <Link className="button primary" to="/projects/new"><Plus size={16} aria-hidden="true"/> New project</Link>}
+      {canEdit && <Link className="button primary" to="/scenarios"><Plus size={16} aria-hidden="true"/> New project</Link>}
     </header>
     {query.isPending ? <Loading/> : query.isError ? <ErrorState error={query.error} retry={()=>query.refetch()}/> : <>
       {action.isError && <ErrorState error={action.error}/>}

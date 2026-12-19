@@ -1,0 +1,62 @@
+.proposal-comparison {
+  width: min(74rem, calc(100% - 1.5rem));
+  max-width: none;
+  max-height: calc(100dvh - 1.5rem);
+  margin: auto;
+  overflow: hidden;
+  padding: clamp(.75rem, 2vw, 1.4rem);
+  background: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border);
+  border-radius: .7rem;
+}
+.proposal-comparison[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+.proposal-comparison-body { overflow: auto; padding: 4px; margin-inline: -4px; }
+.proposal-comparison::backdrop { background: rgb(15 32 40 / .45); }
+.proposal-comparison h2 { font-size: 1.3rem; font-weight: 700; }
+.proposal-comparison p { margin: .25rem 0 .55rem; }
+.proposal-comparison-header { display: flex; align-items: start; justify-content: space-between; gap: .75rem; flex-wrap: wrap; }
+.proposal-comparison-level { margin-block: .65rem; }
+.proposal-comparison-level select { margin-inline: .4rem; }
+.proposal-comparison-plans, .proposal-comparison-metrics { min-width: 0; overflow-x: auto; margin: .65rem 0; }
+.proposal-comparison legend { color: var(--color-text-muted); font-weight: 650; margin-bottom: .4rem; }
+.proposal-comparison fieldset { border-color: var(--color-border); }
+.comparison-plan-grid { display: grid; gap: .65rem; }
+.comparison-card { background: var(--color-bg-raised); border: 1px solid var(--color-border); border-radius: .5rem; padding: .55rem; min-width: 0; }
+.comparison-card[data-selected="true"] { border-color: var(--color-action-primary); background: var(--color-selection); }
+.comparison-card label { display: flex; gap: .4rem; align-items: center; font-weight: 650; cursor: pointer; }
+.comparison-card input { accent-color: var(--color-action-primary); }
+.comparison-card p { font-size: .82rem; margin: 0; }
+.comparison-card h3 { font-weight: 650; }
+.comparison-card[data-invalid="true"] .comparison-object { fill-opacity: .62; }
+.comparison-plan { display: block; width: 100%; height: clamp(8rem, 21vh, 14rem); }
+.comparison-floor { fill: var(--theme-drawing, var(--color-bg-surface)); stroke: var(--theme-drawing-line, var(--color-selected-text)); stroke-width: 1.5; }
+.comparison-zone { fill: var(--color-warning-bg); stroke: var(--color-warning); stroke-dasharray: 5 3; stroke-width: 1; }
+.comparison-obstacle { fill: var(--color-control-border); stroke: var(--color-text-primary); stroke-width: 1; }
+.comparison-object { stroke: #161e30; stroke-width: .9; }
+.comparison-object[data-locked="true"] { stroke: var(--color-text-primary); stroke-width: 2; stroke-dasharray: 4 2; }
+.proposal-comparison table { width: 100%; min-width: max-content; border-collapse: collapse; font-size: .85rem; }
+.proposal-comparison caption { text-align: start; font-weight: 650; padding-bottom: .35rem; }
+.proposal-comparison th, .proposal-comparison td { border-bottom: 1px solid var(--color-border); text-align: start; padding: .45rem .6rem; }
+.proposal-comparison th[data-selected="true"], .proposal-comparison td[data-selected="true"] { background: var(--color-selection); }
+.proposal-comparison-actions { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: end; margin-top: .6rem; padding: .65rem 0 0; border-color: var(--color-border); letter-spacing: normal; }
+
+.proposal-comparison .comparison-plan-grid { padding: 2px; }
+.proposal-comparison .comparison-card label { min-height: 32px; }
+.studio .proposal-comparison table th { background: var(--color-bg-raised); }
+.studio .proposal-comparison table :is(th, td) {
+  color: var(--color-text-primary);
+  font-size: .82rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: normal;
+  text-transform: none;
+}
+.studio .proposal-comparison table :is(th, td)[data-selected="true"] { background: var(--color-selection); }
+.optimization-proposal-picker select { display: block; width: 100%; margin-block: 4px 8px; }
+.optimization-review-tools { display: flex; flex-wrap: wrap; gap: 6px; margin-block: 8px; }
+.optimization-review-tools button[aria-pressed="true"] {
+  background: var(--color-selection);
+  color: var(--color-selected-text);
+  border-color: var(--color-action-primary);
+}
+.optimization-inspection { padding-block: 8px; border-block: 1px solid var(--color-border); }

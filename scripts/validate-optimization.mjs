@@ -15,7 +15,7 @@ const stamp=Date.now();
 async function check(name,fn){try{await fn();results.push({name,status:'PASS'});console.log('PASS',name);}catch(e){results.push({name,status:'FAIL',error:e.message});await page.screenshot({path:fileURLToPath(new URL('failure.png',output)),fullPage:true});throw e;}}
 async function get(id){const r=await page.request.get(`${base}/api/projects/${id}`);assert.equal(r.status(),200);return r.json();}
 async function add(name){await page.getByRole('button',{name:'Library',exact:true}).click();await page.locator('.library-mini').filter({has:page.getByText(name,{exact:true})}).getByRole('button').click();await expect(page.getByRole('heading',{name:'Object properties'})).toBeVisible();}
-async function optimize(){const response=page.waitForResponse(r=>r.url().endsWith('/api/optimizations/preview')&&r.request().method()==='POST');await page.getByRole('button',{name:'Optimize Space',exact:true}).click();const r=await response;assert.equal(r.status(),200,await r.text());await expect(page.getByRole('region',{name:'Optimization preview'})).toBeVisible();return {result:await r.json(),input:r.request().postDataJSON()};}
+async function optimize(){const response=page.waitForResponse(r=>r.url().endsWith('/api/optimizations/previews')&&r.request().method()==='POST');await page.getByRole('button',{name:'Optimize Space',exact:true}).click();const r=await response;assert.equal(r.status(),200,await r.text());await expect(page.getByRole('region',{name:'Optimization preview'})).toBeVisible();return {result:(await r.json()).proposals[0].result,input:r.request().postDataJSON()};}
 try{
   if(process.argv.includes('--reopen')){
     const prior=JSON.parse(await readFile(new URL('results.json',output),'utf8'));

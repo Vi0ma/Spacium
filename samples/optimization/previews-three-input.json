@@ -1,0 +1,112 @@
+{
+  "scenario" : "TRUCK",
+  "space" : {
+    "size" : {
+      "width" : 250,
+      "height" : 40,
+      "depth" : 180
+    },
+    "maxWeightGrams" : 1000
+  },
+  "objects" : [ {
+    "id" : "00000000-0000-0000-0000-000000000001",
+    "name" : "Cargo",
+    "sku" : "SKU",
+    "size" : {
+      "width" : 70,
+      "height" : 40,
+      "depth" : 40
+    },
+    "weightGrams" : 100,
+    "allowedOrientations" : [ "XYZ" ],
+    "stackable" : true,
+    "fragile" : false,
+    "orientation" : "XYZ",
+    "position" : {
+      "x" : 0,
+      "y" : 0,
+      "z" : 0
+    },
+    "locked" : false,
+    "unplaced" : false,
+    "instanceReference" : "",
+    "description" : "",
+    "geometry" : {
+      "type" : "BOX",
+      "width" : 70,
+      "height" : 40,
+      "depth" : 40
+    },
+    "appearance" : {
+      "color" : "#dba968",
+      "finish" : "MATTE"
+    }
+  }, {
+    "id" : "00000000-0000-0000-0000-000000000002",
+    "name" : "Cargo",
+    "sku" : "SKU",
+    "size" : {
+      "width" : 50,
+      "height" : 40,
+      "depth" : 40
+    },
+    "weightGrams" : 100,
+    "allowedOrientations" : [ "XYZ" ],
+    "stackable" : true,
+    "fragile" : false,
+    "orientation" : "XYZ",
+    "position" : {
+      "x" : 0,
+      "y" : 0,
+      "z" : 0
+    },
+    "locked" : false,
+    "unplaced" : false,
+    "instanceReference" : "",
+    "description" : "",
+    "geometry" : {
+      "type" : "BOX",
+      "width" : 50,
+      "height" : 40,
+      "depth" : 40
+    },
+    "appearance" : {
+      "color" : "#dba968",
+      "finish" : "MATTE"
+    }
+  }, {
+    "id" : "00000000-0000-0000-0000-000000000003",
+    "name" : "Cargo",
+    "sku" : "SKU",
+    "size" : {
+      "width" : 30,
+      "height" : 40,
+      "depth" : 40
+    },
+    "weightGrams" : 100,
+    "allowedOrientations" : [ "XYZ" ],
+    "stackable" : true,
+    "fragile" : false,
+    "orientation" : "XYZ",
+    "position" : {
+      "x" : 0,
+      "y" : 0,
+      "z" : 0
+    },
+    "locked" : false,
+    "unplaced" : false,
+    "instanceReference" : "",
+    "description" : "",
+    "geometry" : {
+      "type" : "BOX",
+      "width" : 30,
+      "height" : 40,
+      "depth" : 40
+    },
+    "appearance" : {
+      "color" : "#dba968",
+      "finish" : "MATTE"
+    }
+  } ],
+  "batches" : null
+}

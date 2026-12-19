@@ -2,13 +2,16 @@ import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
 import {createRequire} from 'node:module';
 import {mkdir, readFile, writeFile} from 'node:fs/promises';
-import {fileURLToPath} from 'node:url';
+import {fileURLToPath,pathToFileURL} from 'node:url';
+import {resolve,sep} from 'node:path';
 
 const require = createRequire(new URL('../.local/browser/package.json', import.meta.url));
 const {chromium, expect: playwrightExpect} = require('@playwright/test');
 const expect = playwrightExpect.configure({timeout: 25000});
 const base = process.env.BASE_URL || 'http://127.0.0.1:5173';
-const output = new URL('../.local/bulk-import/', import.meta.url);
+const output = process.env.BULK_IMPORT_EVIDENCE_DIR
+  ? pathToFileURL(resolve(process.env.BULK_IMPORT_EVIDENCE_DIR)+sep)
+  : new URL('../.local/bulk-import/', import.meta.url);
 const artifact = name => fileURLToPath(new URL(name, output));
 const sample = name => fileURLToPath(new URL('../samples/bulk-import/' + name, import.meta.url));
 const reopening = process.argv.includes('--reopen');
@@ -48,10 +51,10 @@ function assertIdentity(objects, expected) {
   for (const box of objects) assert.match(box.id, /^[0-9a-f-]{36}$/);
 }
 async function optimize() {
-  const pending = page.waitForResponse(r => r.url().endsWith('/api/optimizations/preview') && r.request().method() === 'POST');
+  const pending = page.waitForResponse(r => r.url().endsWith('/api/optimizations/previews') && r.request().method() === 'POST');
   await button('Optimize Space').click();
   const response = await pending;
-  const result = await json(response);
+  const result = (await json(response)).proposals[0].result;
   assert.equal(result.validation.valid, true);
   await expect(page.getByRole('region', {name: 'Optimization preview'})).toBeVisible();
   return {result, input: response.request().postDataJSON()};
@@ -91,7 +94,9 @@ try {
     assert.match(await readFile(await download.path(), 'utf8'), /^reference,name,width,height,depth,weight,quantity\r?\n/);
 
     await selectFile(sample('container-packages.csv'));
-    await expect(dialog.getByRole('status')).toHaveText('4 spreadsheet rows · 50 packages · 488 kg total · 4 valid rows · 0 invalid rows');
+    await expect(dialog.locator('.bulk-summary span')).toHaveText([
+      '4 spreadsheet rows', '50 package instances', '488 kg total weight', '4 valid / 0 invalid rows',
+    ]);
     await page.screenshot({path: artifact('csv-preview.png')});
     await confirm.click();
     await expect(rows).toHaveCount(50);
@@ -141,7 +146,7 @@ try {
     await expect(rows).toHaveCount(50);
     await expect(unplaced).toHaveCount(1);
     await page.getByRole('link', {name: 'Projects', exact: true}).click();
-    await page.getByRole('link', {name: name + ' edited', exact: true}).click();
+    await page.getByRole('link', {name: 'Open ' + name + ' edited in Studio', exact: true}).click();
     await expect(rows).toHaveCount(50);
     assert.deepEqual(await json(await api(page, '/projects/' + id)), packed);
     console.log('PASS real WebGL optimization, 49 placed and one oversized, cancel/rerun, accept, reload and reopen');
@@ -155,11 +160,12 @@ try {
     await expect(dialog.getByRole('alert')).toContainText('unreadable');
     await expect(confirm).toBeDisabled();
     await dialog.getByLabel('Spreadsheet').setInputFiles(sample('container-additions.xlsx'));
-    await expect(dialog.getByRole('status')).toContainText('3 packages');
+    await expect(dialog.getByRole('status')).toContainText('3 package instances');
     await dialog.getByLabel('Worksheet').selectOption({label: 'Packages (cm and g)'});
     await dialog.getByLabel('Dimensions').selectOption('cm');
     await dialog.getByLabel('Weight').selectOption('g');
-    await expect(dialog.getByRole('status')).toContainText('2 packages · 9 kg total');
+    await expect(dialog.getByRole('status')).toContainText('2 package instances');
+    await expect(dialog.getByRole('status')).toContainText('9 kg total weight');
     await expect(dialog.getByText('325 × 220 × 260')).toBeVisible();
     await page.screenshot({path: artifact('xlsx-preview.png')});
     await confirm.click();
@@ -200,7 +206,7 @@ try {
     assert.deepEqual((await json(await api(page, '/projects/' + id))).objects, objects);
     assert.deepEqual(errors, []);
     console.log('PASS VIEWER cannot import or write inventory through the existing API');
-    await page.context().storageState({path: artifact('browser-state.json')});
+    if(process.env.BULK_IMPORT_KEEP_SESSION!=='0') await page.context().storageState({path: artifact('browser-state.json')});
     await writeFile(artifact('results.json'), JSON.stringify({id, snapshot, metrics: second.result.metrics}, null, 2));
   }
 } catch (error) {

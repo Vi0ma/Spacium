@@ -34,12 +34,13 @@ Project/library writes and packing previews require EDITOR or above. Read endpoi
 | GET | /library | Reusable object definitions |
 | POST | /library | Create reusable definition; 201 with Location |
 | POST | /optimizations/preview | Compute a validated packing preview from the current draft; 200; no persistence |
+| POST | /optimizations/previews | Compute one to three distinct, independently validated arrangements from the current draft; 200; no persistence |
 
 Project write fields: `name`, `scenario`, `space`, `objects`, `version`. Read fields additionally include `id`, `createdAt`, `updatedAt`. The UI's current implementation holds one arrangement per project. Pass the last returned version on PUT; stale saves return 409. Structural validation returns 400; semantic geometry or scenario violations return 422. A failed save does not modify the stored aggregate.
 
 ## Optimization preview
 
-Request: `{ "scenario": "TRUCK", "space": { "size": {"width":2450,"height":2700,"depth":13600}, "maxWeightGrams":24000000 }, "objects": [...] }`. Each object uses the existing Box contract plus optional `locked` and `unplaced` booleans (default false). Optional `batches` accepts `[{"object": <Box prototype>, "quantity": 5}]`; at most 500 instances after expansion. Do not include a project name, ID or version in this request. Only Truck, Pallet and Container are accepted.
+Request: `{ "scenario": "TRUCK", "space": { "size": {"width":2450,"height":2700,"depth":13600}, "maxWeightGrams":24000000 }, "objects": [...] }`. Each object uses the existing Box contract plus optional `locked` and `unplaced` booleans (default false). Optional `batches` accepts `[{"object": <Box prototype>, "quantity": 5}]`; at most 500 instances after expansion. Accepted scenario IDs are `TRUCK`, `PALLET`, `CONTAINER` and `CUSTOM`. The last requires `space.definition` version 1. Omit project name, ID and version from the preview request. See [Space definitions](spaces.md).
 
 Unlocked initial positions are discarded during packing, so overlapping unsaved additions can be optimized. Invalid definitions or locked arrangements return 422; malformed/structurally invalid request fields return 400. Empty inventory returns a valid zero-placement result. Partial success returns 200 with an explicit unplaced list, not a request error.
 
@@ -48,13 +49,79 @@ Response fields:
 - `algorithm`: `EXTREME_POINT_MIXED_FOOTPRINT_V2`.
 - `placements`: complete placed Box records with calculated positions and permitted orientations.
 - `unplaced`: `{object, reason, explanation}` records; reasons are `WEIGHT_CAPACITY`, `OVERSIZED`, `NO_VALID_CANDIDATE`, `SEARCH_BUDGET`.
-- `metrics`: `placedCount`, `unplacedCount`, `usedVolumeMm3`, `availableVolumeMm3` (total envelope volume), `remainingVolumeMm3`, `utilizationPercent`, `loadedWeightGrams`, `remainingWeightGrams`.
+- `metrics`: `placedCount`, `unplacedCount`, `usedVolumeMm3`, `availableVolumeMm3` (gross configured volume), `remainingVolumeMm3`, `utilizationPercent`, `loadedWeightGrams`, `remainingWeightGrams`.
 - `executionTimeMs`: measured wall-clock duration for expansion-independent packing/validation; `evaluatedCandidates`: candidate/orientation checks; `generatedCandidates`: sum of unique candidate pool sizes per processed object (after pruning, before evaluation); `collisionChecks`: candidate/occupied-object broad-phase pair checks; `searchLimited`: whether candidate/evaluation limits constrained the search.
 - `validation`: `valid`, `errors`, `constraints`, `limitations`. A failed internal solution validation is a server error; invalid solutions are never returned as accepted results.
+- `spaceMetrics`: `grossFloorAreaMm2`, `usableFloorAreaMm2`, `heightMm`, `grossVolumeMm3`, `usableVolumeApproxMm3`, `approximation`.
 
 To accept, combine placed and unplaced Box records by ID and send all inventory objects in the existing project PUT using its current version. Unplaced records stay in inventory but are excluded from geometric occupancy and payload. Saves now enforce full support and conservative fragile/non-stackable rules in addition to the Milestone 1 checks. Locked placement changes while still locked are rejected. Metrics and validation flags sent by a client are not trusted or accepted as project write fields.
 
 See [algorithm and policy](optimization.md) and [verification](verification.md).
+
+### Multiple optimization previews (P1.1)
+
+`POST /api/optimizations/previews` accepts the same flat JSON draft. `scenario`, `space` and `objects` are required. `batches` can be absent or null. `maxProposals` accepts the JSON integers 1, 2 and 3. Omission and `null` both select 3. Strings, booleans, arrays, objects, fractional and exponent forms return 400. The JSON body limit for this route is 16 MiB, including when the request has no content length. `objects` and `batches` each allow up to 500 entries, and the expanded inventory allows up to 500 instances in total.
+
+A 200 response contains `requestedProposals`, `returnedProposals`, `proposals` and `search`. Each entry in `proposals` is `{ "id": string, "result": OptimizationResult }`, where `result` has exactly the fields documented for the singular route. The first entry is the historical reference. IDs are `proposal-1`, `proposal-2` and `proposal-3` in array order. They are stable for a reproducible preview and scoped to that response. A new draft starts a new selection. An empty or all-locked inventory returns the reference alone. Any valid partial layout still accounts for the entire inventory through the placed and unplaced lists.
+
+| Field of `search` | Meaning |
+| --- | --- |
+| `maxCandidatePoints` | Maximum retained candidate points per pool, 4,096 by default |
+| `maxReferenceEvaluations` | Reference evaluation limit, 2,000,000 by default |
+| `maxAlternativeEvaluations` | Shared limit across alternative attempts, 2,000,000 by default |
+| `maxAlternativeContactOperations` | Shared additional geometric-contact limit, 1,000,000 |
+| `alternativeAttempts` | Strategies started, including duplicates and interrupted attempts, up to four |
+| `alternativeEvaluations` | Position/orientation checks across those attempts |
+| `alternativeContactOperations` | Count of geometric-contact work across those attempts, including attempts whose result is absent |
+| `alternativeBudgetExhausted` | An attempted evaluation or contact exceeded the remaining shared budget and interrupted the current attempt |
+
+The reference and alternatives keep their individual `result.searchLimited` flags. A short collection can also result from duplicate layouts, physical constraints or the finite strategy set. A request for 1 runs only the reference. Both routes use the same authenticated session, CSRF token, selected organization membership and EDITOR, ADMIN or OWNER role. Imported furniture is resolved in the active organization. The plural route accepts no project identifier and applies no writes. The singular route keeps its request and its bare `OptimizationResult` response.
+
+| Status | Cause |
+| --- | --- |
+| 400 | Invalid JSON, wrong field type, unknown field, invalid proposal count, structural validation or invalid organization UUID |
+| 401 | No authenticated session when the request passes the CSRF check |
+| 403 | Missing or invalid CSRF token, missing organization membership or VIEWER role |
+| 404 | Referenced furniture asset is missing or outside the active organization |
+| 413 | JSON body exceeds 16 MiB on the plural route |
+| 415 | Unsupported request media type |
+| 422 | Unsupported scenario, missing or invalid custom floorplan, invalid inventory or locks, expanded inventory exceeds 500, or invalid furniture scene |
+| 500 | Internal validation or server failure |
+
+Captured API examples are available for [an empty inventory request](../samples/optimization/previews-empty-input.json) and [its full response](../samples/optimization/previews-empty-result.json), and for [three distinct layouts at equal utilization](../samples/optimization/previews-three-input.json) with [the full response](../samples/optimization/previews-three-result.json). Execution times in the examples come from the recorded calls.
+
+#### Frontend integration contract
+
+```ts
+type OptimizationPreviewsRequest = Pick<ProjectWrite, 'scenario' | 'space' | 'objects'> & {
+  batches?: { object: Box; quantity: number }[] | null;
+  maxProposals?: 1 | 2 | 3 | null;
+};
+
+type OptimizationProposal = { id: string; result: OptimizationResult };
+
+interface OptimizationPreviewSearch {
+  maxCandidatePoints: number;
+  maxReferenceEvaluations: number;
+  maxAlternativeEvaluations: number;
+  maxAlternativeContactOperations: number;
+  alternativeAttempts: number;
+  alternativeEvaluations: number;
+  alternativeContactOperations: number;
+  alternativeBudgetExhausted: boolean;
+}
+
+interface OptimizationPreviewsResponse {
+  requestedProposals: number;
+  returnedProposals: number;
+  proposals: OptimizationProposal[];
+  search: OptimizationPreviewSearch;
+}
+```
+
+Keep the immutable source draft and its project version, the returned collection, the selected proposal ID and any request error in transient state. Bind that state to the source draft and active organization. Discard stale responses after either changes. Initialize selection with the first ID and resolve subsequent selections within the current collection. Use the existing preview merge by stable object ID to build the selected snapshot. Cancel restores the source draft, including unsaved changes. On a preview error, keep the source draft and display the applicable Problem Detail along with any session or CSRF recovery. On a save conflict (409), keep the selection and apply the existing version-conflict workflow.
+
+Acceptance uses the existing versioned `PUT /api/projects/{uuid}` with the complete selected inventory and source version. For P1.2, each entry exposes its own metrics and snapshot for comparison. For P1.3, the captured source and selected snapshot provide the two views. Keep this state and the request adapter independent of the presentation components.
 
 Use the exact sample payload to create another demo project from PowerShell at the repository root:
 

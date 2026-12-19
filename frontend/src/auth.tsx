@@ -10,12 +10,22 @@ import {useEditor} from './store';
 import {useShapeDraft} from './shapes/draftState';
 import {Loading,ErrorState} from './components';
 export const auth={me:()=>request<Session>('/auth/me'),select:(id:string)=>request<void>('/organizations/'+id+'/select','POST')};
+export type SessionGateMode='loading'|'authentication'|'application';
+export function sessionGateMode(isPending:boolean,initialCheckResolved:boolean,session:Session|null):SessionGateMode{
+  if(isPending&&!initialCheckResolved)return 'loading';
+  return session?'application':'authentication';
+}
 export function SessionGate({children}:{children:ReactNode}){
   const session=useSession(s=>s.session),switching=useSession(s=>s.switching);
+  const [initialCheckResolved,setInitialCheckResolved]=useState(false);
   const query=useQuery({queryKey:['session'],queryFn:auth.me,retry:false,refetchInterval:60000});
-  useEffect(()=>{if(query.data)useSession.getState().setSession(query.data);},[query.data]);
-  if(query.isPending)return <Loading/>;
-  if(query.isError||!session)return <AuthPage/>;
+  useEffect(()=>{
+    if(!query.isPending)setInitialCheckResolved(true);
+    if(query.data)useSession.getState().setSession(query.data);
+  },[query.data,query.isPending]);
+  const mode=sessionGateMode(query.isPending,initialCheckResolved,session);
+  if(mode==='loading')return <Loading/>;
+  if(mode==='authentication'||!session)return <AuthPage/>;
   return <><div key={session.userId+':'+session.activeOrganizationId} style={switching?{visibility:'hidden',pointerEvents:'none'}:undefined}>{children}</div>{switching&&<div className="session-overlay"><Loading/></div>}</>;
 }
 function AuthPage(){
@@ -36,7 +46,12 @@ export function OrganizationSwitcher(){
   async function switchTo(id:string){
     if((useEditor.getState().project||useShapeDraft.getState().dirty)&&!window.confirm('Switch organization? Any open draft or preview will close.'))return;
     setError(null);useSession.setState({switching:true});
-    try{await client.cancelQueries();await auth.select(id);const next=await auth.me();client.clear();flushSync(()=>{useEditor.getState().clear();useSession.setState({session:next,switching:false});client.setQueryData(['session'],next);});navigate('/',{replace:true});}
+    try{
+      await client.cancelQueries();await auth.select(id);const next=await auth.me();client.clear();
+      flushSync(()=>{useEditor.getState().clear();useSession.getState().setSession(next);client.setQueryData(['session'],next);});
+      await navigate('/',{replace:true,flushSync:true});
+      useSession.setState({switching:false});
+    }
     catch(e){useSession.setState({switching:false});setError(e as Error);}
   }
   async function logout(){

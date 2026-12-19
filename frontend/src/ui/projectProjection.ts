@@ -106,6 +106,13 @@ export function projectDrawing(projectData: Project, compact: boolean) {
   ]);
   return {
     width, height, margin,
+    // Bounds in the same coordinates as the fitted vertices, before viewport padding.
+    bounds: {
+      x: (width - (right - left) * scale) / 2,
+      y: (height - (bottom - top) * scale) / 2,
+      width: (right - left) * scale,
+      height: (bottom - top) * scale,
+    },
     floor: fit(drawing.floor),
     wire: drawing.wire.filter(line => !compact || !line.detail).map(line => ({...line, points: fit(line.points)})),
     solids: drawing.solids.map(solid => ({

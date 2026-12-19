@@ -1,0 +1,420 @@
+{
+  "requestedProposals" : 3,
+  "returnedProposals" : 3,
+  "proposals" : [ {
+    "id" : "proposal-1",
+    "result" : {
+      "algorithm" : "EXTREME_POINT_MIXED_FOOTPRINT_V2",
+      "placements" : [ {
+        "id" : "00000000-0000-0000-0000-000000000001",
+        "name" : "Cargo",
+        "sku" : "SKU",
+        "size" : {
+          "width" : 70,
+          "height" : 40,
+          "depth" : 40
+        },
+        "weightGrams" : 100,
+        "allowedOrientations" : [ "XYZ" ],
+        "stackable" : true,
+        "fragile" : false,
+        "orientation" : "XYZ",
+        "position" : {
+          "x" : 0,
+          "y" : 0,
+          "z" : 0
+        },
+        "locked" : false,
+        "unplaced" : false,
+        "instanceReference" : "",
+        "description" : "",
+        "geometry" : {
+          "type" : "BOX",
+          "width" : 70,
+          "height" : 40,
+          "depth" : 40
+        },
+        "appearance" : {
+          "color" : "#dba968",
+          "finish" : "MATTE"
+        }
+      }, {
+        "id" : "00000000-0000-0000-0000-000000000002",
+        "name" : "Cargo",
+        "sku" : "SKU",
+        "size" : {
+          "width" : 50,
+          "height" : 40,
+          "depth" : 40
+        },
+        "weightGrams" : 100,
+        "allowedOrientations" : [ "XYZ" ],
+        "stackable" : true,
+        "fragile" : false,
+        "orientation" : "XYZ",
+        "position" : {
+          "x" : 70,
+          "y" : 0,
+          "z" : 0
+        },
+        "locked" : false,
+        "unplaced" : false,
+        "instanceReference" : "",
+        "description" : "",
+        "geometry" : {
+          "type" : "BOX",
+          "width" : 50,
+          "height" : 40,
+          "depth" : 40
+        },
+        "appearance" : {
+          "color" : "#dba968",
+          "finish" : "MATTE"
+        }
+      }, {
+        "id" : "00000000-0000-0000-0000-000000000003",
+        "name" : "Cargo",
+        "sku" : "SKU",
+        "size" : {
+          "width" : 30,
+          "height" : 40,
+          "depth" : 40
+        },
+        "weightGrams" : 100,
+        "allowedOrientations" : [ "XYZ" ],
+        "stackable" : true,
+        "fragile" : false,
+        "orientation" : "XYZ",
+        "position" : {
+          "x" : 120,
+          "y" : 0,
+          "z" : 0
+        },
+        "locked" : false,
+        "unplaced" : false,
+        "instanceReference" : "",
+        "description" : "",
+        "geometry" : {
+          "type" : "BOX",
+          "width" : 30,
+          "height" : 40,
+          "depth" : 40
+        },
+        "appearance" : {
+          "color" : "#dba968",
+          "finish" : "MATTE"
+        }
+      } ],
+      "unplaced" : [ ],
+      "metrics" : {
+        "placedCount" : 3,
+        "unplacedCount" : 0,
+        "usedVolumeMm3" : 240000.0,
+        "availableVolumeMm3" : 1800000.0,
+        "remainingVolumeMm3" : 1560000.0,
+        "utilizationPercent" : 13.333333333333334,
+        "loadedWeightGrams" : 300,
+        "remainingWeightGrams" : 700
+      },
+      "executionTimeMs" : 0.759307,
+      "evaluatedCandidates" : 3,
+      "generatedCandidates" : 6,
+      "collisionChecks" : 3,
+      "searchLimited" : false,
+      "validation" : {
+        "valid" : true,
+        "errors" : [ ],
+        "constraints" : [ "Positive integer dimensions", "Bounds", "No overlap (face contact allowed)", "Payload capacity", "Allowed orientations", "Locked placements unchanged", "Full footprint supported by one object or floor", "Non-stackable/fragile objects cannot support cargo", "Fragile objects on floor" ],
+        "limitations" : [ "Heuristic; no global optimality guarantee", "Cylinders use a conservative circumscribed 64-gon; polygon footprints use JTS intersection with 0.000001 mm² area tolerance", "Custom shapes are upright, floor-only and cannot support cargo", "No bridging across multiple supports", "No load-bearing strength, center of gravity, axle loads or physical stability model" ]
+      },
+      "spaceMetrics" : {
+        "grossFloorAreaMm2" : 45000.0,
+        "usableFloorAreaMm2" : 45000.0,
+        "heightMm" : 40,
+        "grossVolumeMm3" : 1800000.0,
+        "usableVolumeApproxMm3" : 1800000.0,
+        "approximation" : "Rectangular envelope"
+      }
+    }
+  }, {
+    "id" : "proposal-2",
+    "result" : {
+      "algorithm" : "EXTREME_POINT_MIXED_FOOTPRINT_V2",
+      "placements" : [ {
+        "id" : "00000000-0000-0000-0000-000000000001",
+        "name" : "Cargo",
+        "sku" : "SKU",
+        "size" : {
+          "width" : 70,
+          "height" : 40,
+          "depth" : 40
+        },
+        "weightGrams" : 100,
+        "allowedOrientations" : [ "XYZ" ],
+        "stackable" : true,
+        "fragile" : false,
+        "orientation" : "XYZ",
+        "position" : {
+          "x" : 0,
+          "y" : 0,
+          "z" : 0
+        },
+        "locked" : false,
+        "unplaced" : false,
+        "instanceReference" : "",
+        "description" : "",
+        "geometry" : {
+          "type" : "BOX",
+          "width" : 70,
+          "height" : 40,
+          "depth" : 40
+        },
+        "appearance" : {
+          "color" : "#dba968",
+          "finish" : "MATTE"
+        }
+      }, {
+        "id" : "00000000-0000-0000-0000-000000000002",
+        "name" : "Cargo",
+        "sku" : "SKU",
+        "size" : {
+          "width" : 50,
+          "height" : 40,
+          "depth" : 40
+        },
+        "weightGrams" : 100,
+        "allowedOrientations" : [ "XYZ" ],
+        "stackable" : true,
+        "fragile" : false,
+        "orientation" : "XYZ",
+        "position" : {
+          "x" : 0,
+          "y" : 0,
+          "z" : 40
+        },
+        "locked" : false,
+        "unplaced" : false,
+        "instanceReference" : "",
+        "description" : "",
+        "geometry" : {
+          "type" : "BOX",
+          "width" : 50,
+          "height" : 40,
+          "depth" : 40
+        },
+        "appearance" : {
+          "color" : "#dba968",
+          "finish" : "MATTE"
+        }
+      }, {
+        "id" : "00000000-0000-0000-0000-000000000003",
+        "name" : "Cargo",
+        "sku" : "SKU",
+        "size" : {
+          "width" : 30,
+          "height" : 40,
+          "depth" : 40
+        },
+        "weightGrams" : 100,
+        "allowedOrientations" : [ "XYZ" ],
+        "stackable" : true,
+        "fragile" : false,
+        "orientation" : "XYZ",
+        "position" : {
+          "x" : 0,
+          "y" : 0,
+          "z" : 80
+        },
+        "locked" : false,
+        "unplaced" : false,
+        "instanceReference" : "",
+        "description" : "",
+        "geometry" : {
+          "type" : "BOX",
+          "width" : 30,
+          "height" : 40,
+          "depth" : 40
+        },
+        "appearance" : {
+          "color" : "#dba968",
+          "finish" : "MATTE"
+        }
+      } ],
+      "unplaced" : [ ],
+      "metrics" : {
+        "placedCount" : 3,
+        "unplacedCount" : 0,
+        "usedVolumeMm3" : 240000.0,
+        "availableVolumeMm3" : 1800000.0,
+        "remainingVolumeMm3" : 1560000.0,
+        "utilizationPercent" : 13.333333333333334,
+        "loadedWeightGrams" : 300,
+        "remainingWeightGrams" : 700
+      },
+      "executionTimeMs" : 0.701679,
+      "evaluatedCandidates" : 3,
+      "generatedCandidates" : 6,
+      "collisionChecks" : 3,
+      "searchLimited" : false,
+      "validation" : {
+        "valid" : true,
+        "errors" : [ ],
+        "constraints" : [ "Positive integer dimensions", "Bounds", "No overlap (face contact allowed)", "Payload capacity", "Allowed orientations", "Locked placements unchanged", "Full footprint supported by one object or floor", "Non-stackable/fragile objects cannot support cargo", "Fragile objects on floor" ],
+        "limitations" : [ "Heuristic; no global optimality guarantee", "Cylinders use a conservative circumscribed 64-gon; polygon footprints use JTS intersection with 0.000001 mm² area tolerance", "Custom shapes are upright, floor-only and cannot support cargo", "No bridging across multiple supports", "No load-bearing strength, center of gravity, axle loads or physical stability model" ]
+      },
+      "spaceMetrics" : {
+        "grossFloorAreaMm2" : 45000.0,
+        "usableFloorAreaMm2" : 45000.0,
+        "heightMm" : 40,
+        "grossVolumeMm3" : 1800000.0,
+        "usableVolumeApproxMm3" : 1800000.0,
+        "approximation" : "Rectangular envelope"
+      }
+    }
+  }, {
+    "id" : "proposal-3",
+    "result" : {
+      "algorithm" : "EXTREME_POINT_MIXED_FOOTPRINT_V2",
+      "placements" : [ {
+        "id" : "00000000-0000-0000-0000-000000000003",
+        "name" : "Cargo",
+        "sku" : "SKU",
+        "size" : {
+          "width" : 30,
+          "height" : 40,
+          "depth" : 40
+        },
+        "weightGrams" : 100,
+        "allowedOrientations" : [ "XYZ" ],
+        "stackable" : true,
+        "fragile" : false,
+        "orientation" : "XYZ",
+        "position" : {
+          "x" : 0,
+          "y" : 0,
+          "z" : 0
+        },
+        "locked" : false,
+        "unplaced" : false,
+        "instanceReference" : "",
+        "description" : "",
+        "geometry" : {
+          "type" : "BOX",
+          "width" : 30,
+          "height" : 40,
+          "depth" : 40
+        },
+        "appearance" : {
+          "color" : "#dba968",
+          "finish" : "MATTE"
+        }
+      }, {
+        "id" : "00000000-0000-0000-0000-000000000002",
+        "name" : "Cargo",
+        "sku" : "SKU",
+        "size" : {
+          "width" : 50,
+          "height" : 40,
+          "depth" : 40
+        },
+        "weightGrams" : 100,
+        "allowedOrientations" : [ "XYZ" ],
+        "stackable" : true,
+        "fragile" : false,
+        "orientation" : "XYZ",
+        "position" : {
+          "x" : 30,
+          "y" : 0,
+          "z" : 0
+        },
+        "locked" : false,
+        "unplaced" : false,
+        "instanceReference" : "",
+        "description" : "",
+        "geometry" : {
+          "type" : "BOX",
+          "width" : 50,
+          "height" : 40,
+          "depth" : 40
+        },
+        "appearance" : {
+          "color" : "#dba968",
+          "finish" : "MATTE"
+        }
+      }, {
+        "id" : "00000000-0000-0000-0000-000000000001",
+        "name" : "Cargo",
+        "sku" : "SKU",
+        "size" : {
+          "width" : 70,
+          "height" : 40,
+          "depth" : 40
+        },
+        "weightGrams" : 100,
+        "allowedOrientations" : [ "XYZ" ],
+        "stackable" : true,
+        "fragile" : false,
+        "orientation" : "XYZ",
+        "position" : {
+          "x" : 80,
+          "y" : 0,
+          "z" : 0
+        },
+        "locked" : false,
+        "unplaced" : false,
+        "instanceReference" : "",
+        "description" : "",
+        "geometry" : {
+          "type" : "BOX",
+          "width" : 70,
+          "height" : 40,
+          "depth" : 40
+        },
+        "appearance" : {
+          "color" : "#dba968",
+          "finish" : "MATTE"
+        }
+      } ],
+      "unplaced" : [ ],
+      "metrics" : {
+        "placedCount" : 3,
+        "unplacedCount" : 0,
+        "usedVolumeMm3" : 240000.0,
+        "availableVolumeMm3" : 1800000.0,
+        "remainingVolumeMm3" : 1560000.0,
+        "utilizationPercent" : 13.333333333333334,
+        "loadedWeightGrams" : 300,
+        "remainingWeightGrams" : 700
+      },
+      "executionTimeMs" : 0.44975,
+      "evaluatedCandidates" : 3,
+      "generatedCandidates" : 6,
+      "collisionChecks" : 3,
+      "searchLimited" : false,
+      "validation" : {
+        "valid" : true,
+        "errors" : [ ],
+        "constraints" : [ "Positive integer dimensions", "Bounds", "No overlap (face contact allowed)", "Payload capacity", "Allowed orientations", "Locked placements unchanged", "Full footprint supported by one object or floor", "Non-stackable/fragile objects cannot support cargo", "Fragile objects on floor" ],
+        "limitations" : [ "Heuristic; no global optimality guarantee", "Cylinders use a conservative circumscribed 64-gon; polygon footprints use JTS intersection with 0.000001 mm² area tolerance", "Custom shapes are upright, floor-only and cannot support cargo", "No bridging across multiple supports", "No load-bearing strength, center of gravity, axle loads or physical stability model" ]
+      },
+      "spaceMetrics" : {
+        "grossFloorAreaMm2" : 45000.0,
+        "usableFloorAreaMm2" : 45000.0,
+        "heightMm" : 40,
+        "grossVolumeMm3" : 1800000.0,
+        "usableVolumeApproxMm3" : 1800000.0,
+        "approximation" : "Rectangular envelope"
+      }
+    }
+  } ],
+  "search" : {
+    "maxCandidatePoints" : 4096,
+    "maxReferenceEvaluations" : 2000000,
+    "maxAlternativeEvaluations" : 2000000,
+    "maxAlternativeContactOperations" : 1000000,
+    "alternativeAttempts" : 2,
+    "alternativeEvaluations" : 6,
+    "alternativeContactOperations" : 0,
+    "alternativeBudgetExhausted" : false
+  }
+}

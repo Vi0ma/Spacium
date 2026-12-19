@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import type { Project, ProjectWrite, Scenario, LibraryItem, Item, OptimizationResult, OptimizationPreviewsRequest, OptimizationPreviewsResponse } from './types';
-import {request} from './http';
+import {HttpError,request} from './http';
 import {useSession} from './session';
 import type {SavedShape,ShapeTemplate} from './shapes/geometry';
 export const api={
@@ -18,7 +18,13 @@ export const api={
   deleteShape:(id:string,version:number)=>request<void>('/shapes/'+id+'?version='+version,'DELETE'),
   optimize:(data:ProjectWrite)=>request<OptimizationResult>('/optimizations/preview','POST',{scenario:data.scenario,space:data.space,objects:data.objects}),
   optimizePreviews:({scenario,space,objects,batches,maxProposals}:OptimizationPreviewsRequest)=>
-    request<OptimizationPreviewsResponse>('/optimizations/previews','POST',{scenario,space,objects,batches,maxProposals}),
+    request<OptimizationPreviewsResponse>('/optimizations/previews','POST',{scenario,space,objects,batches,maxProposals})
+      .catch(error=>{
+        if(error instanceof HttpError&&error.status===404){
+          throw new HttpError(404,'Optimization proposals are unavailable on the connected server. Use a backend that supports multiple proposals.');
+        }
+        throw error;
+      }),
 };
 export const useProjects=()=>{const id=useSession(s=>s.session?.activeOrganizationId);return useQuery({queryKey:['organization',id,'projects'],queryFn:api.projects,enabled:!!id});};
 export const useScenarios=()=>{const id=useSession(s=>s.session?.activeOrganizationId);return useQuery({queryKey:['organization',id,'scenarios'],queryFn:api.scenarios,staleTime:Infinity,enabled:!!id});};

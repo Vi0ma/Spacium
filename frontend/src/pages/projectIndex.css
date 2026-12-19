@@ -32,8 +32,16 @@
   background: #edeff6;
 }
 .blueprint-projects .project-index .blueprint-feature .project-preview {
+  grid-template-columns: minmax(0, 1fr);
   align-items: stretch;
   padding-bottom: 0;
+}
+.blueprint-projects .project-preview .project-drawing {
+  /* Keep the original 300px-wide drawing's row height while using the full track. */
+  aspect-ratio: 480 / 292;
+  max-height: calc(300px * 292 / 480);
+  align-self: center;
+  padding: 14px;
 }
 .blueprint-projects .project-preview figcaption {
   position: static;

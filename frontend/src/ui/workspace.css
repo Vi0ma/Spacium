@@ -1,12 +1,12 @@
-﻿.sidebar {
-  --shell-width: 224px;
+﻿.app-shell { --shell-width: 188px; }
+.sidebar {
   --color-focus-ring: var(--turquoise);
   width: var(--shell-width);
   padding: 24px 12px 16px;
   background: var(--color-bg-sidebar);
   color: #c5d4e5;
 }
-.main-shell { margin-inline-start: 224px; width: calc(100% - 224px); min-width: 0; }
+.main-shell { margin-inline-start: var(--shell-width); width: calc(100% - var(--shell-width)); min-width: 0; }
 .topbar { height: 52px; padding-inline: clamp(16px, 3vw, 40px); border-color: var(--color-border); }
 .breadcrumb { font-size: 13px; color: var(--color-text-muted); }
 .breadcrumb strong { color: var(--color-text-primary); font-weight: 650; }
@@ -20,7 +20,11 @@
 .sidebar .nav-link.active svg { color: #60e1d0; }
 .nav-link small { font-size: 10px; color: #b7cadc; }
 .nav-divider { background: #2a435e; }
-.sidebar-account { margin-top: auto; padding-top: 16px; }
+.sidebar > nav { flex: 1 1 auto; min-height: 80px; overflow-y: auto; scrollbar-width: thin; }
+.sidebar .nav-link:focus-visible { outline-offset: -2px; }
+.sidebar-utilities { flex: none; display: flex; flex-direction: column; gap: 8px; padding-top: 8px; }
+.sidebar-account small { overflow-wrap: anywhere; }
+.sidebar-toggle { display: none; }
 .organization-switcher { padding: 12px 8px 0; border-top: 1px solid #2a435e; font-size: 12px; }
 .organization-switcher label, .organization-switcher small { color: #c5d4e5; }
 .organization-switcher select, .organization-switcher button {
@@ -82,13 +86,10 @@ main:focus { outline: none; }
 .plan-import input[type=file] { padding: 12px; }
 .bulk-summary { color: var(--color-success); background: var(--color-success-bg); }
 .bulk-invalid { background: var(--color-danger-bg); }
-@media (max-width: 1250px) and (min-width: 801px) {
-  .sidebar { width: 200px; }
-  .main-shell { margin-inline-start: 200px; width: calc(100% - 200px); }
-}
 @media (max-width: 1180px) { .shape-editor-body { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 850px) { .shape-studio { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 800px) {
+  .app-shell { --shell-width: 224px; }
   .main-shell { margin: 0; width: 100%; }
   .sidebar:not(.open) { visibility: hidden; }
   .mobile-menu { width: 38px; min-height: 38px; }

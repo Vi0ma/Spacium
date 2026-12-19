@@ -1,5 +1,5 @@
 import { ThemeToggle } from './ui/theme';
-import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
+import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { Box, LayoutDashboard, FolderOpen, Cuboid, Layers3, Package, FlaskConical, Armchair, Settings, Menu, X, Building2, PanelLeftOpen, PanelLeftClose } from 'lucide-react';
 import { useState } from 'react';
 import { OrganizationSwitcher } from './auth';
@@ -12,6 +12,7 @@ const groups = [
     { to: '/projects', label: 'Projects', icon: FolderOpen },
     { to: '/studio', label: '3D Studio', icon: Cuboid },
     { to: '/scenarios', label: 'Scenarios', icon: Layers3 },
+    { to: '/optimization-lab', label: 'Optimization Lab', icon: FlaskConical },
   ] },
   { label: 'Assets', links: [
     { to: '/library', label: 'Object Library', icon: Package },
@@ -24,17 +25,39 @@ const groups = [
   ] },
 ];
 
+const sidebarKey = 'spacium.sidebar.collapsed';
+
+function initialSidebarState(defaultCollapsed: boolean) {
+  try {
+    const saved = localStorage.getItem(sidebarKey);
+    if (saved === 'true' || saved === 'false') return saved === 'true';
+  } catch {
+    // Storage can be disabled. The toggle still works for this session.
+  }
+  return defaultCollapsed;
+}
+
 export function App() {
   const [open, setOpen] = useState(false);
-  const [railExpanded, setRailExpanded] = useState(false);
   const { pathname } = useLocation();
   const hasOrganization = useSession(s => !!s.session?.activeOrganizationId);
   const workspace = pathname.startsWith('/studio/');
+  // Preserve the compact default on direct Studio entry until a preference is saved.
+  const [collapsed, setCollapsed] = useState(() => initialSidebarState(workspace));
+  const toggleLabel = collapsed ? 'Expand navigation and account' : 'Collapse sidebar';
+  function toggleSidebar() {
+    setCollapsed(!collapsed);
+    try {
+      localStorage.setItem(sidebarKey, String(!collapsed));
+    } catch {
+      // Keep the in-memory preference when persistence is unavailable.
+    }
+  }
   const blueprint = workspace || pathname === '/projects' || pathname === '/projects/new';
   const page = groups.flatMap(group => group.links).find(({ to }) =>
     pathname === to || (to !== '/' && pathname.startsWith(to + '/'))
   );
-  return <div className={blueprint ? 'app-shell spatial-blueprint' + (workspace && !railExpanded ? ' compact-studio-rail' : '') : 'app-shell spatial-blueprint spatial-rollout'} onKeyDown={event => {
+  return <div className={`app-shell spatial-blueprint${blueprint ? '' : ' spatial-rollout'}${collapsed ? ' sidebar-collapsed' : ''}`} onKeyDown={event => {
     if (open && event.key === 'Escape') {
       setOpen(false);
       document.getElementById('navigation-toggle')?.focus();
@@ -43,7 +66,7 @@ export function App() {
     <a className="button skip-link" href="#workspace-content">Skip to content</a>
     {open && <div className="mobile-scrim" onClick={() => setOpen(false)} aria-hidden="true" />}
     <aside id="workspace-navigation" className={open ? 'sidebar open' : 'sidebar'}>
-      <NavLink className="brand" to="/" aria-label="SPACIUM dashboard" title={workspace ? 'SPACIUM dashboard' : undefined} onClick={() => setOpen(false)}>
+      <NavLink className="brand" to="/" aria-label="SPACIUM dashboard" title={collapsed ? 'SPACIUM dashboard' : undefined} onClick={() => setOpen(false)}>
         <Box size={26} aria-hidden="true" /><span>SPACIUM<span className="brand-dot">.</span></span>
       </NavLink>
       <button className="icon-button ghost sidebar-close" aria-label="Close navigation" onClick={() => {
@@ -53,22 +76,19 @@ export function App() {
       <nav aria-label="Main navigation">
         {groups.map(({ label, links }) => <div key={label}>
           <div className="workspace-label">{label}</div>
-          {links.map(({ to, label: text, icon: Icon }) => <NavLink key={to} to={to} end={to === '/'} title={workspace ? text : undefined}
+          {links.map(({ to, label: text, icon: Icon }) => <NavLink key={to} to={to} end={to === '/'} title={collapsed ? text : undefined}
             onClick={() => setOpen(false)} className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>
             <Icon size={17} aria-hidden="true" /><span>{text}</span>
           </NavLink>)}
-          {label === 'Planning' && <Link to="/studio" className="nav-link" title={workspace ? 'Optimization Lab' : undefined} onClick={() => setOpen(false)}>
-            <FlaskConical size={17} aria-hidden="true" /><span>Optimization Lab</span>
-          </Link>}
         </div>)}
       </nav>
-      {workspace && <button className="studio-rail-toggle ghost" type="button" aria-expanded={railExpanded}
-        aria-label={railExpanded ? 'Compact navigation' : 'Expand navigation and account'}
-        title={railExpanded ? 'Compact navigation' : 'Expand navigation and account'}
-        onClick={()=>setRailExpanded(!railExpanded)}>
-        {railExpanded ? <PanelLeftClose size={20} aria-hidden="true"/> : <PanelLeftOpen size={20} aria-hidden="true"/>}
-      </button>}
-      <div className="sidebar-account"><OrganizationSwitcher /></div>
+      <div className="sidebar-utilities">
+        <button className="sidebar-toggle ghost" type="button" aria-expanded={!collapsed}
+          aria-controls="workspace-navigation" aria-label={toggleLabel} title={toggleLabel} onClick={toggleSidebar}>
+          {collapsed ? <PanelLeftOpen size={20} aria-hidden="true"/> : <><PanelLeftClose size={20} aria-hidden="true"/>Collapse sidebar</>}
+        </button>
+        <div className="sidebar-account"><OrganizationSwitcher /></div>
+      </div>
     </aside>
     <div className="main-shell">
       <header className="topbar">

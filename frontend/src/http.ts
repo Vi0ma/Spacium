@@ -48,7 +48,7 @@ export async function request<T>(path:string,method='GET',data?:unknown):Promise
     const response=await fetch('/api'+path,{method,credentials:'same-origin',headers,body:data===undefined?undefined:JSON.stringify(data),signal});
     checkScope();
     if(!response.ok){
-      if(response.status===401){resetCsrf();useSession.getState().setSession(null);}
+      if(response.status===401){resetCsrf();if(useSession.getState().session)useSession.setState({session:null,expired:true});}
       const body=await response.json().catch(error=>{
         if(signal?.aborted)throw error;
         return null;
@@ -58,6 +58,9 @@ export async function request<T>(path:string,method='GET',data?:unknown):Promise
     const text=await response.text();
     checkScope();
     return text?JSON.parse(text) as T:undefined as T;
+  }
+  if(method==='GET'&&path.split('?')[0]==='/organizations/current/chat/messages'){
+    return withDeadline(15_000,'Chat is taking too long to respond. Check your connection and try again.',send);
   }
   return writes?withDeadline(writeTimeoutMs,'The server did not respond in time. Check whether the operation completed before retrying.',send):send();
 }

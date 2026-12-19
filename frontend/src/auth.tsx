@@ -29,12 +29,13 @@ export function SessionGate({children}:{children:ReactNode}){
   return <><div key={session.userId+':'+session.activeOrganizationId} style={switching?{visibility:'hidden',pointerEvents:'none'}:undefined}>{children}</div>{switching&&<div className="session-overlay"><Loading/></div>}</>;
 }
 function AuthPage(){
+  const expired=useSession(s=>s.expired);
   const client=useQueryClient(),[register,setRegister]=useState(false),[email,setEmail]=useState(''),[displayName,setName]=useState(''),[password,setPassword]=useState(''),[error,setError]=useState<Error|null>(null),[pending,setPending]=useState(false);
   async function submit(){setPending(true);setError(null);try{
     const session=await request<Session>(register?'/auth/register':'/auth/login','POST',register?{email,displayName,password}:{email,password});resetCsrf();await csrf();setPassword('');client.clear();useSession.getState().setSession(session);client.setQueryData(['session'],session);
   }catch(e){setError(e as Error);}finally{setPending(false);}}
   return <div className="auth-shell spatial-blueprint spatial-rollout"><ThemeToggle/><aside className="auth-context" aria-label="About SPACIUM"><div className="auth-context-brand"><Box aria-hidden="true"/> SPACIUM</div><p>3D spatial planning</p><small>Configure spaces, arrange objects, and review placement constraints in one workspace.</small></aside><form className="panel auth-card" onSubmit={e=>{e.preventDefault();void submit();}}><div className="auth-brand"><Box/> SPACIUM</div><h1>{register?'Create your account':'Sign in'}</h1><p>{register?'Start with your own private organization.':'Sign in to your secure planning workspace.'}</p>
-    {register&&<label className="field">Display name<input required maxLength={80} autoComplete="name" value={displayName} onChange={e=>setName(e.target.value)}/></label>}
+    {expired&&<p className="notice" role="alert">Session expired. Sign in again.</p>}{register&&<label className="field">Display name<input required maxLength={80} autoComplete="name" value={displayName} onChange={e=>setName(e.target.value)}/></label>}
     <label className="field">Email<input required type="email" maxLength={254} autoComplete="username" value={email} onChange={e=>setEmail(e.target.value)}/></label>
     <label className="field">Password<input required type="password" minLength={register?12:1} maxLength={72} autoComplete={register?'new-password':'current-password'} value={password} onChange={e=>setPassword(e.target.value)}/></label>
     {register&&<p className="muted">Use at least 12 characters and at most 72 UTF-8 bytes.</p>}{error&&<ErrorState error={error}/>}

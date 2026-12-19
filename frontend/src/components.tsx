@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { RefreshCw } from 'lucide-react';
 import type { Size, Space } from './types';
 export function PageTitle({eyebrow,title,description,action}:{eyebrow:string;title:string;description:string;action?:ReactNode}) {return <header className="page-title"><div><div className="eyebrow">{eyebrow}</div><h1>{title}</h1><p>{description}</p></div>{action}</header>}
-export function ErrorState({error,retry}:{error:Error;retry?:()=>void}) {return <div className="notice error" role="alert"><strong>Unable to complete request</strong><p>{error.message}</p>{retry&&<button onClick={retry}><RefreshCw size={15}/> Try again</button>}</div>}
+export function ErrorState({error,retry,title='Unable to complete request'}:{title?:string;error:Error;retry?:()=>void}) {return <div className="notice error" role="alert"><strong>{title}</strong><p>{error.message}</p>{retry&&<button onClick={retry}><RefreshCw size={15}/> Try again</button>}</div>}
 export function Loading(){return <div className="loading" role="status"><RefreshCw className="spin" size={20}/> Loading your workspace…</div>}
 export function Empty({children}:{children:ReactNode}) {return <div className="empty">{children}</div>}
 export function NumberField({label,value,onChange,min=1,max=1000000,unit='mm'}:{label:string;value:number;onChange:(n:number)=>void;min?:number;max?:number;unit?:string}) {

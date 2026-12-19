@@ -1,5 +1,5 @@
 import {useEffect,useState} from 'react';
-import {useNavigate} from 'react-router-dom';
+import {useLocation,useNavigate} from 'react-router-dom';
 import {useQueryClient} from '@tanstack/react-query';
 import {Modal} from '../ui/Modal';
 import {PageTitle,ErrorState,Loading} from '../components';
@@ -18,6 +18,13 @@ export function FurnitureCatalog({onAdd,readOnly=false}:{onAdd?:(box:Box)=>void;
  const query=useFurniture(),canEdit=useCanEdit()&&!readOnly,client=useQueryClient(),navigate=useNavigate(),projects=useProjects(),org=useSession(s=>s.session?.activeOrganizationId);
  const [search,setSearch]=useState(''),[category,setCategory]=useState('all'),[selected,setSelected]=useState<FurnitureAsset|null>(null),[importing,setImporting]=useState(false),[target,setTarget]=useState<FurnitureAsset|null>(null),[projectId,setProjectId]=useState(''),[editing,setEditing]=useState<FurnitureTemplate|null>(null),[error,setError]=useState<Error|null>(null),[saving,setSaving]=useState(false);
  useEffect(()=>{setSelected(null);setTarget(null);setImporting(false);setEditing(null);setError(null);},[org]);
+ const location=useLocation();
+ useEffect(()=>{
+   if(!onAdd&&canEdit&&location.state?.importModel){
+     setImporting(true);
+     navigate('/furniture',{replace:true,state:null});
+   }
+ },[location.state,onAdd,canEdit,navigate]);
  function add(asset:FurnitureAsset){if(!canEdit||asset.processing?.renderable===false)return;if(onAdd){onAdd(furnitureInstance(asset));setSelected(null);}else{void projects.refetch();setTarget(asset);setProjectId(projects.data?.find(p=>p.scenario==='CUSTOM')?.id||projects.data?.[0]?.id||'');}}
  async function saveTemplate(){if(!selected||!editing)return;setSaving(true);setError(null);try{const next=await furnitureApi.update(selected.id,editing,selected.version);await client.invalidateQueries({queryKey:scopedKey('furniture')});setSelected(next);setEditing(null);}catch(e){setError(e as Error);}finally{setSaving(false);}}
  async function archive(){if(!selected)return;setSaving(true);try{await furnitureApi.archive(selected.id,selected.version);await client.invalidateQueries({queryKey:scopedKey('furniture')});setSelected(null);}catch(e){setError(e as Error);}finally{setSaving(false);}}

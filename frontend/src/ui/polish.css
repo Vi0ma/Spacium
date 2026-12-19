@@ -1,0 +1,30 @@
+.polish-actions {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+dialog.demo-chooser {width:min(700px,94vw);max-height:88dvh;overflow:auto}
+.demo-option {display:grid;grid-template-columns:30% 1fr;align-items:center;gap:16px;margin-block:18px}
+.demo-option .blueprint-field {min-height:0;padding:0}
+.demo-option svg {width:100%;display:block}
+@media(max-width:540px){.demo-option {display:block}.demo-option .blueprint-field {display:none}}
+.demo-option p {margin:6px 0}
+
+dialog.polish-guide {width:min(630px,94vw);max-height:85dvh;overflow:auto}
+.polish-guide dl>div {display:grid;grid-template-columns:32% 1fr;border-bottom:1px solid var(--color-border);padding-block:9px;gap:10px}
+.polish-guide dt {font-weight:600;overflow-wrap:anywhere}
+dialog.polish-guide dd {margin:0;font:inherit;line-height:1.45}
+dialog.polish-guide dt {font-size:inherit;color:inherit}
+.lab :is(.lab-kpis,.lab-diagnostics)>div:last-child .metric-tip [role=tooltip] {left:auto;right:0}
+@media(max-width:1000px){
+  .lab-kpis>div:nth-child(3) .metric-tip [role=tooltip],.lab-diagnostics>div:nth-child(2) .metric-tip [role=tooltip] {left:auto;right:0}
+}
+.metric-tip {display:inline-flex;align-items:center;gap:5px;position:relative;cursor:help}
+.metric-tip svg {flex:none}
+.metric-tip [role=tooltip] {display:none;position:absolute;z-index:10;top:100%;left:0;background:#1d2539;color:white;padding:10px;width:min(210px,52vw);white-space:normal;font:13px/1.45 system-ui;text-transform:none;letter-spacing:normal}
+.metric-tip:is(:hover,:focus) [role=tooltip] {display:block}
+@media print {.metric-tip svg,.metric-tip [role=tooltip] {display:none!important}}
+
+.polish-feedback:not(:empty) {position:fixed;z-index:1000;bottom:20px;right:20px;max-width:calc(100vw - 40px);background:#1d2539;color:white;border:1px solid #8594bc;border-radius:6px;padding:12px 18px;pointer-events:none}
+@media(max-width:800px){
+  .instrument-studio [data-tool-tip]::after {position:fixed;inset:auto 12px 16px;width:fit-content;margin:auto}
+}
+.instrument-studio [data-tool-tip]::after {display:none;white-space:normal;width:max-content;max-width:190px}
+.instrument-studio [data-tool-tip]:is(:focus-visible,:hover)::after {display:block}
+.instrument-studio [data-tool-tip]:hover::after {visibility:visible}

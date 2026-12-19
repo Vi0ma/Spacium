@@ -1,3 +1,4 @@
+import {Metric} from '../ui/Guide';
 import { Boxes, ChartNoAxesColumn, CircleCheck, Lightbulb, ScanLine, ShieldCheck } from 'lucide-react';
 import { ProjectDrawing } from '../ui/SavedLayoutDrawing';
 import { scenarioNames } from '../pages/projectSelection';
@@ -68,7 +69,7 @@ export function Results({analysis, report, rows}: {analysis: Analysis; report: b
     <dl className="lab-kpis">
       {Object.entries({'Inventory': layout.objects.length, Placed: m.placedCount, Unplaced: m.unplacedCount,
         'Volume used': percent(m.utilizationPercent), 'Execution time': number(result.executionTimeMs)+' ms'}).map(([key,value]) =>
-        <div key={key}><dt>{key}</dt><dd>{value}</dd></div>)}
+        <div key={key}><dt><Metric label={key}/></dt><dd>{value}</dd></div>)}
     </dl>
     <div className="lab-pair">
       <section className="lab-panel lab-layout">
@@ -106,7 +107,7 @@ export function Results({analysis, report, rows}: {analysis: Analysis; report: b
       <dl className="lab-diagnostics">
         {Object.entries({'Evaluated candidates':result.evaluatedCandidates, 'Generated candidates':result.generatedCandidates,
           'Collision checks':result.collisionChecks, 'Search limited':result.searchLimited ? 'Yes' : 'No'}).map(([label,value]) =>
-          value != null && <div key={label}><dt>{label}</dt><dd>{typeof value === 'number' ? number(value) : value}</dd></div>)}
+          value != null && <div key={label}><dt><Metric label={label}/></dt><dd>{typeof value === 'number' ? number(value) : value}</dd></div>)}
       </dl>
       <details open={report}><summary>Inventory by size · W × H × D ({distribution.size})</summary>
         <ul>{Array.from(distribution, ([size,n]) => <li key={size}>{size} · {n} {n === 1 ? 'object' : 'objects'}</li>)}</ul>

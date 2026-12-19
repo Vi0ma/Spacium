@@ -184,7 +184,7 @@ function Confirmation({space,points,scale,onConfirm}:{points:Vertex[];scale?:num
   const errors=result?.errors??[];
   return <div className="plan-confirm"><h3>Confirm floorplan</h3>
     {confirmed&&!errors.length&&<p role="status"><strong>{confirmed.size.width/1000} m × {confirmed.size.depth/1000} m · {(floorArea(confirmed)/1e6).toFixed(3)} m²</strong></p>}
-    {errors.length>0&&<p className="notice error" role="alert">{errors.join(' ')}</p>}
+    {errors.length>0&&<p className="notice error" role="alert">Import validation failed. {errors.join(' ')}</p>}
     <button type="button" className="primary" disabled={!confirmed||errors.length>0} onClick={()=>confirmed&&onConfirm(confirmed)}>Use this floorplan</button>
   </div>;
 }

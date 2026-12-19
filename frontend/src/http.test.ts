@@ -1,4 +1,5 @@
 import {afterEach, expect, it, vi} from 'vitest';
+import {useSession} from './session';
 import {request, resetCsrf} from './http';
 
 afterEach(()=>{
@@ -30,6 +31,31 @@ it.each([['/projects/truck','PUT'],['/optimizations/previews','POST']])(
     expect(fetch.mock.calls[2][1].headers['X-CSRF-TOKEN']).toBe('fresh');
   },
 );
+
+it('announces expiration only for a previously authenticated session',async()=>{
+  vi.stubGlobal('fetch',vi.fn(async()=>Response.json({detail:'Authentication required'},{status:401})));
+  await expect(request('/auth/me')).rejects.toThrow('Authentication required');
+  expect(useSession.getState().expired).toBeFalsy();
+  useSession.getState().setSession({userId:'a',displayName:'Ada',email:'a@example.test',activeOrganizationId:'org',organizations:[]});
+  await expect(request('/projects')).rejects.toThrow('Authentication required');
+  expect(useSession.getState()).toMatchObject({session:null,expired:true});
+  useSession.getState().setSession(null);
+  expect(useSession.getState().expired).toBe(false);
+});
+
+it.each(['','?before=older'])('stops a stalled chat read %s and allows a fresh request',async suffix=>{
+  vi.useFakeTimers();
+  const fetch=vi.fn()
+    .mockImplementationOnce((_,{signal})=>waitForAbort(signal))
+    .mockResolvedValueOnce(Response.json({messages:[],hasOlder:false}));
+  vi.stubGlobal('fetch',fetch);
+  const path='/organizations/current/chat/messages'+suffix;
+  const failure=expect(request(path)).rejects.toThrow('Chat is taking too long');
+  await vi.advanceTimersByTimeAsync(15_000);
+  await failure;
+  await expect(request(path)).resolves.toEqual({messages:[],hasOlder:false});
+  expect(fetch).toHaveBeenCalledTimes(2);
+});
 
 it('times out an incomplete write response without retrying the mutation',async()=>{
   vi.useFakeTimers();

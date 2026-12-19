@@ -1,0 +1,13 @@
+.team-chat {max-width:1020px;margin-inline:auto;overflow-wrap:anywhere}
+.chat-room {background:var(--color-bg-surface);border:1px solid var(--color-border);border-radius:12px}
+.chat-history {height:clamp(260px,calc(100dvh - 414px),780px);overflow:auto;overflow-anchor:none;padding:clamp(12px,3vw,32px)}
+.chat-bubble {width:fit-content;max-width:min(85%,660px);margin-block:12px;padding:12px 16px;border-radius:12px 12px 12px 2px;background:var(--color-bg-app);border:1px solid var(--color-border)}
+.chat-bubble[data-own=true] {margin-left:auto;border-radius:12px 12px 2px 12px;background:#294ac3;color:white;border-color:transparent}
+.chat-bubble header {display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;font-size:14px}
+.chat-bubble time {font-size:12px;opacity:.85}
+.chat-bubble p {white-space:pre-wrap;line-height:1.5;margin:5px 0 0;color:inherit}
+.chat-room form {border-top:1px solid var(--color-border);padding:16px;display:flex;gap:12px;align-items:center}
+.chat-room .field {flex:1;min-width:0}
+.chat-room textarea {width:100%;resize:vertical;max-height:170px;font-size:16px;line-height:1.4}
+.chat-room small {font-weight:400;color:var(--color-text-muted)}
+@media(max-width:500px){.chat-room form{padding:10px;gap:6px}.chat-room button svg{display:none}.chat-bubble{max-width:94%}}

@@ -1,3 +1,4 @@
+import {DemoPicker} from './DemoPicker';
 import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useScenarios } from '../api';
@@ -55,7 +56,7 @@ export function Scenarios() {
   const query = useScenarios();
   const canEdit = useCanEdit();
   return <div className="scenario-catalog">
-    <PageTitle eyebrow="" title="Explore scenarios" description="Choose a loading workflow or an editable starting point for spatial planning."/>
+    <PageTitle eyebrow="" title="Explore scenarios" action={canEdit&&<DemoPicker/>} description="Choose a loading workflow or an editable starting point for spatial planning."/>
     {query.isPending ? <Loading/> : query.isError ? <ErrorState error={query.error} retry={()=>query.refetch()}/> : <>
       {!canEdit&&<p className="notice">You have view-only access. An editor or administrator can create projects.</p>}
       {groups.map(group=><section className="scenario-catalog-section" aria-labelledby={group.id} key={group.id}>

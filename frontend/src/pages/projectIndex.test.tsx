@@ -36,6 +36,14 @@ it('links the Projects header New project action to scenario selection', () => {
   }
 });
 
+it('filters scenarios and sorts deterministically without changing the source',()=>{
+  expect(filterProjects(projects,'','TRUCK')).toEqual([older]);
+  expect(filterProjects(projects,'','','oldest')).toEqual(projects);
+  const z=project('z',{name:'Zulu'});
+  expect(filterProjects([z,...projects],'','','az')).toEqual([newer,older,z]);
+  expect(filterProjects([z,...projects],'','','za')).toEqual([z,newer,older]);
+});
+
 describe('project inspector selection', () => {
   it('selects the latest timestamp from an unsorted response without mutating it', () => {
     expect(selectedProject(filterProjects(projects,''),null)).toBe(newer);

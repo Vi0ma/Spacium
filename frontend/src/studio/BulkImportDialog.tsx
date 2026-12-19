@@ -120,7 +120,7 @@ export function BulkImportDialog({existing, onClose, onConfirm}: Props) {
         <span>{preview.validCount} valid / {preview.rows.length - preview.validCount} invalid rows</span>
       </div>
       {preview.limitError && <p role="alert" className="bulk-error">{preview.limitError}</p>}
-      {preview.validCount !== preview.rows.length && <p className="bulk-error">Correct every invalid row and select the file again. Counts and weight cover the valid rows.</p>}
+      {preview.validCount !== preview.rows.length && <p role="alert" className="bulk-error">Import validation failed. Correct every invalid row and select the file again. Counts and weight cover the valid rows.</p>}
       <div className="bulk-table" tabIndex={0} role="region" aria-label="Package preview">
         <table>
           <thead><tr><th scope="col">Row</th><th scope="col">Reference</th><th scope="col">Name</th><th scope="col">W × H × D (mm)</th><th scope="col">Weight each (kg)</th><th scope="col">Quantity</th><th scope="col">Validation</th></tr></thead>

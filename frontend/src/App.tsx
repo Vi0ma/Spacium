@@ -1,6 +1,7 @@
+import {Feedback} from './ui/Feedback';
 import { ThemeToggle } from './ui/theme';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
-import { Box, LayoutDashboard, FolderOpen, Cuboid, Layers3, Package, FlaskConical, Armchair, Settings, Menu, X, Building2, PanelLeftOpen, PanelLeftClose } from 'lucide-react';
+import { MessageSquare, Box, LayoutDashboard, FolderOpen, Cuboid, Layers3, Package, FlaskConical, Armchair, Settings, Menu, X, Building2, PanelLeftOpen, PanelLeftClose } from 'lucide-react';
 import { useState } from 'react';
 import { OrganizationSwitcher } from './auth';
 import { useSession } from './session';
@@ -20,6 +21,7 @@ const groups = [
     { to: '/furniture', label: 'Furniture Library', icon: Armchair },
   ] },
   { label: 'Administration', links: [
+    { to: '/chat', label: 'Team Chat', icon: MessageSquare },
     { to: '/organization', label: 'Organization', icon: Building2 },
     { to: '/settings', label: 'Settings', icon: Settings },
   ] },
@@ -90,7 +92,7 @@ export function App() {
         <div className="sidebar-account"><OrganizationSwitcher /></div>
       </div>
     </aside>
-    <div className="main-shell">
+    <div className="main-shell"><Feedback/>
       <header className="topbar">
         <button id="navigation-toggle" className="mobile-menu" aria-label="Toggle menu"
           aria-expanded={open} aria-controls="workspace-navigation" onClick={() => {
@@ -113,13 +115,13 @@ export function App() {
 
 export function SettingsPage() {
   return <>
-    <PageTitle eyebrow="" title="Settings" description="Local development configuration and geometric conventions."/>
+    <PageTitle eyebrow="" title="Settings" description="Connection and geometric conventions."/>
     <div className="settings-register">
       <section><h2>Units &amp; coordinates</h2><div>
         <dl className="coordinate-reference"><div><dt>X</dt><dd>Width</dd></div><div><dt>Y</dt><dd>Vertical height</dd></div><div><dt>Z</dt><dd>Depth</dd></div></dl>
         <p>Dimensions and positions use integer millimeters. Weights use integer grams. The floor is Y = 0. Positions identify minimum corners of the derived object envelopes.</p>
       </div></section>
-      <section><h2>Local connection</h2><div><p>The frontend calls <code>/api</code> through the Vite development proxy to <code>127.0.0.1:8080</code>. Configure database credentials through backend environment variables. See README.md for the PowerShell commands.</p></div></section>
+      <section><h2>Connection</h2><div><p>SPACIUM uses the same origin for the workspace and its <code>/api</code> requests. Sign out when you finish on a shared computer.</p></div></section>
       <section><h2>Milestone scope</h2><div><p>One working arrangement per project. Optimization uses a deterministic heuristic with full-footprint support, weight and orientation constraints. Organization memberships, session authentication and role permissions protect each workspace. Physical stability and report generation are not implemented.</p></div></section>
     </div>
   </>;

@@ -51,6 +51,8 @@ function OrganizationProjects({organizationId}: {organizationId: string | null})
   const canEdit = useCanEdit();
   const query = useProjects();
   const client = useQueryClient();
+  const [sort,setSort]=useState('recent');
+  const [scenario,setScenario]=useState('');
   const [search, setSearch] = useState('');
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [pending, setPending] = useState<string | null>(null);
@@ -70,7 +72,7 @@ function OrganizationProjects({organizationId}: {organizationId: string | null})
     },
   });
   const projects = query.data ?? noProjects;
-  const matching = useMemo(() => filterProjects(projects,search), [projects,search]);
+  const matching = useMemo(() => filterProjects(projects,search,scenario,sort), [projects,search,scenario,sort]);
   const selected = selectedProject(matching,selectedId);
   // Remember a visible fallback as soon as it exists so clearing a search or
   // refreshing the list keeps it selected. A zero-result search has no active row.
@@ -86,10 +88,20 @@ function OrganizationProjects({organizationId}: {organizationId: string | null})
       {projects.length > 0 ? <div className="project-index">
         <SelectedProject project={selected}/>
         <section className="blueprint-register" aria-labelledby="layout-index">
-          <header><h2 id="layout-index">Saved layouts</h2><span aria-live="polite">{search.trim()
+          <header><h2 id="layout-index">Saved layouts</h2><span aria-live="polite">{search.trim()||scenario
             ? matching.length + ' of ' + projects.length : projects.length + (projects.length === 1 ? ' layout' : ' layouts')}</span></header>
           <label className="project-search"><Search size={17} aria-hidden="true"/><input type="search" name="project-search" aria-label="Search saved layouts"
             placeholder="Search project or scenario" value={search} onChange={event=>setSearch(event.target.value)}/></label>
+          <div className="polish-actions" style={{marginBlock:12}}>
+            <label className="field">Scenario<select aria-label="Scenario" value={scenario} onChange={e=>setScenario(e.target.value)}>
+              <option value="">All scenarios</option>
+              {Object.entries(scenarioNames).map(([id,name])=><option key={id} value={id}>{name}</option>)}
+            </select></label>
+            <label className="field">Sort by<select aria-label="Sort by" value={sort} onChange={e=>setSort(e.target.value)}>
+              <option value="recent">Most recently updated</option><option value="oldest">Oldest updated</option>
+              <option value="az">Name A–Z</option><option value="za">Name Z–A</option>
+            </select></label>
+          </div>
           {!matching.length && <p>No layouts match your search.</p>}
           {matching.map(project => <article className="project-card blueprint-record" key={project.id} data-selected={selected?.id===project.id}>
             <div className="blueprint-record-main">
@@ -114,7 +126,7 @@ function OrganizationProjects({organizationId}: {organizationId: string | null})
               </div>
             </div>
             {pending===project.id && <div className="confirm" role="alert">
-              <p>Delete this project permanently?</p>
+              <p>Permanently delete <strong>{project.name}</strong> and its inventory?</p>
               <button className="danger" disabled={!canEdit||action.isPending} onClick={()=>action.mutate({id:project.id,kind:'delete'})}>Delete project</button>
               <button onClick={()=>setPending(null)}>Cancel</button>
             </div>}

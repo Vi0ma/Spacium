@@ -31,6 +31,8 @@ import {inspectionProject,type InspectionSide} from './comparison/beforeAfterMod
 import {useCatalogDrag,itemTemplate} from './catalogDrag';
 import {MeasurementPanel} from './MeasurementOverlay';
 import {TopView} from './TopView';
+import {notify} from '../ui/Feedback';
+import {Guide} from '../ui/Guide';
 import {EditorShortcuts} from './EditorShortcuts';
 import {EditorToolbar} from './EditorToolbar';
 import {useTools} from './editorTools';
@@ -97,6 +99,7 @@ export function Studio(){
     const boxes = buildImport(preview, editor.project.objects.length, filename, sheet);
     if (!boxes.length) return false;
     editor.patch({objects: [...editor.project.objects, ...boxes]});
+    notify('Imported '+boxes.length+' objects. Save the project to keep them.');
     select(boxes[0].id);
     setSaved(false);
     return true;
@@ -134,19 +137,20 @@ export function Studio(){
     {importOpen&&<BulkImportDialog existing={draft.objects.length} onClose={()=>setImportTarget(null)} onConfirm={confirmImport}/>}
     <header className="studio-header"><div className="studio-document">
       <input aria-label="Project name" className="project-title-input" value={project.name} disabled={readOnly||!!drag} maxLength={120} onChange={e=>patch({name:e.target.value})}/>
-      <small className="studio-save-state" role="status" data-unsaved={!!(dirty||drag||catalog.ghost||optimization.preview)}>{drag||catalog.ghost?'Placement preview - not saved':optimization.preview?'Optimization preview — not saved':dirty?'Unsaved changes':saved?'Saved to database':'All changes saved'} · {visible.length} placed / {project.objects.length} inventory objects</small>
+      <small className="studio-save-state" role="status" data-unsaved={!!(dirty||drag||catalog.ghost||optimization.preview)}>{drag||catalog.ghost?'Placement preview - not saved':optimization.preview?'Optimization complete — preview not saved':dirty?'Unsaved changes':saved?'Saved to database':'All changes saved'} · {visible.length} placed / {project.objects.length} inventory objects</small>
     </div>
     {project.space.definition&&<StudioSpace space={project.space} readOnly={readOnly||!!drag}/>}
     <div className="studio-actions">
-      <button className="optimize-button" disabled={readOnly||!!drag} onClick={()=>{mutation.reset();void optimization.optimize(draft);}}><Sparkles size={17}/>{optimization.pending?'Optimizing…':'Optimize Space'}</button>
-      <button className="primary save-project" disabled={saveDisabled} onClick={saveProject}><Save size={17}/>{saving?'Saving…':'Save project'}</button>
+      <Guide/>
+      <button title={!canEdit?'Editor access required':optimization.preview?'Apply or dismiss the preview':readOnly?'Wait for the current operation':drag?'Finish dragging first':'Preview a layout before saving'} className="optimize-button"  disabled={readOnly||!!drag} onClick={()=>{mutation.reset();void optimization.optimize(draft);}}><Sparkles size={17}/>{optimization.pending?'Optimizing…':'Optimize Space'}</button>
+      <button title={!canEdit?'Editor access required':readOnly?'Finish the current operation or preview':drag?'Finish dragging first':errors.length?'Resolve validation issues first':!project.name.trim()?'Enter a project name':'Save this layout'} className="primary save-project"  disabled={saveDisabled} onClick={saveProject}><Save size={17}/>{saving?'Saving…':'Save project'}</button>
       {!immersion.active&&<ThemeToggle/>}
     </div></header>
     {blocker.state==='blocked'&&<div className="notice" role="alert"><strong>You have unsaved changes.</strong><p>Leave this project and discard your edits or preview?</p><button disabled={saving} onClick={()=>blocker.proceed()}>Discard & leave</button><button className="primary" onClick={()=>blocker.reset()}>Keep editing</button></div>}
-    {saveError&&<ErrorState error={saveError}/>}
+    {saveError&&<ErrorState title="Save failed" error={saveError}/>}
     {notice&&<div className="notice" role="alert">{notice}</div>}
     {mixed&&<div className="notice" role="status">Mixed-shape optimization uses actual polygon footprints and conservative 64-sided cylinder footprints. Custom shapes stay upright on the floor and cannot support cargo.</div>}
-    {optimization.error&&<ErrorState error={optimization.error}/>}
+    {optimization.error&&<ErrorState title="Optimization failed" error={optimization.error}/>}
     {optimization.pending&&<div className="notice" role="status">Calculating supported placements using the current editor inventory. The saved project is unchanged.</div>}
 
 

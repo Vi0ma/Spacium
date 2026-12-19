@@ -7,8 +7,8 @@ import {fileURLToPath} from 'node:url';
 const require=createRequire(new URL('../.local/browser/package.json',import.meta.url));
 const {chromium,expect:playwrightExpect}=require('@playwright/test');
 const expect=playwrightExpect.configure({timeout:25000});
-const base='http://127.0.0.1:5173';
-const output=new URL('../.local/plan-import/',import.meta.url);
+const base=process.env.BASE_URL||'http://127.0.0.1:5173';
+const output=new URL(process.env.PLAN_OUTPUT||'../.local/plan-import/',import.meta.url);
 const source=name=>fileURLToPath(new URL('../samples/'+name,import.meta.url));
 await mkdir(output,{recursive:true});
 const browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL||'chrome',args:['--enable-unsafe-swiftshader']});
@@ -29,7 +29,7 @@ async function api(path,method='GET',data){
 async function start(name){
   await page.goto(base+'/projects/new?scenario=CUSTOM');
   await page.getByLabel('Project name',{exact:true}).fill(name);
-  await expect(button('Import 2D Plan')).toBeVisible();
+  await expect(button('Import 2D Plan — PDF/DXF')).toBeVisible();
 }
 async function create(){
   const pending=page.waitForResponse(r=>r.url()===base+'/api/projects'&&r.request().method()==='POST');
@@ -70,7 +70,7 @@ try{
 
   await start('DXF imported L-shaped room');
   await page.getByRole('spinbutton',{name:/^Room height/}).fill('3200');
-  await button('Import 2D Plan').click();
+  await button('Import 2D Plan — PDF/DXF').click();
   const file=page.getByLabel('PDF or DXF file');
   await file.setInputFiles({name:'damaged.dxf',mimeType:'text/plain',buffer:Buffer.from('damaged')});
   await expect(page.getByRole('alert')).toContainText('Invalid or unsupported DXF');
@@ -135,7 +135,7 @@ try{
   console.log('PASS DXF L-shaped room, furniture drag/rotation, recess collision, save and reopen');
 
   await start('PDF traced living room');
-  await button('Import 2D Plan').click();
+  await button('Import 2D Plan — PDF/DXF').click();
   await file.setInputFiles(source('plan-import-trace.pdf'));
   await expect(page.getByLabel('PDF page')).toHaveValue('1');
   await page.getByLabel('PDF page').selectOption('2');
@@ -176,7 +176,7 @@ try{
   console.log('PASS PDF page choice, zoom/pan, calibration, trace corrections, geometry and reopen');
 
   await start('Manual Custom Space regression');
-  await button('Import 2D Plan').click();
+  await button('Import 2D Plan — PDF/DXF').click();
   await button('Cancel import').click();
   await button('New contour').click();
   await page.getByRole('spinbutton',{name:/^Grid extent/}).fill('4000');

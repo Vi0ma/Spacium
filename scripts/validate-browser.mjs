@@ -70,9 +70,9 @@ try {
     await expect(page.locator('.stat').filter({ hasText: 'Total projects' }).locator('strong')).toHaveText(String(saved.length));
   });
   await check('Object library: manually create a reusable object type', async () => {
-    await page.getByRole('link', { name: 'Object Library', exact: true }).click();
-    await page.getByRole('button', { name: 'Add object type' }).click();
-    await page.getByLabel('name', { exact: true }).fill(`M1 test carton ${stamp}`);
+    await page.locator('nav').getByRole('link', { name: 'Object Library', exact: true }).click();
+    await page.getByRole('button', { name: 'Create Basic Object' }).click();
+    await page.getByLabel('Name', { exact: true }).fill(`M1 test carton ${stamp}`);
     await page.getByLabel('SKU / reference', { exact: true }).fill(`QA-${stamp}`);
     await field('Width').fill('300'); await field('Height').fill('200'); await field('Depth').fill('250');
     await field('Weight').fill('750');

@@ -1,3 +1,4 @@
+import {notify} from '../ui/Feedback';
 import {PlanImport} from '../spaces/PlanImport';
 import {SpaceBuilder} from '../spaces/SpaceBuilder';
 import {customSpace,spaceErrors} from '../spaces/model';
@@ -26,7 +27,7 @@ export function CreateProject(){
   const activePreset=selected?.id==='CUSTOM' ? preset : null;
   const presetName=activePreset ? scenarioPresets[activePreset].name : null;
   const currentSpace=space||(selected?.id==='CUSTOM' ? activePreset ? presetSpace(activePreset) : customSpace() : selected?.defaults);
-  const mutation=useMutation({mutationFn:()=>api.create({name,scenario:selected!.id,space:currentSpace!,objects:[],version:0}),onSuccess:p=>{client.invalidateQueries({queryKey:scopedKey('projects')});navigate('/studio/'+p.id);}});
+  const mutation=useMutation({retry:false,networkMode:'always',mutationFn:()=>api.create({name,scenario:selected!.id,space:currentSpace!,objects:[],version:0}),onSuccess:p=>{client.invalidateQueries({queryKey:scopedKey('projects')});notify('Project created');navigate('/studio/'+p.id);}});
   if(!canEdit)return <Empty>Your role is view only. Ask an owner or administrator for editor access.</Empty>;
   return <div className="blueprint-creation">
     <header className="page-title">
@@ -53,12 +54,14 @@ export function CreateProject(){
           <section className="blueprint-setup-section blueprint-space-setup" ref={spaceSetup}>
             <h2>{selected?.id === 'CUSTOM' ? 'Space definition' : 'Envelope dimensions'}</h2>
             {currentSpace && (selected?.id === 'CUSTOM' ? (importing ?
-              <PlanImport space={currentSpace} onConfirm={value=>{setSpace(value);setImporting(false);}} onCancel={()=>setImporting(false)}/> :
-              <><button type="button" onClick={()=>setImporting(true)}>Import 2D Plan</button><SpaceBuilder space={currentSpace} onChange={setSpace} showRectangleDimensions={!!activePreset}/></>) :
+              <PlanImport space={currentSpace} onConfirm={value=>{setSpace(value);setImporting(false);notify('Floorplan imported. Create the project to save it.');}} onCancel={()=>setImporting(false)}/> :
+              <><div className="polish-actions"><strong>Start from scratch</strong> or
+                <button type="button" onClick={()=>setImporting(true)}>Import 2D Plan &mdash; PDF/DXF</button></div>
+                <p className="muted">Edit the floor below, calibrate and trace a PDF, or select a DXF contour.</p><SpaceBuilder space={currentSpace} onChange={setSpace} showRectangleDimensions={!!activePreset}/></>) :
               <SpaceFields space={currentSpace} onChange={setSpace}/>)}
             <p className="muted">X = width · Y = height · Z = depth. All dimensions are in millimeters.</p>
           </section>
-          {mutation.isError && <ErrorState error={mutation.error}/>}
+          {mutation.isError && <ErrorState title="Project creation failed" error={mutation.error}/>}
           <div className="form-actions">
             <Link className="button" to="/projects">Cancel</Link>
             <button className="primary" disabled={!selected||!currentSpace||importing||mutation.isPending||!name.trim()||!!(currentSpace&&spaceErrors(currentSpace).length)}>Create & open studio <ArrowUpRight size={17}/></button>

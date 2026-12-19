@@ -38,6 +38,72 @@ class SaasSecurityTest {
     }
     void member(Connection c,UUID user,UUID org,String role)throws Exception{try(var s=c.prepareStatement("INSERT INTO organization_memberships(id,tenant_id,user_id,role) VALUES (?,?,?,?)")){s.setObject(1,UUID.randomUUID());s.setObject(2,org);s.setObject(3,user);s.setString(4,role);s.executeUpdate();}}
     ResultActions perform(org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder request,UUID user,UUID org)throws Exception{return mvc.perform(request.with(user(principal(user))).with(csrf()).header("X-Organization-ID",org.toString()));}
+    private static final String CHAT = "/api/organizations/current/chat/messages";
+
+    private ResultActions sendChat(UUID user, UUID org, String text) throws Exception {
+        return perform(post(CHAT).contentType("application/json")
+            .content(json.writeValueAsString(Map.of("content",text))),user,org);
+    }
+
+    @Test void memberChatIsChronologicalAndScoped() throws Exception {
+        sendChat(a,orgA,"first").andExpect(status().isCreated());
+        var second = sendChat(viewer,orgA,"<b>plain text</b>").andExpect(status().isCreated())
+            .andExpect(jsonPath("$.authorId").value(viewer.toString()))
+            .andExpect(jsonPath("$.createdAt").exists()).andReturn();
+        sendChat(editor,orgA,"last").andExpect(status().isCreated());
+        perform(get(CHAT).param("limit","2"),viewer,orgA)
+            .andExpect(jsonPath("$.messages.length()").value(2))
+            .andExpect(jsonPath("$.messages[0].content").value("<b>plain text</b>"))
+            .andExpect(jsonPath("$.messages[1].content").value("last"))
+            .andExpect(jsonPath("$.hasOlder").value(true));
+        String cursor = json.readTree(second.getResponse().getContentAsString()).get("id").asText();
+        perform(get(CHAT).param("before",cursor),editor,orgA)
+            .andExpect(jsonPath("$.messages[0].content").value("first"))
+            .andExpect(jsonPath("$.hasOlder").value(false));
+        perform(get(CHAT),b,orgB).andExpect(jsonPath("$.messages").isEmpty());
+        perform(get(CHAT),b,orgA).andExpect(status().isForbidden());
+        sendChat(b,orgA,"wrong organization").andExpect(status().isForbidden());
+        perform(patch("/api/organizations/current/members/"+viewer).contentType("application/json")
+            .content("{\"role\":\"VIEWER\",\"active\":false}"),a,orgA).andExpect(status().isNoContent());
+        perform(get(CHAT),viewer,orgA).andExpect(status().isForbidden());
+        sendChat(viewer,orgA,"inactive").andExpect(status().isForbidden());
+    }
+
+    @Test void chatRequiresSessionCsrfAndValidPayload() throws Exception {
+        mvc.perform(get(CHAT)).andExpect(status().isUnauthorized());
+        mvc.perform(post(CHAT).with(user(principal(a))).header("X-Organization-ID",orgA)
+            .contentType("application/json").content("{\"content\":\"message\"}")).andExpect(status().isForbidden());
+        for (String text : List.of(" ","x".repeat(2001),String.valueOf((char)0)))
+            sendChat(a,orgA,text).andExpect(status().isBadRequest());
+        for (String body : List.of("{}","{\"content\":42}","{\"content\":\"hi\",\"authorId\":\"spoof\"}"))
+            perform(post(CHAT).contentType("application/json").content(body),a,orgA).andExpect(status().isBadRequest());
+        perform(get(CHAT).param("limit","51"),a,orgA).andExpect(status().isBadRequest());
+    }
+
+    @Test void runtimeSqlCannotCrossChatBoundaryOrImpersonate() throws Exception {
+        sendChat(a,orgA,"private").andExpect(status().isCreated());
+        try(var c=ds.getConnection()) {
+            c.setAutoCommit(false);
+            for (UUID tenant : List.of(orgB,orgA)) {
+                setIdentity(c,b.toString(),tenant.toString());
+                try(var rows=c.createStatement().executeQuery("SELECT count(*) FROM organization_messages")) {
+                    rows.next();
+                    assertThat(rows.getInt(1)).isZero();
+                }
+                c.rollback();
+            }
+            for (UUID author : List.of(a,b)) {
+                setIdentity(c,author.equals(a)?viewer.toString():b.toString(),orgA.toString());
+                try(var stmt=c.prepareStatement("INSERT INTO organization_messages(tenant_id,author_id,content) VALUES (?,?,'bad')")) {
+                    stmt.setObject(1,orgA);
+                    stmt.setObject(2,author);
+                    assertThatThrownBy(stmt::executeUpdate).isInstanceOf(SQLException.class).hasMessageContaining("row-level security");
+                }
+                c.rollback();
+            }
+        }
+    }
+
     String projectBody(){return "{\"name\":\"Private plan\",\"scenario\":\"TRUCK\",\"space\":{\"size\":{\"width\":1000,\"height\":1000,\"depth\":1000},\"maxWeightGrams\":10000},\"objects\":[],\"version\":0}";}
     String create(UUID user,UUID org)throws Exception{return json.readTree(perform(post("/api/projects").contentType("application/json").content(projectBody()),user,org).andExpect(status().isCreated()).andReturn().getResponse().getContentAsString()).get("id").asText();}
     @Test void foreignUuidReadWriteDeleteAndDuplicateAllFail()throws Exception{

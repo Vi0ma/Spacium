@@ -1,0 +1,66 @@
+{
+    admin off
+    persist_config off
+    servers {
+        timeouts {
+            read_header 10s
+            idle 2m
+        }
+    }
+}
+
+http://127.0.0.1:9090 {
+    bind 127.0.0.1
+    respond /health 200
+}
+
+https://{$PUBLIC_HOST} {
+    header {
+        -Server
+        Strict-Transport-Security "max-age=31536000"
+        X-Content-Type-Options "nosniff"
+        X-Frame-Options "DENY"
+        Referrer-Policy "no-referrer"
+        Permissions-Policy "camera=(), microphone=(), geolocation=()"
+        Content-Security-Policy "default-src 'self'; base-uri 'self'; frame-ancestors 'none'; object-src 'none'; form-action 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; worker-src 'self' blob:; img-src 'self' data: blob:; connect-src 'self' blob: data:; font-src 'self' data: blob:"
+    }
+    encode zstd gzip
+    basic_auth {
+        demo {$DEMO_HASH}
+    }
+    @chat path /api/organizations/current/chat/messages
+    request_body @chat {
+        max_size 16KB
+    }
+    @identity path /api/auth/*
+    request_body @identity {
+        max_size 16KB
+    }
+    handle /api/* {
+        request_body {
+            max_size 112MB
+        }
+        reverse_proxy api:8080 {
+            header_up -Authorization
+            header_up -Forwarded
+            header_up -X-Forwarded-Port
+            header_up -X-Forwarded-Prefix
+            header_up X-Spacium-Client {remote_host}
+            transport http {
+                dial_timeout 4s
+                response_header_timeout 65s
+            }
+        }
+    }
+    handle /assets/* {
+        root * /srv/site
+        header Cache-Control "private, max-age=31536000, immutable"
+        file_server
+    }
+    handle {
+        root * /srv/site
+        header Cache-Control "no-cache"
+        try_files {path} /index.html
+        file_server
+    }
+}

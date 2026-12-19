@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { ChartNoAxesColumn, FileText, FlaskConical, Play, Printer } from 'lucide-react';
+import {Guide} from '../ui/Guide';
 import { api } from '../api';
 import { Empty, ErrorState, Loading, PageTitle } from '../components';
 import { useCanEdit, useSession } from '../session';
@@ -32,7 +33,7 @@ export default function OptimizationLab() {
   });
   const project = data?.find(p => p.id === id) ?? data?.[0];
   return <div className="lab">
-    <PageTitle eyebrow="" title="Optimization Lab" description="Analyze packing efficiency, benchmark optimization performance, and understand spatial constraints."/>
+    <PageTitle eyebrow="" title="Optimization Lab" action={<Guide lab/>} description="Analyze packing efficiency, benchmark optimization performance, and understand spatial constraints."/>
     {error ? <ErrorState error={error} retry={() => void refetch()}/> : !data || switching ? <Loading/> :
       !project ? <Empty>Create a project with inventory to start an analysis.</Empty> : <>
         <div className="lab-context">

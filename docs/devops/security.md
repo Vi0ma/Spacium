@@ -16,6 +16,6 @@ Compose uses an explicit private configuration and a scoped project. Its only pu
 
 ## Logs and operator access
 
-Do not share raw Surefire reports, expanded Compose configuration, environment files, gate passwords, cookies, Docker inspect output or dumps. The delivery helper captures command output privately. CI archives counts and compiled frontend assets and limits retention. Never embed secrets in Vite client variables.
+Do not share raw Surefire reports, expanded Compose configuration, environment files, gate passwords, cookies, Docker inspect output or dumps. The delivery helper captures command output privately. CI archives counts, the compiled frontend and the verified application JAR with limited retention. Never embed secrets in Vite variables or application resources.
 
 The Windows operator state contains plaintext secrets protected by the local account's filesystem permissions. Limit Docker administrative access and private-directory access. Never commit that directory. A lost configuration requires verified recovery, not reprovisioning an existing cluster.

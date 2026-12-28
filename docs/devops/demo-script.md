@@ -16,7 +16,7 @@ Expect the dedicated branch, a 40-character commit and DevOps-only paths. Point 
 
 ## 2 · Green or blocked
 
-Open [Actions](https://github.com/Vi0ma/Spacium/actions/workflows/ci.yml) and choose a completed validation from the [evidence matrix](evidence.md). Show both summaries and the Maven line reporting migrations to v10. Check the two artifacts. Open **Quality gate** and show `Frontend success | Backend success`. Explain that the next job needs this result.
+Open [Actions](https://github.com/Vi0ma/Spacium/actions/workflows/ci.yml) and choose a completed validation from the [evidence matrix](evidence.md). Show both summaries and the Maven line reporting migrations to v10. Check the result artifacts and, on the latest workflow, the verified JAR and packaged-byte comparison. Open **Quality gate** and show `Frontend success | Backend success`. Explain that the next job needs this result.
 
 ## 3 · Package and exercise failure
 

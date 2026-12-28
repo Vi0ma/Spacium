@@ -7,7 +7,9 @@ The package job runs Docker Buildx on Ubuntu after the gate. It loads two Linux 
 | `api` | Maven packages the application, then Java 21 runs it as UID 10001 | `ghcr.io/vi0ma/spacium-api:sha-<40-hex-sha>` |
 | `web` | Node installs locked dependencies, tests and builds, then Caddy serves the externalized theme bootstrap and bundle | `ghcr.io/vi0ma/spacium-web:sha-<40-hex-sha>` |
 
-The existing Dockerfile's API packaging stage omits tests. The separate mandatory Maven job runs the full test suite against PostgreSQL first. The Web stage repeats Vitest in Alpine as part of its existing build contract.
+CI downloads only the same run's `verified-jar` and `frontend-results` artifacts after the quality gate. The frontend job runs the production theme bootstrap before upload. [Buildx named contexts](https://docs.docker.com/reference/cli/docker/buildx/build/#build-context) override the `server` and `client` stages with the verified outputs at their original paths. This avoids fetching Maven and npm dependencies twice. The runner extracts the packaged JAR and site from stopped containers and compares them byte for byte with the artifacts before starting Compose.
+
+Normal builds without those contexts still use the original Dockerfile stages listed above. The standalone API packaging stage omits tests, so run the separate CI checks first.
 
 To reproduce Path A on a disposable Linux Docker host with Compose supporting `!override`, use a clean checkout and run
 

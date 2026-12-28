@@ -22,4 +22,6 @@ The clean worktree started from `origin/main` at `0f97958869f004ec9a9388d31b4777
 
 The hosted runner validated both local tags with `sha-ed0eda736cee6ca7f41fe2cba724f1499b2cb56f` and matching OCI revisions. The registry-shaped names are local build identifiers. Actions listed `frontend-results` and `backend-results` artifacts, subject to five-day retention.
 
+The [subsequent branch validation](https://github.com/Vi0ma/Spacium/actions/runs/52407943078) also passed. On the [PR's first attempt](https://github.com/Vi0ma/Spacium/actions/runs/52407991605/job/162113513957) Maven Central returned HTTP 429 while the Dockerfile fetched the Spring Boot parent again. CI now reuses the verified JAR and frontend artifacts with Buildx and compares the resulting files. Check the latest [PR checks](https://github.com/Vi0ma/Spacium/pull/3/checks) for this revision.
+
 CI and the disposable deployment were executed. The Windows installation and real registry release were not executed. Docker Desktop was stopped and was left untouched. The public main branch reported no protection at audit time. Enable the [release prerequisites](release-management.md) before requesting publication. The restart and rollback drill verified PostgreSQL identity data. It did not upload a GLB or run an interactive browser.

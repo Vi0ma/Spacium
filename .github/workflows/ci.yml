@@ -40,6 +40,9 @@ jobs:
         run: python3 scripts/devops/reports.py frontend
       - run: npm run build
         working-directory: frontend
+      - name: Apply the production CSP bootstrap
+        run: node ../deploy/theme-bootstrap.mjs
+        working-directory: frontend
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always() && !cancelled()
         with:
@@ -75,6 +78,14 @@ jobs:
           path: backend-results.txt
           if-no-files-found: error
           retention-days: 5
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: verified-jar
+          path: backend/target/spacium-*.jar
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
 
   gate:
     name: Quality gate · both suites and builds required
@@ -131,11 +142,24 @@ jobs:
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
       - name: Test operator rollback history and rejection paths (mocked Docker)
         run: python3 -B scripts/devops/test_delivery.py
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: verified-jar
+          path: verified/server/build/target
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: frontend-results
+          path: verified/client
+      - name: Match the Dockerfile client stage directory
+        run: |
+          test -s verified/client/frontend/dist/index.html
+          mv verified/client/frontend verified/client/build
       - name: Build api
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: .
           target: api
+          build-contexts: server=./verified/server
           load: true
           tags: ghcr.io/vi0ma/spacium-api:sha-${{ github.sha }}
           labels: |
@@ -148,6 +172,7 @@ jobs:
         with:
           context: .
           target: web
+          build-contexts: client=./verified/client
           load: true
           tags: ghcr.io/vi0ma/spacium-web:sha-${{ github.sha }}
           labels: |
@@ -155,6 +180,16 @@ jobs:
             org.opencontainers.image.revision=${{ github.sha }}
           cache-from: type=gha,scope=spacium-web
           cache-to: type=gha,mode=max,scope=spacium-web
+      - name: Compare packaged bytes with the verified JAR and production bundle
+        run: |
+          api=$(docker create "$IMAGE_ROOT-api:sha-$GITHUB_SHA")
+          web=$(docker create "$IMAGE_ROOT-web:sha-$GITHUB_SHA")
+          docker cp "$api:/app/service.jar" "$RUNNER_TEMP/packaged.jar"
+          docker cp "$web:/srv/site" "$RUNNER_TEMP/site"
+          docker rm "$api" "$web"
+          cmp verified/server/build/target/spacium-*.jar "$RUNNER_TEMP/packaged.jar"
+          diff -qr verified/client/build/dist "$RUNNER_TEMP/site"
+          echo "Packaged bytes match both CI artifacts"
       - name: Production Compose · TLS, RLS, restart and failed release recovery
         run: python3 -u scripts/devops/delivery.py validate "$GITHUB_SHA"
       - name: Preserve the exact tested images only for eligible releases

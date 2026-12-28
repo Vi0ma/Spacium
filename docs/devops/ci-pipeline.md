@@ -12,7 +12,7 @@ npm test -- --reporter=default --reporter=junit --outputFile.junit=vitest.xml
 npm run build
 ```
 
-The build executes `tsc -b && vite build`. The workflow retains aggregate counts and the production bundle for five days. A failed test terminates the build path.
+The build executes `tsc -b && vite build`. CI then runs `node ../deploy/theme-bootstrap.mjs` from the frontend directory. The workflow retains counts and the production bundle for five days, plus the verified JAR for one day. A failed test terminates the build path.
 
 ## Backend
 

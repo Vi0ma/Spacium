@@ -29,7 +29,10 @@ def docker(*args, data=None, env=None):
     result = subprocess.run(["docker", *args], cwd=ROOT, input=data, text=True,
                             encoding="utf-8", capture_output=True, env=env)
     if result.returncode:
-        raise RuntimeError(f"Docker {args[0]} failed (exit {result.returncode}). Check the last stage above.")
+        stage = args[0]
+        if stage == "compose":
+            stage += " " + " ".join(args[args.index("compose.devops.yml") + 1:])
+        raise RuntimeError(f"Docker {stage} failed (exit {result.returncode}). Check service status locally.")
     return result.stdout.strip()
 
 
@@ -220,7 +223,10 @@ def operate(args):
     require(os.name == "nt", "Local operator mode requires Windows")
     endpoint = docker("context", "inspect", "--format", "{{.Endpoints.docker.Host}}")
     require(not os.getenv("DOCKER_HOST") and endpoint.startswith("npipe://"), "Use local Docker Desktop")
-    directory = Path(os.environ["LOCALAPPDATA"]) / "SpaciumDevOps"
+    release(args, Path(os.environ["LOCALAPPDATA"]) / "SpaciumDevOps")
+
+
+def release(args, directory):
     directory.mkdir(exist_ok=True)
     state = directory / "releases.json"
     if state.exists():
@@ -245,6 +251,9 @@ def operate(args):
     stack = Stack(directory, project, refs)
     if history.get("current"):
         require(stack.cfg.exists() and (directory / "provisioned").exists(), "Missing private state")
+        volumes = docker("volume", "ls", "-q", "--filter", f"label=com.docker.compose.project={project}")
+        require({project + "_pgdata", project + "_furniture"} <= set(volumes.splitlines()),
+                "Missing PostgreSQL or GLB volume. Check Docker context and recover before proceeding.")
 
     def save():
         temp = state.with_suffix(".tmp")

@@ -1,0 +1,12 @@
+# Layer over compose.production.yml only with the dedicated project and env file.
+services:
+  migrate:
+    image: ${DEVOPS_API:?missing API image}
+  api:
+    image: ${DEVOPS_API:?missing API image}
+    build: !reset null
+  web:
+    image: ${DEVOPS_WEB:?missing Web image}
+    build: !reset null
+    ports: !override
+      - "127.0.0.1:28443:443"

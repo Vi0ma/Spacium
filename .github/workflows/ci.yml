@@ -1,0 +1,244 @@
+name: SPACIUM delivery
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [devops/spacium-ci-cd]
+  workflow_dispatch:
+    inputs:
+      release_sha:
+        description: Leave blank for validation, or enter the full protected main HEAD to publish
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  frontend:
+    name: Frontend · Vitest, TypeScript and Vite
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22.23.3'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+        working-directory: frontend
+      - run: npm test -- --reporter=default --reporter=junit --outputFile.junit=vitest.xml
+        working-directory: frontend
+      - if: always() && !cancelled()
+        run: python3 scripts/devops/reports.py frontend
+      - run: npm run build
+        working-directory: frontend
+      - name: Apply the production CSP bootstrap
+        run: node ../deploy/theme-bootstrap.mjs
+        working-directory: frontend
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always() && !cancelled()
+        with:
+          name: frontend-results
+          path: |
+            frontend-results.txt
+            frontend/dist/
+          if-no-files-found: error
+          retention-days: 5
+
+  backend:
+    name: Backend · Java 21, PostgreSQL 17, Flyway and RLS
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+          cache-dependency-path: backend/pom.xml
+      - name: Provision isolated PostgreSQL, run Maven verify and check tenant isolation
+        run: bash scripts/devops/backend-ci.sh
+      - if: always() && !cancelled()
+        run: python3 scripts/devops/reports.py backend
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always() && !cancelled()
+        with:
+          name: backend-results
+          path: backend-results.txt
+          if-no-files-found: error
+          retention-days: 5
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: verified-jar
+          path: backend/target/spacium-*.jar
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
+
+  gate:
+    name: Quality gate · both suites and builds required
+    needs: [frontend, backend]
+    permissions:
+      contents: read
+      pull-requests: read
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Reject failures, cancellations and skipped jobs
+        env:
+          FRONTEND: ${{ needs.frontend.result }}
+          BACKEND: ${{ needs.backend.result }}
+        run: |
+          echo "Frontend $FRONTEND | Backend $BACKEND"
+          [[ "$FRONTEND" == success && "$BACKEND" == success ]]
+      - name: Require a protected main dispatch and an approved merged pull request for publishing
+        if: github.event_name == 'workflow_dispatch' && inputs.release_sha != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ELIGIBLE: ${{ github.event_name == 'workflow_dispatch' && github.repository == 'Vi0ma/Spacium' && github.ref == 'refs/heads/main' && github.ref_protected && inputs.release_sha == github.sha }}
+          REQUESTED: ${{ inputs.release_sha }}
+        run: |
+          if [[ "$ELIGIBLE" != true || "$REQUESTED" != "$GITHUB_SHA" ]]; then
+            echo "::error::Release requires the full current SHA on protected Vi0ma/Spacium main."
+            exit 1
+          fi
+          pr=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls" |
+            jq -er --arg sha "$GITHUB_SHA" 'first(.[] | select(.merged_at and .base.ref == "main" and .merge_commit_sha == $sha))')
+          number=$(jq -r .number <<< "$pr")
+          head=$(jq -r .head.sha <<< "$pr")
+          author=$(jq -r .user.login <<< "$pr")
+          gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$number/reviews" |
+            jq -es --arg head "$head" --arg author "$author" '
+              add | group_by(.user.login) | map(map(select(.state != "COMMENTED")) | last)
+              | any(.state == "APPROVED" and .commit_id == $head and .user.login != $author
+                    and (.author_association == "OWNER" or .author_association == "MEMBER"
+                         or .author_association == "COLLABORATOR"))'
+
+  package:
+    name: Build API and Web · validate deployment and rollback
+    needs: gate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      IMAGE_ROOT: ghcr.io/vi0ma/spacium
+      DOCKER_BUILD_RECORD_UPLOAD: 'false'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - name: Test operator rollback history and rejection paths (mocked Docker)
+        run: python3 -B scripts/devops/test_delivery.py
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: verified-jar
+          path: verified/server/build/target
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: frontend-results
+          path: verified/client
+      - name: Match the Dockerfile client stage directory
+        run: |
+          test -s verified/client/frontend/dist/index.html
+          mv verified/client/frontend verified/client/build
+      - name: Build api
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          target: api
+          build-contexts: server=./verified/server
+          load: true
+          tags: ghcr.io/vi0ma/spacium-api:sha-${{ github.sha }}
+          labels: |
+            org.opencontainers.image.source=https://github.com/Vi0ma/Spacium
+            org.opencontainers.image.revision=${{ github.sha }}
+          cache-from: type=gha,scope=spacium-api
+          cache-to: type=gha,mode=max,scope=spacium-api
+      - name: Build web
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          target: web
+          build-contexts: client=./verified/client
+          load: true
+          tags: ghcr.io/vi0ma/spacium-web:sha-${{ github.sha }}
+          labels: |
+            org.opencontainers.image.source=https://github.com/Vi0ma/Spacium
+            org.opencontainers.image.revision=${{ github.sha }}
+          cache-from: type=gha,scope=spacium-web
+          cache-to: type=gha,mode=max,scope=spacium-web
+      - name: Compare packaged bytes with the verified JAR and production bundle
+        run: |
+          api=$(docker create "$IMAGE_ROOT-api:sha-$GITHUB_SHA")
+          web=$(docker create "$IMAGE_ROOT-web:sha-$GITHUB_SHA")
+          docker cp "$api:/app/service.jar" "$RUNNER_TEMP/packaged.jar"
+          docker cp "$web:/srv/site" "$RUNNER_TEMP/site"
+          docker rm "$api" "$web"
+          cmp verified/server/build/target/spacium-*.jar "$RUNNER_TEMP/packaged.jar"
+          diff -qr verified/client/build/dist "$RUNNER_TEMP/site"
+          echo "Packaged bytes match both CI artifacts"
+      - name: Production Compose · TLS, RLS, restart and failed release recovery
+        run: python3 -u scripts/devops/delivery.py validate "$GITHUB_SHA"
+      - name: Preserve the exact tested images only for eligible releases
+        if: &release github.event_name == 'workflow_dispatch' && github.repository == 'Vi0ma/Spacium' && github.ref == 'refs/heads/main' && github.ref_protected && inputs.release_sha == github.sha
+        run: docker save "$IMAGE_ROOT-api:sha-$GITHUB_SHA" "$IMAGE_ROOT-web:sha-$GITHUB_SHA" -o images.tar
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: *release
+        with:
+          name: tested-images-${{ github.run_id }}-${{ github.run_attempt }}
+          path: images.tar
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    name: Publish approved main revision to GHCR
+    needs: package
+    if: *release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: ghcr-release
+    concurrency: ghcr-release
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: tested-images-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Load without running and check both image revisions
+        run: |
+          docker load -i images.tar
+          for target in api web; do
+            image="ghcr.io/vi0ma/spacium-$target:sha-$GITHUB_SHA"
+            [[ "$(docker inspect --format '{{ index .Config.Labels "org.opencontainers.image.revision" }}' "$image")" == "$GITHUB_SHA" ]]
+          done
+      - name: Push, resolve remote digests and verify registry reads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq .commit.sha)" == "$GITHUB_SHA" ]]
+          echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          trap 'docker logout ghcr.io' EXIT
+          for target in api web; do
+            repo="ghcr.io/vi0ma/spacium-$target"
+            ref="$repo:sha-$GITHUB_SHA"
+            docker push "$ref"
+            digest=$(docker buildx imagetools inspect "$ref" --format '{{.Manifest.Digest}}')
+            [[ "$digest" =~ ^sha256:[0-9a-f]{64}$ ]]
+            docker pull "$repo@$digest"
+            [[ "$(docker image inspect --format '{{.Id}}' "$repo@$digest")" == "$(docker image inspect --format '{{.Id}}' "$ref")" ]]
+            echo "$ref → $repo@$digest" >> "$GITHUB_STEP_SUMMARY"
+          done
